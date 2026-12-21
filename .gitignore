@@ -1,0 +1,18 @@
+# Never commit machine-local configs, tokens, or secrets
+config.json
+mcp_config.json
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+plugins/
+projects/
+sidecars/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
