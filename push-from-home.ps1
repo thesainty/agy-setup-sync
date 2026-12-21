@@ -1,4 +1,4 @@
-﻿# Run this on your HOME PC whenever you add/update skills, GEMINI.md, or want to sync recent chats
+# Run this on your HOME PC whenever you add/update skills, GEMINI.md, or want to sync recent chats
 $ErrorActionPreference = "Stop"
 $RepoDir = $PSScriptRoot
 $GeminiConfig = Join-Path $env:USERPROFILE ".gemini\config"
@@ -18,7 +18,7 @@ Set-Location $RepoDir
 git add -A
 $status = git status --porcelain
 if (-not $status) {
-  Write-Host "Already up to date — nothing new to push!" -ForegroundColor Green
+  Write-Host "Already up to date - nothing new to push!" -ForegroundColor Green
   exit 0
 }
 
