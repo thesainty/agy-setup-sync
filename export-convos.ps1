@@ -14,6 +14,7 @@ function Redact-Secrets([string]$text) {
   $t = [regex]::Replace($t, '(?i)(gh[pousr]_[A-Za-z0-9_]{20,})', '[REDACTED_GH_TOKEN]')
   $t = [regex]::Replace($t, '(?i)(sk-[A-Za-z0-9_-]{20,})', '[REDACTED_API_KEY]')
   $t = [regex]::Replace($t, '(?i)(AIza[0-9A-Za-z_-]{30,})', '[REDACTED_GOOGLE_KEY]')
+  $t = [regex]::Replace($t, '(AQ\.[0-9A-Za-z_-]{30,})', '[REDACTED_GCP_KEY]')
   $t = [regex]::Replace($t, '(?i)(Bearer\s+[A-Za-z0-9._-]{20,})', 'Bearer [REDACTED]')
   return $t
 }

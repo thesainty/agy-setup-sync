@@ -24,5 +24,7 @@ if (-not $status) {
 
 $msg = "Sync Antigravity setup & convos ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
 git commit -m $msg
+if ($LASTEXITCODE -ne 0) { throw "git commit failed with exit code $LASTEXITCODE" }
 git push
+if ($LASTEXITCODE -ne 0) { throw "git push failed with exit code $LASTEXITCODE" }
 Write-Host "Pushed latest Home PC setup & conversations to GitHub!" -ForegroundColor Green
