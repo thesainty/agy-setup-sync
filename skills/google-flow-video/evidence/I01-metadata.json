@@ -1,0 +1,24 @@
+{
+  "file": "evidence/I01-reference.jpg",
+  "bytes": 867668,
+  "sha256": "0883e67b310a99582c827c7c8c9e23939bbbbabec50a13fc1e10c1cb062de157",
+  "format": "image2",
+  "duration_seconds": "0.040000",
+  "streams": [
+    {
+      "index": 0,
+      "codec_type": "video",
+      "codec_name": "mjpeg",
+      "width": 1376,
+      "height": 768,
+      "pix_fmt": "yuvj420p",
+      "avg_frame_rate": "25/1",
+      "r_frame_rate": "25/1",
+      "duration": "0.040000"
+    }
+  ],
+  "decode": "passed",
+  "visual_review": "not_performed_by_this_script",
+  "audio_review": "not_performed_by_this_script",
+  "note": "Still image: ffprobe duration/frame-rate values are image-demuxer defaults, not a generated video duration."
+}

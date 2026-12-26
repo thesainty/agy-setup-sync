@@ -1,12 +1,19 @@
 # Synced Conversations Index
 
-Updated: 2026-12-26 14:47 (66 conversations across PCs)
+Updated: 2026-12-26 20:54 (73 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
-| 2026-12-26 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-26-fd2ee67e.md) | 46 | `fd2ee67e` |
+| 2026-12-26 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-26-fd2ee67e.md) | 66 | `fd2ee67e` |
 | 2026-12-26 | [how to sync agy (this pc) to my office PC](./2026-12-26-f6ee0567.md) | 6 | `f6ee0567` |
-| 2026-12-26 | [i would like you to search compatible skill from claude and install it...](./2026-12-26-7ad8e0af.md) | 96 | `7ad8e0af` |
+| 2026-12-26 | [Conversation bdbd49b2](./2026-12-26-bdbd49b2.md) | 0 | `bdbd49b2` |
+| 2026-12-26 | [are you familiar with the credits in elevenlabs?](./2026-12-26-b095e154.md) | 3 | `b095e154` |
+| 2026-12-26 | [Conversation a0bbbca0](./2026-12-26-a0bbbca0.md) | 0 | `a0bbbca0` |
+| 2026-12-26 | [Conversation 9b23de6b](./2026-12-26-9b23de6b.md) | 0 | `9b23de6b` |
+| 2026-12-26 | [analyze the video, and i want agy to create the same video style, but ...](./2026-12-26-8f9759d0.md) | 3 | `8f9759d0` |
+| 2026-12-26 | [i would like you to search compatible skill from claude and install it...](./2026-12-26-7ad8e0af.md) | 99 | `7ad8e0af` |
+| 2026-12-26 | [Use the motion-design skill (if it isn't installed, follow this brief ...](./2026-12-26-63678ddc.md) | 2 | `63678ddc` |
+| 2026-12-26 | [can you create an explainer video on how a heavy equipment excavator w...](./2026-12-26-4d40b09c.md) | 1 | `4d40b09c` |
 | 2026-12-26 | [i would like you to create a bat file the check pc integrity and all. ...](./2026-12-26-256d2a07.md) | 28 | `256d2a07` |
 | 2026-12-26 | [fly a drone from the rooftops down to street level through a photoreal...](./2026-12-26-097131d1.md) | 5 | `097131d1` |
 | 2026-12-25 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-25-fd2ee67e.md) | 45 | `fd2ee67e` |
