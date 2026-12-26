@@ -99,19 +99,35 @@ foreach ($dir in $convDirs) {
   $fullMd = $mdHeader + ($messages -join "`n---`n`n")
   [System.IO.File]::WriteAllText($outPath, $fullMd, [System.Text.UTF8Encoding]::new($false))
   $exportedCount++
-
-  $safeTitle = $titleDisplay -replace '\|', '\/'
-  $indexRows += "| $datePrefix | [$safeTitle](./$fileName) | $turnCount | ``$shortId`` |"
 }
 
+# Build INDEX.md from ALL conversation files in .\convos\ (merges Home + Office chats)
+$allConvoFiles = Get-ChildItem -Path $OutDir -Filter "*.md" |
+  Where-Object { $_.Name -ne "INDEX.md" } |
+  Sort-Object Name -Descending
+
+$indexRows = @()
+foreach ($f in $allConvoFiles) {
+  $head = Get-Content -Path $f.FullName -TotalCount 10 -Encoding UTF8 -ErrorAction SilentlyContinue
+  $title = ($head | Where-Object { $_ -match '^#\s+' } | Select-Object -First 1) -replace '^#\s+', ''
+  if (-not $title) { $title = $f.BaseName }
+  $turns = (($head | Where-Object { $_ -match '^\-\s+\*\*User Turns:\*\*' } | Select-Object -First 1) -replace '.*\*\*User Turns:\*\*\s*', '').Trim()
+  if (-not $turns) { $turns = "?" }
+  $datePrefix = if ($f.BaseName -match '^(\d{4}-\d{2}-\d{2})') { $Matches[1] } else { "" }
+  $shortId = if ($f.BaseName -match '-([^-]+)$') { $Matches[1] } else { $f.BaseName }
+  $safeTitle = $title -replace '\|', '\/'
+  $indexRows += "| $datePrefix | [$safeTitle](./$($f.Name)) | $turns | ``$shortId`` |"
+}
+
+$totalCount = $allConvoFiles.Count
 $indexMd = @"
 # Synced Conversations Index
 
-Updated: $(Get-Date -Format 'yyyy-MM-dd HH:mm') ($exportedCount conversations)
+Updated: $(Get-Date -Format 'yyyy-MM-dd HH:mm') ($totalCount conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
 $($indexRows -join "`n")
 "@
 [System.IO.File]::WriteAllText((Join-Path $OutDir "INDEX.md"), $indexMd, [System.Text.UTF8Encoding]::new($false))
-Write-Host "Exported $exportedCount conversations to $OutDir" -ForegroundColor Green
+Write-Host "Exported $exportedCount local conversations ($totalCount total in $OutDir)" -ForegroundColor Green

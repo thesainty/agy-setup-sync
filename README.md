@@ -1,26 +1,15 @@
-# Agy & Yeto — Antigravity Setup Sync
+# Agy & Yeto — Antigravity Two-Way Setup Sync
 
-Portable Antigravity configuration synced from Home PC to Office PC:
+Portable Antigravity configuration synced between Home PC and Office PC (no admin access required):
 - `GEMINI.md` — Personal preferences & nicknames (Yeto & Agy)
-- `skills/` — All 201 installed Antigravity skills (no secrets or machine-local configs included)
+- `skills/` — All installed Antigravity skills (no secrets or machine-local configs included)
+- `convos/` — Merged Markdown transcripts of recent chats from both PCs (secrets auto-redacted)
 
-## Home PC (Push Updates)
-Whenever you install new skills or update `GEMINI.md` at home, run:
-```powershell
-.\push-from-home.ps1
-```
+## Two-Button Daily Routine (Home & Office PC)
+Copy `agy-pull.bat` and `agy-push.bat` onto the Desktop of **both** PCs:
 
-## Office PC (First-Time Setup)
-1. Clone this private repo:
-   ```powershell
-   git clone <YOUR_PRIVATE_REPO_URL> "$env:USERPROFILE\Documents\agy-setup-sync"
-   ```
-2. Run the sync script:
-   ```powershell
-   cd "$env:USERPROFILE\Documents\agy-setup-sync"
-   .\pull-to-office.ps1
-   ```
-3. To pull future updates on your office PC, just run `.\pull-to-office.ps1` again!
+- **When you sit down at a PC:** double-click **`agy-pull.bat`** (clones automatically on first run, then pulls the latest `GEMINI.md`, skills, and merged convos).
+- **When you finish on a PC:** double-click **`agy-push.bat`** (exports your latest chats, updates `GEMINI.md` and skills, and pushes to GitHub).
 
 ## Marketplace Plugins to Install on Office PC
 Plugins store machine-local auth/sidecars and are installed via the Antigravity Plugins Manager. Your Home PC currently has these 15 plugins installed:

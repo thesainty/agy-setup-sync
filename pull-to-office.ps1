@@ -8,6 +8,7 @@ $ConvosDst = Join-Path $GeminiConfig "convos"
 Set-Location $RepoDir
 Write-Host "Pulling latest setup & conversations from GitHub..." -ForegroundColor Cyan
 git pull --ff-only
+if ($LASTEXITCODE -ne 0) { throw "git pull failed with exit code $LASTEXITCODE" }
 
 New-Item -ItemType Directory -Force -Path $GeminiConfig | Out-Null
 Copy-Item -Path (Join-Path $RepoDir "GEMINI.md") -Destination (Join-Path $GeminiConfig "GEMINI.md") -Force
@@ -18,7 +19,7 @@ if ($LASTEXITCODE -gt 7) { throw "Robocopy skills failed with exit code $LASTEXI
 
 $ConvosSrc = Join-Path $RepoDir "convos"
 if (Test-Path $ConvosSrc) {
-  robocopy $ConvosSrc $ConvosDst /MIR /NFL /NDL /NJH /NJS /NC /NS | Out-Null
+  robocopy $ConvosSrc $ConvosDst /E /NFL /NDL /NJH /NJS /NC /NS | Out-Null
   if ($LASTEXITCODE -gt 7) { throw "Robocopy convos failed with exit code $LASTEXITCODE" }
 }
 
