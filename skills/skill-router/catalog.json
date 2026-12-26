@@ -1,6 +1,6 @@
 {
-    "count":  506,
-    "built_at":  "2026-12-25T21:35:05.6937148+08:00",
+    "count":  512,
+    "built_at":  "2026-12-26T11:58:36.4209963+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -2041,6 +2041,36 @@
                        "name":  "figma-weave-workflows",
                        "description":  "Use BEFORE building, editing or wiring up a Figma Weave workflow graph or AI pipeline with the weave_* MCP tools. Carries the DAG, handle-typing, node-choice and wiring rules those tools assume. NOT for running a built workflow, or for answering questions about what those tools do (weave_run_tool, weave_run_model, weave_list_tools).",
                        "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\figma\\skills\\figma-weave-workflows\\SKILL.md"
+                   },
+                   {
+                       "name":  "gemini-api-cli",
+                       "description":  "Call the Gemini API from the shell with gemini-api. Use for media generation (images, TTS, music, video), file and YouTube analysis, audio/video transcription, Deep Research, and sandboxed agents.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\gemini-api-cli\\SKILL.md"
+                   },
+                   {
+                       "name":  "gemini-api-dev",
+                       "description":  "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, interactive world simulation (Genie 4), audio transcription (speech-to-text), speech generation (TTS), voice design, voice replication, voice remixing, music generation and editing, streaming responses, background research tasks, function calling, structured output, calibrated decisions (yes/no, choice, rubric scoring), or migrating from the old generateContent API. Covers SDK usage and best practices for Gemini models and agents in Python and TypeScript.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\gemini-api-dev\\SKILL.md"
+                   },
+                   {
+                       "name":  "gemini-embeddings-rag",
+                       "description":  "Use this skill when building retrieval-augmented generation (RAG) with the Gemini API: generating and searching embeddings, choosing a vector database, or using the managed File Search tool. Covers gemini-embedding-2, gemini-embedding-001, chunking, similarity search, File Search stores, metadata filters, and citations in Python and TypeScript.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\gemini-embeddings-rag\\SKILL.md"
+                   },
+                   {
+                       "name":  "gemini-live-api-dev",
+                       "description":  "Use this skill when building real-time, bidirectional audio/video streaming applications with Gemini Live 1 (gemini-live-1), Gemini Live Duplex 1 (gemini-live-duplex-1), and the Live Interactions API (WebRTC and WebSocket on v1beta), or BidiGenerateContent WebSocket apps with gemini-live-1, gemini-4-live (BidiGenerateContent history seeding), gemini-4-live-translate, and gemini-transcribe-live-1, or migrating legacy Live models (2.0/2.5/3.1/3.5/3.8). Covers interaction-scoped ephemeral auth tokens, WebRTC media tracks and DataChannel events, mode=\"immediate\" text barge-in, 2,000+ preset voices (default Fola), Tier 3 voice replication, thinking_level casing, VAD, async tools, reconnection, Duplex behavior tuning, pricing, rate limits, live translation, and live transcription. SDKs covered - google-genai (Python \u003e= 3.7.0), @google/genai (TypeScript/JavaScript \u003e= 3.7.0).",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\gemini-live-api-dev\\SKILL.md"
+                   },
+                   {
+                       "name":  "gemini-omni-flash-api",
+                       "description":  "Use this skill for generative video editing, text-to-video, image- and video-referenced video generation, first-frame-to-video, first-and-last-frame transitions, and video extensions using Gemini Omni 1.2 Flash (gemini-omni-1.2-flash) via the official google-genai SDK. Includes workflows for pre-processing/optimizing high-resolution or long source videos with ffmpeg, stripping audio for full sound regeneration, and handling turn-by-turn video editing and parallel execution.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\gemini-omni-flash-api\\SKILL.md"
+                   },
+                   {
+                       "name":  "genie-4-live-world",
+                       "description":  "Use this skill when building real-time interactive world generation and simulation apps with Genie 4 (models/genie-4) over the Live Interactions API (interactions.connect via WebRTC or WebSocket), or migrating early-access raw WebRTC/WebSocket world-model prototypes to the google-genai and @google/genai SDKs. Covers ephemeral auth tokens (interactions.auth_tokens / interactions.authTokens), world_setup initialization from text and/or reference images, keyboard and action controls (user_action), mid-session prompt steering, continuous 16:9 24 fps video + 48 kHz stereo audio streaming, and session lifecycle (complete vs detach). Don\u0027t use for clip-based video generation (use gemini-omni-flash-api) or conversational voice Live API (use gemini-live-api-dev).",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\genie-4-live-world\\SKILL.md"
                    },
                    {
                        "name":  "higgsfield-to-invideo",

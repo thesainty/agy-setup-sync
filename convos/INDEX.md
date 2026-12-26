@@ -1,10 +1,14 @@
 # Synced Conversations Index
 
-Updated: 2026-12-26 11:26 (62 conversations across PCs)
+Updated: 2026-12-26 14:47 (66 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
+| 2026-12-26 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-26-fd2ee67e.md) | 46 | `fd2ee67e` |
 | 2026-12-26 | [how to sync agy (this pc) to my office PC](./2026-12-26-f6ee0567.md) | 6 | `f6ee0567` |
+| 2026-12-26 | [i would like you to search compatible skill from claude and install it...](./2026-12-26-7ad8e0af.md) | 96 | `7ad8e0af` |
+| 2026-12-26 | [i would like you to create a bat file the check pc integrity and all. ...](./2026-12-26-256d2a07.md) | 28 | `256d2a07` |
+| 2026-12-26 | [fly a drone from the rooftops down to street level through a photoreal...](./2026-12-26-097131d1.md) | 5 | `097131d1` |
 | 2026-12-25 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-25-fd2ee67e.md) | 45 | `fd2ee67e` |
 | 2026-12-25 | [how to sync agy (this pc) to my office PC](./2026-12-25-f6ee0567.md) | 1 | `f6ee0567` |
 | 2026-12-25 | [if you were to create an app, what would that be?](./2026-12-25-ba653b1b.md) | 2 | `ba653b1b` |
