@@ -1,6 +1,6 @@
 {
-    "count":  686,
-    "built_at":  "2026-12-26T20:53:16.8126209+08:00",
+    "count":  706,
+    "built_at":  "2026-12-26T21:01:51.3129181+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -2038,6 +2038,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\short-translate\\SKILL.md"
                    },
                    {
+                       "name":  "cinematic-director",
+                       "description":  "Acts as a director and previs supervisor for film, video, and AI filmmaking. Turns scripts, prose, briefs, or existing image and video assets into production deliverables: subtext breakdown, beat sheet, director\u0027s book, blocking and staging, shot list with coverage, keyframe and storyboard prompts, image-to-video motion prompts, sound and dialogue plans, edit timelines, continuity bibles, and QC repair notes. Carries genre playbooks, a controlled prompt lexicon, a coded failure-diagnosis manual, capability-first adapters for current video and image models, and 44 named director-style lenses (Chinese and international), applied one at a time. Use for shot planning, blocking, staging, camera movement, visual continuity, storyboard and keyframe design, prompt repair, \"in the style of X\" direction, and any AI video workflow.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\shot-director\\SKILL.md"
+                   },
+                   {
                        "name":  "shot-planning",
                        "description":  "Staged preproduction from a sentence or script to a locked shot list - beats, shots with camera/duration/narration, per-shot prompts, cost and time estimate - with human approval gates and no auto-spend. Use before generating any film, ad or episode.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\shot-planning\\SKILL.md"
@@ -2198,6 +2203,96 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\theme-factory\\SKILL.md"
                    },
                    {
+                       "name":  "threejs-animation",
+                       "description":  "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing and crossfading clips.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-animation\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-asset-pipeline",
+                       "description":  "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing, optimizing or validating 3D models before loading them.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-asset-pipeline\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-audio",
+                       "description":  "Sound in three.js: background music, positional 3D audio with falloff and direction, the browser autoplay rule, overlapping effects, filters, fades and audio-reactive visuals, on WebGL or with WebGPU and TSL. Use when adding music, sound effects or spatial audio, or driving visuals from sound.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-audio\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-exporters",
+                       "description":  "Saving three.js content to files in the browser: glTF and GLB, STL for 3D printing, USDZ for iPhone AR, OBJ, PLY, HDR render targets and screenshots, with downloads, on WebGL or with WebGPU and TSL. Use when exporting a model, a configurator result, a printable part or an image of the scene.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-exporters\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-fundamentals",
+                       "description":  "Start here for any new 3D page, demo, game or visual in the browser, even a single index.html: the current three.js version and imports, scene, camera, renderer, tone mapping, animation loop, transforms and cleanup, on WebGL or with WebGPU and TSL. Use when creating or setting up any 3D scene.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-fundamentals\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-geometry",
+                       "description":  "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or text, custom vertex data, custom meshes, instanced meshes, or point clouds.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-geometry\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-interaction",
+                       "description":  "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects, adding camera controls, or making scene objects interactive.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-interaction\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-labels",
+                       "description":  "Labels, tooltips and embedded HTML in three.js scenes: flat and 3D-transformed DOM overlays, canvas-text sprites, hiding labels behind objects, clicks and cleanup, on WebGL or with WebGPU and TSL. Use when adding annotations, name tags, hotspots, a web page or an iframe to a 3D scene.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-labels\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-lighting",
+                       "description":  "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-based lighting, or dimming an environment map.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-lighting\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-loaders",
+                       "description":  "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environment maps, or managing loading progress, on WebGL or with WebGPU and TSL.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-loaders\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-materials",
+                       "description":  "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equivalents. Use when styling meshes or tuning material behavior.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-materials\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-performance",
+                       "description":  "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particles, WebGL or WebGPU with TSL. Use when a scene is slow, janks or exceeds memory.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-performance\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-physics",
+                       "description":  "Physics for three.js with Rapier: rigid bodies, colliders from meshes and models, fixed-step loops with interpolation, instanced bodies, forces, collision events, ray casts and character movement, on WebGL or with WebGPU and TSL. Use when objects should fall, collide, be pushed, or walk on a level.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-physics\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-postprocessing",
+                       "description":  "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color grading, blur, glow, or screen-space shaders, on WebGL or with WebGPU and TSL.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-postprocessing\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-react-three-fiber",
+                       "description":  "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL. Use when writing React components that render three.js.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-react-three-fiber\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-shaders",
+                       "description":  "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a custom material or effect, moving vertices in a shader, or porting GLSL to TSL.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-shaders\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-textures",
+                       "description":  "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps, render targets or texture optimization; on WebGL or with WebGPU and TSL.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-textures\\SKILL.md"
+                   },
+                   {
+                       "name":  "threejs-webxr",
+                       "description":  "VR and AR in three.js with WebXR: session buttons, headset camera rigs, controllers and hands, pointing, grabbing, teleporting, AR surface placement and comfort settings, on WebGL or with WebGPU and TSL. Use when building for a headset or phone AR, or handling controller or hand input.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\threejs-webxr\\SKILL.md"
+                   },
+                   {
                        "name":  "trend-spotter",
                        "description":  "Scans what is breaking in your niche right now — formats, sounds, angles — and tells you which trends actually fit your brand, and which to sit out. Use when the user says \"what\u0027s trending in my niche\", \"what should I make this week\", \"is this trend worth doing\", \"find me a format that\u0027s working\".",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\trend-spotter\\SKILL.md"
@@ -2341,6 +2436,11 @@
                        "name":  "vue-expert",
                        "description":  "Builds Vue 3 components with Composition API patterns, renders Vue on the server without Nuxt, sets up Pinia stores, scaffolds Quasar/Capacitor mobile apps, implements PWA features, and optimises Vite builds. Use when creating Vue 3 applications with Composition API, writing reusable composables, managing state with Pinia, building hybrid mobile apps with Quasar or Capacitor, configuring service workers, or tuning Vite configuration and TypeScript integration. For Nuxt projects, use nuxt-expert.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\vue-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "watch",
+                       "description":  "Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so it can answer questions about what\u0027s in the video. With a Gemini API key, Google\u0027s agentic video model watches the full video instead.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\watch-video\\SKILL.md"
                    },
                    {
                        "name":  "web-artifacts-builder",
