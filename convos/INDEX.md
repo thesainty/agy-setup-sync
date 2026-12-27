@@ -1,12 +1,18 @@
 # Synced Conversations Index
 
-Updated: 2026-12-26 21:27 (73 conversations across PCs)
+Updated: 2026-12-27 09:49 (80 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
+| 2026-12-27 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-27-fd2ee67e.md) | 69 | `fd2ee67e` |
+| 2026-12-27 | [Help me connect to my existing private GitHub repository: https://gith...](./2026-12-27-74bdd681.md) | 73 | `74bdd681` |
+| 2026-12-27 | [i am now downloading a copy of my data in chatgpt, who do i export it ...](./2026-12-27-49ff10c2.md) | 2 | `49ff10c2` |
+| 2026-12-27 | [i would like to create a website hosting on netlify, on github too. th...](./2026-12-27-2e78dc1f.md) | 81 | `2e78dc1f` |
 | 2026-12-26 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-26-fd2ee67e.md) | 68 | `fd2ee67e` |
 | 2026-12-26 | [how to sync agy (this pc) to my office PC](./2026-12-26-f6ee0567.md) | 6 | `f6ee0567` |
+| 2026-12-26 | [study these references and write a detailed prompt guide for yourself....](./2026-12-26-eb718b00.md) | 1 | `eb718b00` |
 | 2026-12-26 | [Conversation bdbd49b2](./2026-12-26-bdbd49b2.md) | 0 | `bdbd49b2` |
+| 2026-12-26 | [i have downloaded the antigravity app on appstore. and i want to do a ...](./2026-12-26-b36313f8.md) | 3 | `b36313f8` |
 | 2026-12-26 | [are you familiar with the credits in elevenlabs?](./2026-12-26-b095e154.md) | 3 | `b095e154` |
 | 2026-12-26 | [Conversation a0bbbca0](./2026-12-26-a0bbbca0.md) | 0 | `a0bbbca0` |
 | 2026-12-26 | [Conversation 9b23de6b](./2026-12-26-9b23de6b.md) | 0 | `9b23de6b` |
@@ -16,6 +22,7 @@ Updated: 2026-12-26 21:27 (73 conversations across PCs)
 | 2026-12-26 | [can you create an explainer video on how a heavy equipment excavator w...](./2026-12-26-4d40b09c.md) | 1 | `4d40b09c` |
 | 2026-12-26 | [i would like you to create a bat file the check pc integrity and all. ...](./2026-12-26-256d2a07.md) | 28 | `256d2a07` |
 | 2026-12-26 | [fly a drone from the rooftops down to street level through a photoreal...](./2026-12-26-097131d1.md) | 5 | `097131d1` |
+| 2026-12-26 | [when you're done reading make a 10 sec demo](./2026-12-26-057d90c1.md) | 4 | `057d90c1` |
 | 2026-12-25 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-25-fd2ee67e.md) | 45 | `fd2ee67e` |
 | 2026-12-25 | [how to sync agy (this pc) to my office PC](./2026-12-25-f6ee0567.md) | 1 | `f6ee0567` |
 | 2026-12-25 | [if you were to create an app, what would that be?](./2026-12-25-ba653b1b.md) | 2 | `ba653b1b` |
