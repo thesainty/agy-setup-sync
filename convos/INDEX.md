@@ -1,13 +1,17 @@
 # Synced Conversations Index
 
-Updated: 2026-12-27 09:49 (80 conversations across PCs)
+Updated: 2026-12-27 15:11 (84 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
 | 2026-12-27 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-27-fd2ee67e.md) | 69 | `fd2ee67e` |
+| 2026-12-27 | [Conversation fd170fef](./2026-12-27-fd170fef.md) | 0 | `fd170fef` |
+| 2026-12-27 | [i would like to remove all i follow on facebook, is there a skill that...](./2026-12-27-e44db717.md) | 4 | `e44db717` |
+| 2026-12-27 | [Conversation 874c0ea1](./2026-12-27-874c0ea1.md) | 0 | `874c0ea1` |
+| 2026-12-27 | [i would like you to search compatible skill from claude and install it...](./2026-12-27-7ad8e0af.md) | 102 | `7ad8e0af` |
 | 2026-12-27 | [Help me connect to my existing private GitHub repository: https://gith...](./2026-12-27-74bdd681.md) | 73 | `74bdd681` |
 | 2026-12-27 | [i am now downloading a copy of my data in chatgpt, who do i export it ...](./2026-12-27-49ff10c2.md) | 2 | `49ff10c2` |
-| 2026-12-27 | [i would like to create a website hosting on netlify, on github too. th...](./2026-12-27-2e78dc1f.md) | 81 | `2e78dc1f` |
+| 2026-12-27 | [i would like to create a website hosting on netlify, on github too. th...](./2026-12-27-2e78dc1f.md) | 130 | `2e78dc1f` |
 | 2026-12-26 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-26-fd2ee67e.md) | 68 | `fd2ee67e` |
 | 2026-12-26 | [how to sync agy (this pc) to my office PC](./2026-12-26-f6ee0567.md) | 6 | `f6ee0567` |
 | 2026-12-26 | [study these references and write a detailed prompt guide for yourself....](./2026-12-26-eb718b00.md) | 1 | `eb718b00` |
