@@ -1,0 +1,1763 @@
+{
+  "$comment": "© OmniAiLab ｜ 开发者：Mochiball ｜ OmniAiLab AI建筑与室内设计总设计师（omniailabx.com）— 未经授权禁止复制、传播或二次分发。",
+  "generated_from": "omniarchitect v1.21.2",
+  "skill": {
+    "name": "omniailab-ai-architect",
+    "description": "AI 建筑与室内设计总设计师。八个业务阶段 + 31 项岗位能力，以统一空间模型（Canonical Spatial Model）为唯一几何权威，可产出可编辑 DXF、三维模型、工程量清单、平面确认后的 AI 概念效果图与可编辑 PPTX 提案。可独立运行，检测到平台配置时接入 OmniAiLab 原生创作能力。覆盖 36 类用途的任务书、概念推敲、平面比选、初步设计、表现与交付。",
+    "version": "1.21.2",
+    "license": "MIT（OmniAiLab）—— 见 LICENSE",
+    "root": ".",
+    "frontmatter": {
+      "name": "omniailab-ai-architect",
+      "description": "AI 建筑与室内设计总设计师。八个业务阶段 + 31 项岗位能力，以统一空间模型（Canonical Spatial Model）为唯一几何权威，可产出可编辑 DXF、三维模型、工程量清单、平面确认后的 AI 概念效果图与可编辑 PPTX 提案。可独立运行，检测到平台配置时接入 OmniAiLab 原生创作能力。覆盖 36 类用途的任务书、概念推敲、平面比选、初步设计、表现与交付。",
+      "license": "MIT（OmniAiLab）—— 见 LICENSE",
+      "platform": "OmniAiLab",
+      "homepage_cn": "https://www.omniailabx.com",
+      "homepage_intl": "https://omniailab.cn",
+      "version": "1.21.2",
+      "author": "OmniAiLab",
+      "developer": "Mochiball",
+      "agent_created": "true",
+      "开源仓库": "https://github.com/tomatoparkdao/omniailab-ai-architect",
+      "操作手册": "https://zcn03zgas1zl.feishu.cn/wiki/K1IWwPuBDiQXufkS76Yc3EMPnTd"
+    },
+    "references": [],
+    "soft_references": [
+      "/blob/main/SKILL.md",
+      "RUN-STATUS.md",
+      "SKILL.md",
+      "THIRD_PARTY_NOTICES.md",
+      "adapters/specs",
+      "build_freecad.py",
+      "build_scene.py",
+      "canvas-brief.md",
+      "canvas-jobs.json",
+      "compatibility/agent-skills.md",
+      "concept/deliberation.py",
+      "docs/CLIENT_DELIVERY.md",
+      "docs/CONCEPT_RENDER.md",
+      "docs/CONTENT_AUDIT.md",
+      "docs/DESIGN_CAPABILITY.md",
+      "docs/DESIGN_LEADERSHIP.md",
+      "docs/DESIGN_STYLES.md",
+      "docs/DISCIPLINE_SCOPE_AND_ROUTING.md",
+      "docs/INTENT_ENFORCEMENT.md",
+      "docs/MANUAL.md",
+      "docs/MCP_TOOLS.md",
+      "docs/MULTIDISCIPLINARY_ACCEPTANCE.md",
+      "docs/MULTIDISCIPLINARY_ARCHITECTURE.md",
+      "docs/OMNIAILAB_INTEGRATION.md",
+      "docs/PROJECT_TAXONOMY.md",
+      "docs/REFERENCE_SOURCES.md",
+      "docs/S1_INTAKE.md",
+      "docs/S2_CONCEPT.md",
+      "docs/S2_MULTIDISCIPLINARY_CONCEPT.md",
+      "docs/STYLE_INTEGRATION.md",
+      "docs/VIDEO_PRODUCTION.md",
+      "docs/VISUAL_RECIPES.md",
+      "docs/WORKFLOW.md",
+      "knowledge/INDEX.md",
+      "knowledge/ai-concept-visualization.md",
+      "knowledge/design-presentation-methodology.md",
+      "knowledge/styles/catalog.json",
+      "omniailab.canvas",
+      "omniailab.config.json",
+      "omniarchitect/style",
+      "providers/README.md",
+      "providers/omniailab.api.example.json",
+      "reference-shortlist.md/.json",
+      "schemas/project.schema.json",
+      "style-comparison.json",
+      "style-construction-spec.md",
+      "style-jobs-brief.md",
+      "style-jobs.json",
+      "style-material-spec.json",
+      "style-recommendation.md",
+      "style-space-check.md"
+    ],
+    "lines": 379,
+    "bytes": 23998,
+    "issues": []
+  },
+  "issues": [],
+  "root": ".",
+  "file_count": 333,
+  "total_bytes": 5268205,
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 3801,
+      "sha256_16": "119f87f5af419577"
+    },
+    {
+      "path": "adapters/specs/autocad.md",
+      "size": 1140,
+      "sha256_16": "e6f40eb854bddfca"
+    },
+    {
+      "path": "adapters/specs/blender.md",
+      "size": 1127,
+      "sha256_16": "062c982dc4ecb76a"
+    },
+    {
+      "path": "adapters/specs/freecad.md",
+      "size": 1103,
+      "sha256_16": "d44e66da37026a45"
+    },
+    {
+      "path": "adapters/specs/ifc.md",
+      "size": 1102,
+      "sha256_16": "a414ba9d15c07ffc"
+    },
+    {
+      "path": "adapters/specs/README.md",
+      "size": 2601,
+      "sha256_16": "1a7c059a1bc80a28"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 25418,
+      "sha256_16": "e8182e8d8363bb25"
+    },
+    {
+      "path": "cases/generic-apartment-120.md",
+      "size": 10201,
+      "sha256_16": "349c2571bd4f4f8c"
+    },
+    {
+      "path": "cases/generic-office-500.md",
+      "size": 10062,
+      "sha256_16": "6b8933bdc9117eb4"
+    },
+    {
+      "path": "cases/generic-restaurant-200.md",
+      "size": 9959,
+      "sha256_16": "88bc8c51f7a9912d"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 145227,
+      "sha256_16": "3b040610a76270d1"
+    },
+    {
+      "path": "compatibility/agent-skills.md",
+      "size": 4986,
+      "sha256_16": "c3a68f702f12f9eb"
+    },
+    {
+      "path": "compatibility/codex.md",
+      "size": 3262,
+      "sha256_16": "bb6f412b9f8a522f"
+    },
+    {
+      "path": "compatibility/mcp.servers.example.json.md",
+      "size": 2486,
+      "sha256_16": "9c86f6e41394ed71"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "size": 9710,
+      "sha256_16": "2c984e5280c27047"
+    },
+    {
+      "path": "docs/brand-policy.json",
+      "size": 44531,
+      "sha256_16": "809aeade7b61df3b"
+    },
+    {
+      "path": "docs/BRAND_POLICY.md",
+      "size": 20596,
+      "sha256_16": "c390c83d81144a95"
+    },
+    {
+      "path": "docs/CLIENT_DELIVERY.md",
+      "size": 8856,
+      "sha256_16": "f5057d4d2cdd8af8"
+    },
+    {
+      "path": "docs/CONCEPT_PROPOSAL.md",
+      "size": 16814,
+      "sha256_16": "bd983a25175eb7d0"
+    },
+    {
+      "path": "docs/CONCEPT_RENDER.md",
+      "size": 9089,
+      "sha256_16": "57a51bfeb0e61d94"
+    },
+    {
+      "path": "docs/content-audit.json",
+      "size": 1491,
+      "sha256_16": "0da3d330b1ee8cee"
+    },
+    {
+      "path": "docs/CONTENT_AUDIT.md",
+      "size": 2114,
+      "sha256_16": "24c72c890c28c95e"
+    },
+    {
+      "path": "docs/DESIGN_CAPABILITY.md",
+      "size": 7759,
+      "sha256_16": "05c5b918368d6659"
+    },
+    {
+      "path": "docs/DESIGN_CRITERIA.md",
+      "size": 6435,
+      "sha256_16": "cad8a8b52388f29d"
+    },
+    {
+      "path": "docs/DESIGN_HANDOFF.md",
+      "size": 5977,
+      "sha256_16": "a94960a7a5e194f3"
+    },
+    {
+      "path": "docs/DESIGN_LEADERSHIP.md",
+      "size": 8991,
+      "sha256_16": "750fd85af1ff1dd2"
+    },
+    {
+      "path": "docs/DESIGN_STYLES.md",
+      "size": 6220,
+      "sha256_16": "13ede8dd423d9549"
+    },
+    {
+      "path": "docs/DISCIPLINE_SCOPE_AND_ROUTING.md",
+      "size": 7237,
+      "sha256_16": "0220a57e56be8417"
+    },
+    {
+      "path": "docs/INSTALL.md",
+      "size": 6970,
+      "sha256_16": "2265e25b6fb8d8ad"
+    },
+    {
+      "path": "docs/INTENT_ENFORCEMENT.md",
+      "size": 8672,
+      "sha256_16": "124a98d4c8aba7b3"
+    },
+    {
+      "path": "docs/MANUAL.md",
+      "size": 52163,
+      "sha256_16": "420aca0e077a4f91"
+    },
+    {
+      "path": "docs/MCP_TOOLS.md",
+      "size": 6194,
+      "sha256_16": "0e3fc30f1ebfaf43"
+    },
+    {
+      "path": "docs/MULTIDISCIPLINARY_ACCEPTANCE.md",
+      "size": 6919,
+      "sha256_16": "2c3a81d9c41f9360"
+    },
+    {
+      "path": "docs/MULTIDISCIPLINARY_ARCHITECTURE.md",
+      "size": 6638,
+      "sha256_16": "68adf1c3ede410fb"
+    },
+    {
+      "path": "docs/OMNIAILAB_INTEGRATION.md",
+      "size": 10752,
+      "sha256_16": "b885df51a66df99b"
+    },
+    {
+      "path": "docs/PRESENTATION.md",
+      "size": 5510,
+      "sha256_16": "0ddcc6e6fe5d3a93"
+    },
+    {
+      "path": "docs/PROJECT_TAXONOMY.md",
+      "size": 8220,
+      "sha256_16": "f0fef77a8c732c18"
+    },
+    {
+      "path": "docs/REFERENCE_SOURCES.md",
+      "size": 18294,
+      "sha256_16": "ea346de5d500849d"
+    },
+    {
+      "path": "docs/S1_INTAKE.md",
+      "size": 16060,
+      "sha256_16": "e8040a70959df5e8"
+    },
+    {
+      "path": "docs/S2_CONCEPT.md",
+      "size": 19898,
+      "sha256_16": "8486d77262eb150d"
+    },
+    {
+      "path": "docs/S2_MULTIDISCIPLINARY_CONCEPT.md",
+      "size": 7009,
+      "sha256_16": "34125ac6d54b7bdf"
+    },
+    {
+      "path": "docs/S3_S8_STATUS.md",
+      "size": 8486,
+      "sha256_16": "47d7c87c35146029"
+    },
+    {
+      "path": "docs/SECTOR_DESIGN.md",
+      "size": 11345,
+      "sha256_16": "2240819c2670fc2b"
+    },
+    {
+      "path": "docs/STYLE_INTEGRATION.md",
+      "size": 6205,
+      "sha256_16": "f3b209aac69184fb"
+    },
+    {
+      "path": "docs/TABLES.md",
+      "size": 8687,
+      "sha256_16": "bdfd02374ed661b1"
+    },
+    {
+      "path": "docs/VIDEO_PRODUCTION.md",
+      "size": 6466,
+      "sha256_16": "8e452133965cd8b5"
+    },
+    {
+      "path": "docs/VISUAL_AUDIT.md",
+      "size": 6584,
+      "sha256_16": "49f282a24d1d4492"
+    },
+    {
+      "path": "docs/VISUAL_BRIEF.md",
+      "size": 8483,
+      "sha256_16": "b2537a416590cafe"
+    },
+    {
+      "path": "docs/VISUAL_RECIPES.md",
+      "size": 6509,
+      "sha256_16": "622843d2782a8cd8"
+    },
+    {
+      "path": "docs/WORKFLOW.md",
+      "size": 10340,
+      "sha256_16": "81a1fc69d10a352f"
+    },
+    {
+      "path": "examples/cold-start-prompts.md",
+      "size": 4365,
+      "sha256_16": "117e960bdb3befee"
+    },
+    {
+      "path": "examples/deliverable-checklist.md",
+      "size": 2751,
+      "sha256_16": "dc3f8ba3ef360b96"
+    },
+    {
+      "path": "examples/demo-brief.md",
+      "size": 1956,
+      "sha256_16": "1aae38038a3818e8"
+    },
+    {
+      "path": "examples/README.md",
+      "size": 1709,
+      "sha256_16": "91b877ad405a6ea2"
+    },
+    {
+      "path": "examples/styles/01-recommendation-three-options.md",
+      "size": 6134,
+      "sha256_16": "b9c8fb206b81a6fd"
+    },
+    {
+      "path": "examples/styles/02-italian-minimal-living-room-prompt.md",
+      "size": 6181,
+      "sha256_16": "e566718dc556619e"
+    },
+    {
+      "path": "examples/styles/03-five-rooms-consistency.json",
+      "size": 41315,
+      "sha256_16": "06e9cb5d36f44526"
+    },
+    {
+      "path": "examples/styles/03-five-rooms-consistency.md",
+      "size": 1919,
+      "sha256_16": "e1b6b77c44e749b4"
+    },
+    {
+      "path": "examples/styles/04-partial-renovation-prompt.md",
+      "size": 6364,
+      "sha256_16": "5bef9f3bd7d02c7f"
+    },
+    {
+      "path": "examples/styles/05-three-styles-comparison.md",
+      "size": 2116,
+      "sha256_16": "211a6226c4094f64"
+    },
+    {
+      "path": "examples/styles/06-jobs-brief.md",
+      "size": 12736,
+      "sha256_16": "799c17ceaca56798"
+    },
+    {
+      "path": "examples/styles/06-jobs-package.json",
+      "size": 20250,
+      "sha256_16": "106687fdcc3035d5"
+    },
+    {
+      "path": "examples/styles/README.md",
+      "size": 3107,
+      "sha256_16": "018ce723529acadc"
+    },
+    {
+      "path": "installer/install.py",
+      "size": 3873,
+      "sha256_16": "c1dd7ef88c2e2d71"
+    },
+    {
+      "path": "installer/manifest.json",
+      "size": 45533,
+      "sha256_16": "95c9f7d3c4e0b0ca"
+    },
+    {
+      "path": "installer/verify_install.py",
+      "size": 4033,
+      "sha256_16": "35ca5dd085bb9112"
+    },
+    {
+      "path": "knowledge/ai-concept-visualization.md",
+      "size": 8570,
+      "sha256_16": "4d3b8e0bf89177ef"
+    },
+    {
+      "path": "knowledge/architectural-design-principles.md",
+      "size": 14482,
+      "sha256_16": "5e4d58951acc42e8"
+    },
+    {
+      "path": "knowledge/bim-modeling-principles.md",
+      "size": 9230,
+      "sha256_16": "5c5dbcbb087ce2c8"
+    },
+    {
+      "path": "knowledge/building-systems-coordination.md",
+      "size": 10477,
+      "sha256_16": "32be6f09dc208a40"
+    },
+    {
+      "path": "knowledge/cad-drawing-standards.md",
+      "size": 9605,
+      "sha256_16": "1b00cfba83cdd746"
+    },
+    {
+      "path": "knowledge/construction-detailing.md",
+      "size": 9916,
+      "sha256_16": "c50f539a64ba6c84"
+    },
+    {
+      "path": "knowledge/design-deliberation-methods.md",
+      "size": 9767,
+      "sha256_16": "c8d8bc63376bbb98"
+    },
+    {
+      "path": "knowledge/design-presentation-methodology.md",
+      "size": 9397,
+      "sha256_16": "50b77c45dabe2dd6"
+    },
+    {
+      "path": "knowledge/design-review-checklists.md",
+      "size": 9583,
+      "sha256_16": "e528d4443b490503"
+    },
+    {
+      "path": "knowledge/human-ergonomics.md",
+      "size": 10480,
+      "sha256_16": "4d1c773f0ba87adb"
+    },
+    {
+      "path": "knowledge/INDEX.md",
+      "size": 14573,
+      "sha256_16": "15d159c95ddaaa08"
+    },
+    {
+      "path": "knowledge/interior-design-methodology.md",
+      "size": 12335,
+      "sha256_16": "98b1d86026320887"
+    },
+    {
+      "path": "knowledge/landscape-design-methodology.md",
+      "size": 9891,
+      "sha256_16": "5751a54d43ae4d44"
+    },
+    {
+      "path": "knowledge/library/catalog.json",
+      "size": 62429,
+      "sha256_16": "c7032a92a04b70ee"
+    },
+    {
+      "path": "knowledge/lighting-design.md",
+      "size": 10305,
+      "sha256_16": "02ce7f58d87f1278"
+    },
+    {
+      "path": "knowledge/material-and-finish-selection.md",
+      "size": 10160,
+      "sha256_16": "cfad181097a8e151"
+    },
+    {
+      "path": "knowledge/spatial-planning.md",
+      "size": 11226,
+      "sha256_16": "2f34df2eecf12217"
+    },
+    {
+      "path": "knowledge/styles/african-contemporary.json",
+      "size": 12328,
+      "sha256_16": "f708e182c8a6f78a"
+    },
+    {
+      "path": "knowledge/styles/american-classic.json",
+      "size": 12039,
+      "sha256_16": "656cc517f5fa1978"
+    },
+    {
+      "path": "knowledge/styles/american-country.json",
+      "size": 11459,
+      "sha256_16": "8b45e5cfa029c7a5"
+    },
+    {
+      "path": "knowledge/styles/art-deco.json",
+      "size": 11560,
+      "sha256_16": "7fd21bbb8c34a35a"
+    },
+    {
+      "path": "knowledge/styles/bauhaus.json",
+      "size": 11085,
+      "sha256_16": "7363fc8ea4c46a57"
+    },
+    {
+      "path": "knowledge/styles/biophilic.json",
+      "size": 13103,
+      "sha256_16": "dd588ff8a2ef78e9"
+    },
+    {
+      "path": "knowledge/styles/brutalist.json",
+      "size": 12676,
+      "sha256_16": "34dffaec65dbe74d"
+    },
+    {
+      "path": "knowledge/styles/catalog.json",
+      "size": 77055,
+      "sha256_16": "16f30ad594a648fd"
+    },
+    {
+      "path": "knowledge/styles/chinese-neo-classical.json",
+      "size": 12418,
+      "sha256_16": "f57bde4938484226"
+    },
+    {
+      "path": "knowledge/styles/chinese-traditional.json",
+      "size": 12053,
+      "sha256_16": "e8044a200246cced"
+    },
+    {
+      "path": "knowledge/styles/contemporary-luxury.json",
+      "size": 11157,
+      "sha256_16": "20832478a04edb06"
+    },
+    {
+      "path": "knowledge/styles/corporate-contemporary.json",
+      "size": 11492,
+      "sha256_16": "2949a3813dab01e1"
+    },
+    {
+      "path": "knowledge/styles/cyberpunk.json",
+      "size": 12115,
+      "sha256_16": "3dae3631a49af318"
+    },
+    {
+      "path": "knowledge/styles/deconstructivism.json",
+      "size": 11773,
+      "sha256_16": "0fded781fd138c99"
+    },
+    {
+      "path": "knowledge/styles/earth-adobe.json",
+      "size": 11756,
+      "sha256_16": "322ab3cc0c785e11"
+    },
+    {
+      "path": "knowledge/styles/english-country.json",
+      "size": 11775,
+      "sha256_16": "fdf8530b3792a034"
+    },
+    {
+      "path": "knowledge/styles/european-classical.json",
+      "size": 12503,
+      "sha256_16": "eedd7b7b067c1a15"
+    },
+    {
+      "path": "knowledge/styles/french-romantic.json",
+      "size": 12943,
+      "sha256_16": "e3ddc9090dd75db6"
+    },
+    {
+      "path": "knowledge/styles/indian-contemporary.json",
+      "size": 12219,
+      "sha256_16": "0877a23c8f90a180"
+    },
+    {
+      "path": "knowledge/styles/industrial-loft.json",
+      "size": 12687,
+      "sha256_16": "71020050e26d19a0"
+    },
+    {
+      "path": "knowledge/styles/italian-minimal.json",
+      "size": 11295,
+      "sha256_16": "e7d6fae4ce0da59c"
+    },
+    {
+      "path": "knowledge/styles/japandi.json",
+      "size": 10931,
+      "sha256_16": "d56fef4afc438286"
+    },
+    {
+      "path": "knowledge/styles/japanese-zen.json",
+      "size": 11972,
+      "sha256_16": "ed457a76b61f0772"
+    },
+    {
+      "path": "knowledge/styles/korean-minimal.json",
+      "size": 11921,
+      "sha256_16": "ebab4a241cd2c130"
+    },
+    {
+      "path": "knowledge/styles/mediterranean.json",
+      "size": 11470,
+      "sha256_16": "b7cf61564df9ad44"
+    },
+    {
+      "path": "knowledge/styles/memphis.json",
+      "size": 12766,
+      "sha256_16": "121a04ccd2e36a33"
+    },
+    {
+      "path": "knowledge/styles/mexican-hacienda.json",
+      "size": 12314,
+      "sha256_16": "3e849eb5fd0837b2"
+    },
+    {
+      "path": "knowledge/styles/mid-century-modern.json",
+      "size": 11530,
+      "sha256_16": "6facc05fb90910d9"
+    },
+    {
+      "path": "knowledge/styles/middle-eastern-luxury.json",
+      "size": 12109,
+      "sha256_16": "2a7cdac141e2e0d3"
+    },
+    {
+      "path": "knowledge/styles/modern-minimalism.json",
+      "size": 11629,
+      "sha256_16": "72e271152e52c70f"
+    },
+    {
+      "path": "knowledge/styles/modernist-classic.json",
+      "size": 10694,
+      "sha256_16": "3a60e6850702a299"
+    },
+    {
+      "path": "knowledge/styles/moroccan.json",
+      "size": 11724,
+      "sha256_16": "133524cd3afaba4e"
+    },
+    {
+      "path": "knowledge/styles/neoclassical.json",
+      "size": 12320,
+      "sha256_16": "3c6c9b1a36ef1f81"
+    },
+    {
+      "path": "knowledge/styles/organic-modern.json",
+      "size": 11322,
+      "sha256_16": "2e8c72a101fd1375"
+    },
+    {
+      "path": "knowledge/styles/parametric-futurism.json",
+      "size": 12183,
+      "sha256_16": "13a17a8a4d053189"
+    },
+    {
+      "path": "knowledge/styles/postmodern.json",
+      "size": 12737,
+      "sha256_16": "41e6435fa8f9fed9"
+    },
+    {
+      "path": "knowledge/styles/retro-70s.json",
+      "size": 11578,
+      "sha256_16": "a1bf359669d6faf9"
+    },
+    {
+      "path": "knowledge/styles/rustic-natural.json",
+      "size": 11418,
+      "sha256_16": "d00173595337570d"
+    },
+    {
+      "path": "knowledge/styles/scandinavian.json",
+      "size": 10743,
+      "sha256_16": "be72525a9a554407"
+    },
+    {
+      "path": "knowledge/styles/sci-fi-minimal.json",
+      "size": 11646,
+      "sha256_16": "4632eb8fd113d69f"
+    },
+    {
+      "path": "knowledge/styles/southeast-asian-tropical.json",
+      "size": 12354,
+      "sha256_16": "3a42a4308065acfc"
+    },
+    {
+      "path": "knowledge/styles/steampunk.json",
+      "size": 12784,
+      "sha256_16": "3bf40edc0f51b260"
+    },
+    {
+      "path": "knowledge/styles/surrealist-interior.json",
+      "size": 12130,
+      "sha256_16": "0e8af4e626ff777b"
+    },
+    {
+      "path": "knowledge/styles/tropical-resort.json",
+      "size": 11735,
+      "sha256_16": "9c8dff1bc1b4dacb"
+    },
+    {
+      "path": "knowledge/styles/victorian.json",
+      "size": 11479,
+      "sha256_16": "80681939fe20b297"
+    },
+    {
+      "path": "knowledge/styles/vintage-european.json",
+      "size": 13195,
+      "sha256_16": "c6ca8cb94e921131"
+    },
+    {
+      "path": "knowledge/styles/wabi-sabi.json",
+      "size": 12054,
+      "sha256_16": "4369384d236af734"
+    },
+    {
+      "path": "knowledge/styles/warehouse-conversion.json",
+      "size": 13299,
+      "sha256_16": "c90a00e1d65f7d62"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1121,
+      "sha256_16": "1633de4ae5f31bd5"
+    },
+    {
+      "path": "LICENSES/README.md",
+      "size": 2729,
+      "sha256_16": "df653235754742b2"
+    },
+    {
+      "path": "mcp.json.example",
+      "size": 1764,
+      "sha256_16": "827a7d3f706aa4bc"
+    },
+    {
+      "path": "omniarchitect/__init__.py",
+      "size": 4563,
+      "sha256_16": "b885e298d377e0f0"
+    },
+    {
+      "path": "omniarchitect/__main__.py",
+      "size": 346,
+      "sha256_16": "859c1a51df8b487a"
+    },
+    {
+      "path": "omniarchitect/adapters/__init__.py",
+      "size": 1591,
+      "sha256_16": "de1e7bbc529f5a77"
+    },
+    {
+      "path": "omniarchitect/adapters/base.py",
+      "size": 4313,
+      "sha256_16": "a89d710a877a2210"
+    },
+    {
+      "path": "omniarchitect/adapters/blender.py",
+      "size": 15482,
+      "sha256_16": "0dcedb8b2967f18c"
+    },
+    {
+      "path": "omniarchitect/adapters/drawing.py",
+      "size": 13307,
+      "sha256_16": "4fd3506abc8e763c"
+    },
+    {
+      "path": "omniarchitect/adapters/dxf.py",
+      "size": 14985,
+      "sha256_16": "dbd76cf2ea8952b5"
+    },
+    {
+      "path": "omniarchitect/adapters/dxf_r12.py",
+      "size": 7925,
+      "sha256_16": "a238c36012a083ba"
+    },
+    {
+      "path": "omniarchitect/adapters/freecad.py",
+      "size": 4611,
+      "sha256_16": "576eec16bf8cbbe4"
+    },
+    {
+      "path": "omniarchitect/adapters/ifc.py",
+      "size": 8776,
+      "sha256_16": "c475294e19fafb89"
+    },
+    {
+      "path": "omniarchitect/adapters/mesh.py",
+      "size": 18022,
+      "sha256_16": "282ec5d68c7875a2"
+    },
+    {
+      "path": "omniarchitect/adapters/render.py",
+      "size": 13972,
+      "sha256_16": "4538e9d448b11b20"
+    },
+    {
+      "path": "omniarchitect/brand_policy.py",
+      "size": 66614,
+      "sha256_16": "7eb1f42b4bb9cbac"
+    },
+    {
+      "path": "omniarchitect/changes.py",
+      "size": 59289,
+      "sha256_16": "1074e4c10dad98b6"
+    },
+    {
+      "path": "omniarchitect/cli.py",
+      "size": 43726,
+      "sha256_16": "4b4c1a39b94c750e"
+    },
+    {
+      "path": "omniarchitect/cli_v11.py",
+      "size": 24743,
+      "sha256_16": "ce98729ae7a927fb"
+    },
+    {
+      "path": "omniarchitect/compliance.py",
+      "size": 14163,
+      "sha256_16": "136f36505b255f7c"
+    },
+    {
+      "path": "omniarchitect/compliance_audit.py",
+      "size": 18075,
+      "sha256_16": "7aa23eab3c8558f4"
+    },
+    {
+      "path": "omniarchitect/concept/__init__.py",
+      "size": 20690,
+      "sha256_16": "56feaa636e47bf11"
+    },
+    {
+      "path": "omniarchitect/concept/anim.py",
+      "size": 9739,
+      "sha256_16": "1ec5822c30cf98f4"
+    },
+    {
+      "path": "omniarchitect/concept/cli.py",
+      "size": 11652,
+      "sha256_16": "a2ab39e7bde7cad5"
+    },
+    {
+      "path": "omniarchitect/concept/compare.py",
+      "size": 22460,
+      "sha256_16": "c1a1d3d97cfc14e1"
+    },
+    {
+      "path": "omniarchitect/concept/context.py",
+      "size": 23941,
+      "sha256_16": "b1a0d501cce9a32c"
+    },
+    {
+      "path": "omniarchitect/concept/curation.py",
+      "size": 14414,
+      "sha256_16": "b4fc81aeb620a03e"
+    },
+    {
+      "path": "omniarchitect/concept/deck.py",
+      "size": 13277,
+      "sha256_16": "f64a6b618dd6ee57"
+    },
+    {
+      "path": "omniarchitect/concept/deliberation.py",
+      "size": 82752,
+      "sha256_16": "bab38c04c6f2fbd2"
+    },
+    {
+      "path": "omniarchitect/concept/diagrams.py",
+      "size": 80094,
+      "sha256_16": "574dda01c99fc800"
+    },
+    {
+      "path": "omniarchitect/concept/directions.py",
+      "size": 44117,
+      "sha256_16": "9c9f6d331003b491"
+    },
+    {
+      "path": "omniarchitect/concept/disciplines.py",
+      "size": 20058,
+      "sha256_16": "0453e23096f1c971"
+    },
+    {
+      "path": "omniarchitect/concept/evolution.py",
+      "size": 19761,
+      "sha256_16": "d381e332c2bd8afa"
+    },
+    {
+      "path": "omniarchitect/concept/gate.py",
+      "size": 43587,
+      "sha256_16": "d60ac075ca246904"
+    },
+    {
+      "path": "omniarchitect/concept/handoff.py",
+      "size": 36227,
+      "sha256_16": "3ab46b3a6274f1a0"
+    },
+    {
+      "path": "omniarchitect/concept/iso.py",
+      "size": 10989,
+      "sha256_16": "34b4ab7624fcd933"
+    },
+    {
+      "path": "omniarchitect/concept/layout.py",
+      "size": 57644,
+      "sha256_16": "a660313723723374"
+    },
+    {
+      "path": "omniarchitect/concept/moodboard.py",
+      "size": 14890,
+      "sha256_16": "61f45514c0d7933c"
+    },
+    {
+      "path": "omniarchitect/concept/palette.py",
+      "size": 16181,
+      "sha256_16": "d17907489b33c9f4"
+    },
+    {
+      "path": "omniarchitect/concept/plate.py",
+      "size": 22379,
+      "sha256_16": "216894afca6091dc"
+    },
+    {
+      "path": "omniarchitect/concept/proposal.py",
+      "size": 65680,
+      "sha256_16": "a27e9ecc61156e11"
+    },
+    {
+      "path": "omniarchitect/concept/prototypes.py",
+      "size": 37273,
+      "sha256_16": "f195410d927a8c93"
+    },
+    {
+      "path": "omniarchitect/concept/quick.py",
+      "size": 14007,
+      "sha256_16": "5d496276e4a277e1"
+    },
+    {
+      "path": "omniarchitect/concept/references.py",
+      "size": 21921,
+      "sha256_16": "b15abc65f344c863"
+    },
+    {
+      "path": "omniarchitect/concept/visual.py",
+      "size": 45469,
+      "sha256_16": "a40faf63fba09f7e"
+    },
+    {
+      "path": "omniarchitect/conformance.py",
+      "size": 19640,
+      "sha256_16": "c6dca97c03f78725"
+    },
+    {
+      "path": "omniarchitect/consistency.py",
+      "size": 7052,
+      "sha256_16": "b8d7212a97026110"
+    },
+    {
+      "path": "omniarchitect/demo.py",
+      "size": 9491,
+      "sha256_16": "c8ad71c59b534bb1"
+    },
+    {
+      "path": "omniarchitect/design/__init__.py",
+      "size": 1813,
+      "sha256_16": "0441e50bbc977284"
+    },
+    {
+      "path": "omniarchitect/design/enabling.py",
+      "size": 22294,
+      "sha256_16": "7328799a7cfceca1"
+    },
+    {
+      "path": "omniarchitect/design/vocabulary.py",
+      "size": 32464,
+      "sha256_16": "ed10035c17a9c178"
+    },
+    {
+      "path": "omniarchitect/disciplines.py",
+      "size": 39567,
+      "sha256_16": "251871b07a4d176e"
+    },
+    {
+      "path": "omniarchitect/errors.py",
+      "size": 2015,
+      "sha256_16": "a0955da0e37539ab"
+    },
+    {
+      "path": "omniarchitect/existing.py",
+      "size": 9064,
+      "sha256_16": "a623f93414001f4a"
+    },
+    {
+      "path": "omniarchitect/finishes.py",
+      "size": 15195,
+      "sha256_16": "7b72c1581614740e"
+    },
+    {
+      "path": "omniarchitect/geometry.py",
+      "size": 11630,
+      "sha256_16": "be9ef9f1da1690ba"
+    },
+    {
+      "path": "omniarchitect/hardgate.py",
+      "size": 12399,
+      "sha256_16": "9780aa02ae0b5109"
+    },
+    {
+      "path": "omniarchitect/intake/__init__.py",
+      "size": 3321,
+      "sha256_16": "0895e13d4940d011"
+    },
+    {
+      "path": "omniarchitect/intake/cli.py",
+      "size": 14497,
+      "sha256_16": "3aaf0e10e23094c8"
+    },
+    {
+      "path": "omniarchitect/intake/diligence.py",
+      "size": 19185,
+      "sha256_16": "c0d70c1f549c043d"
+    },
+    {
+      "path": "omniarchitect/intake/feasibility.py",
+      "size": 32806,
+      "sha256_16": "9500188f16bb817a"
+    },
+    {
+      "path": "omniarchitect/intake/gate.py",
+      "size": 27060,
+      "sha256_16": "5f3edf8918710602"
+    },
+    {
+      "path": "omniarchitect/intake/guard.py",
+      "size": 7723,
+      "sha256_16": "67743fe09965e758"
+    },
+    {
+      "path": "omniarchitect/intake/interview.py",
+      "size": 30795,
+      "sha256_16": "4ba08aa2f7fd6014"
+    },
+    {
+      "path": "omniarchitect/intake/needs.py",
+      "size": 10980,
+      "sha256_16": "eefc54b5cb3b2315"
+    },
+    {
+      "path": "omniarchitect/intake/opportunities.py",
+      "size": 14907,
+      "sha256_16": "02bad87792dde84b"
+    },
+    {
+      "path": "omniarchitect/intake/profiles.py",
+      "size": 42739,
+      "sha256_16": "6e028d87e86129d1"
+    },
+    {
+      "path": "omniarchitect/intake/report.py",
+      "size": 23701,
+      "sha256_16": "cd5ec1309c8820a5"
+    },
+    {
+      "path": "omniarchitect/integration/__init__.py",
+      "size": 990,
+      "sha256_16": "18b97bd3c5af8c1e"
+    },
+    {
+      "path": "omniarchitect/integration/agent_skills.py",
+      "size": 13019,
+      "sha256_16": "b915ead05a25d52f"
+    },
+    {
+      "path": "omniarchitect/integration/installer.py",
+      "size": 14205,
+      "sha256_16": "329e6a7f551c0c15"
+    },
+    {
+      "path": "omniarchitect/intent.py",
+      "size": 22750,
+      "sha256_16": "0a395b04bc26026b"
+    },
+    {
+      "path": "omniarchitect/interior_surfaces.py",
+      "size": 17552,
+      "sha256_16": "6f1ce06e2519ec83"
+    },
+    {
+      "path": "omniarchitect/knowledge/__init__.py",
+      "size": 641,
+      "sha256_16": "4cb1988ee4164773"
+    },
+    {
+      "path": "omniarchitect/knowledge/loader.py",
+      "size": 15710,
+      "sha256_16": "d10c5ed63dcfeead"
+    },
+    {
+      "path": "omniarchitect/leadership.py",
+      "size": 20587,
+      "sha256_16": "7865975bedeb9df2"
+    },
+    {
+      "path": "omniarchitect/manual.py",
+      "size": 4624,
+      "sha256_16": "01b6ba6322895215"
+    },
+    {
+      "path": "omniarchitect/model.py",
+      "size": 24490,
+      "sha256_16": "84abb78f375cc9e1"
+    },
+    {
+      "path": "omniarchitect/packaging.py",
+      "size": 17373,
+      "sha256_16": "6377dd1fa47a5b87"
+    },
+    {
+      "path": "omniarchitect/paths.py",
+      "size": 6299,
+      "sha256_16": "82501c9595512b8e"
+    },
+    {
+      "path": "omniarchitect/planner.py",
+      "size": 58490,
+      "sha256_16": "7a8ddebc391aa70a"
+    },
+    {
+      "path": "omniarchitect/presentation/__init__.py",
+      "size": 3132,
+      "sha256_16": "bf32cf6aee4dfb52"
+    },
+    {
+      "path": "omniarchitect/presentation/deck.py",
+      "size": 28915,
+      "sha256_16": "32da263e8a6ac16d"
+    },
+    {
+      "path": "omniarchitect/presentation/html.py",
+      "size": 44717,
+      "sha256_16": "a4908f343f65a467"
+    },
+    {
+      "path": "omniarchitect/presentation/layouts.py",
+      "size": 10748,
+      "sha256_16": "19c592719d8b1b52"
+    },
+    {
+      "path": "omniarchitect/presentation/online_doc.py",
+      "size": 22514,
+      "sha256_16": "45f42fa0c3729d26"
+    },
+    {
+      "path": "omniarchitect/presentation/pptx_writer.py",
+      "size": 30786,
+      "sha256_16": "63a9c0f22e84b5bc"
+    },
+    {
+      "path": "omniarchitect/program.py",
+      "size": 7373,
+      "sha256_16": "da6d224fafd7fd7a"
+    },
+    {
+      "path": "omniarchitect/providers/__init__.py",
+      "size": 13353,
+      "sha256_16": "8752affdadd68f4b"
+    },
+    {
+      "path": "omniarchitect/providers/base.py",
+      "size": 19021,
+      "sha256_16": "b0f03ae2a704ae1c"
+    },
+    {
+      "path": "omniarchitect/providers/canvas.py",
+      "size": 46492,
+      "sha256_16": "962a67ecb798a0f3"
+    },
+    {
+      "path": "omniarchitect/providers/local.py",
+      "size": 14583,
+      "sha256_16": "7d17c02de04b2bb4"
+    },
+    {
+      "path": "omniarchitect/providers/omniailab.models.json",
+      "size": 3907,
+      "sha256_16": "c85c7cf20d377a3a"
+    },
+    {
+      "path": "omniarchitect/providers/omniailab.py",
+      "size": 32720,
+      "sha256_16": "6c2e500375ab2350"
+    },
+    {
+      "path": "omniarchitect/quantities.py",
+      "size": 10798,
+      "sha256_16": "0c3317520e0ffe89"
+    },
+    {
+      "path": "omniarchitect/reference.py",
+      "size": 1844,
+      "sha256_16": "b52190937d93dc37"
+    },
+    {
+      "path": "omniarchitect/reference_plan.py",
+      "size": 12704,
+      "sha256_16": "63a5738191989056"
+    },
+    {
+      "path": "omniarchitect/registry.py",
+      "size": 13099,
+      "sha256_16": "f945ec62b03d1335"
+    },
+    {
+      "path": "omniarchitect/research/__init__.py",
+      "size": 2592,
+      "sha256_16": "1dbfa6a745cb96d6"
+    },
+    {
+      "path": "omniarchitect/research/brief.py",
+      "size": 24791,
+      "sha256_16": "7b8ac269b783e0c6"
+    },
+    {
+      "path": "omniarchitect/research/cases.py",
+      "size": 31650,
+      "sha256_16": "76244ef1f57cca81"
+    },
+    {
+      "path": "omniarchitect/research/library.py",
+      "size": 16196,
+      "sha256_16": "7323e2a8c953c77a"
+    },
+    {
+      "path": "omniarchitect/research/preview.py",
+      "size": 23036,
+      "sha256_16": "5f81ee755f2d9b49"
+    },
+    {
+      "path": "omniarchitect/research/report.py",
+      "size": 14059,
+      "sha256_16": "155925c0cdd3e081"
+    },
+    {
+      "path": "omniarchitect/research/research.py",
+      "size": 7943,
+      "sha256_16": "c09d2d6e9c5eb44e"
+    },
+    {
+      "path": "omniarchitect/research/sources.py",
+      "size": 19257,
+      "sha256_16": "d100ec662bbe74d7"
+    },
+    {
+      "path": "omniarchitect/revisions.py",
+      "size": 7432,
+      "sha256_16": "c43807b4cf470b7b"
+    },
+    {
+      "path": "omniarchitect/routing.py",
+      "size": 12295,
+      "sha256_16": "50d1f47807705d8f"
+    },
+    {
+      "path": "omniarchitect/scenarios.py",
+      "size": 32853,
+      "sha256_16": "2b90f30ef9bd035c"
+    },
+    {
+      "path": "omniarchitect/sector/__init__.py",
+      "size": 1105,
+      "sha256_16": "b9509606f06e2661"
+    },
+    {
+      "path": "omniarchitect/sector/brief.py",
+      "size": 30949,
+      "sha256_16": "380b08d2b98c3c39"
+    },
+    {
+      "path": "omniarchitect/sector/check.py",
+      "size": 11120,
+      "sha256_16": "a94b4c6509d7ec5e"
+    },
+    {
+      "path": "omniarchitect/sector/deepening.py",
+      "size": 29095,
+      "sha256_16": "53cae9e2dbade46b"
+    },
+    {
+      "path": "omniarchitect/sector/landscape_delivery.py",
+      "size": 15230,
+      "sha256_16": "326c1c8ffe3f69bf"
+    },
+    {
+      "path": "omniarchitect/sector/landscape_sheets.py",
+      "size": 20576,
+      "sha256_16": "5dba386f2060a7f3"
+    },
+    {
+      "path": "omniarchitect/sector/layout.py",
+      "size": 27210,
+      "sha256_16": "b65a602b3d318e81"
+    },
+    {
+      "path": "omniarchitect/sector/levels.py",
+      "size": 5680,
+      "sha256_16": "e74fdd845a8c5a1f"
+    },
+    {
+      "path": "omniarchitect/sector/model_preview.py",
+      "size": 5958,
+      "sha256_16": "379d4565f1ed8015"
+    },
+    {
+      "path": "omniarchitect/sector/moves.py",
+      "size": 36186,
+      "sha256_16": "d738936e2b774390"
+    },
+    {
+      "path": "omniarchitect/sector/parti.py",
+      "size": 38921,
+      "sha256_16": "d5afd533663b29ea"
+    },
+    {
+      "path": "omniarchitect/sector/plandraw.py",
+      "size": 15010,
+      "sha256_16": "dc910904fb20ce8a"
+    },
+    {
+      "path": "omniarchitect/sector/plans.py",
+      "size": 38920,
+      "sha256_16": "0a18b362b93a9971"
+    },
+    {
+      "path": "omniarchitect/sector/program.py",
+      "size": 18157,
+      "sha256_16": "424ed448601bbb5c"
+    },
+    {
+      "path": "omniarchitect/sector/site.py",
+      "size": 28272,
+      "sha256_16": "d085ea15ed1978cb"
+    },
+    {
+      "path": "omniarchitect/sector/site_delivery.py",
+      "size": 15297,
+      "sha256_16": "61f2610a1aa23a44"
+    },
+    {
+      "path": "omniarchitect/sector/stage.py",
+      "size": 26869,
+      "sha256_16": "c35ab6f47c476679"
+    },
+    {
+      "path": "omniarchitect/sketchup.py",
+      "size": 20957,
+      "sha256_16": "e7baa515372f2e2f"
+    },
+    {
+      "path": "omniarchitect/stage_state.py",
+      "size": 10039,
+      "sha256_16": "44480050db42823f"
+    },
+    {
+      "path": "omniarchitect/stages.py",
+      "size": 26454,
+      "sha256_16": "585341b3aed813df"
+    },
+    {
+      "path": "omniarchitect/studio.py",
+      "size": 11729,
+      "sha256_16": "8e8cebd53b7832a1"
+    },
+    {
+      "path": "omniarchitect/style/__init__.py",
+      "size": 3572,
+      "sha256_16": "50ed9388e8d93ab7"
+    },
+    {
+      "path": "omniarchitect/style/catalog.py",
+      "size": 11469,
+      "sha256_16": "7034d6e80cdf245f"
+    },
+    {
+      "path": "omniarchitect/style/cli.py",
+      "size": 30343,
+      "sha256_16": "eeae24120e0e01f0"
+    },
+    {
+      "path": "omniarchitect/style/compiler.py",
+      "size": 32773,
+      "sha256_16": "5e1697695ee537e2"
+    },
+    {
+      "path": "omniarchitect/style/hooks.py",
+      "size": 18602,
+      "sha256_16": "4b4759780d1ece94"
+    },
+    {
+      "path": "omniarchitect/style/provider_bridge.py",
+      "size": 14654,
+      "sha256_16": "8279bde6c51cf10d"
+    },
+    {
+      "path": "omniarchitect/style/recipes.py",
+      "size": 25099,
+      "sha256_16": "a0c34f6712f897d0"
+    },
+    {
+      "path": "omniarchitect/style/recommender.py",
+      "size": 32767,
+      "sha256_16": "f9c2986262251ba2"
+    },
+    {
+      "path": "omniarchitect/style/resources.py",
+      "size": 4362,
+      "sha256_16": "d646311f12c0bc12"
+    },
+    {
+      "path": "omniarchitect/style/validation.py",
+      "size": 6652,
+      "sha256_16": "7ad61f51e091cde3"
+    },
+    {
+      "path": "omniarchitect/taxonomy.py",
+      "size": 110912,
+      "sha256_16": "b2088ac8b35d15ce"
+    },
+    {
+      "path": "omniarchitect/tools/__init__.py",
+      "size": 953,
+      "sha256_16": "aabc2f4209c7a090"
+    },
+    {
+      "path": "omniarchitect/tools/capability.py",
+      "size": 10877,
+      "sha256_16": "a7d87debbdfe5bdc"
+    },
+    {
+      "path": "omniarchitect/tools/mcp_bridge.py",
+      "size": 19729,
+      "sha256_16": "8bc6277865668502"
+    },
+    {
+      "path": "omniarchitect/tools/registry.py",
+      "size": 21932,
+      "sha256_16": "27957779cf9d4bba"
+    },
+    {
+      "path": "omniarchitect/visual_brief.py",
+      "size": 14584,
+      "sha256_16": "bd4f0b4beca1ffba"
+    },
+    {
+      "path": "omniarchitect/visualref/__init__.py",
+      "size": 3844,
+      "sha256_16": "0820a9526be6a0b2"
+    },
+    {
+      "path": "omniarchitect/visualref/brief.py",
+      "size": 24456,
+      "sha256_16": "e5d13e13a51c2789"
+    },
+    {
+      "path": "omniarchitect/visualref/cli.py",
+      "size": 7230,
+      "sha256_16": "57497e402d23dccf"
+    },
+    {
+      "path": "omniarchitect/visualref/extract.py",
+      "size": 16989,
+      "sha256_16": "118b17b054904b19"
+    },
+    {
+      "path": "omniarchitect/visualref/sources.py",
+      "size": 11293,
+      "sha256_16": "5f13048858d9516f"
+    },
+    {
+      "path": "omniarchitect/workflow.py",
+      "size": 118470,
+      "sha256_16": "6d39daab2f1b0188"
+    },
+    {
+      "path": "omniarchitect/workspace.py",
+      "size": 9216,
+      "sha256_16": "ce04ce140fdce0d6"
+    },
+    {
+      "path": "openai.yaml",
+      "size": 4823,
+      "sha256_16": "ee90391a209c9cf1"
+    },
+    {
+      "path": "providers/omniailab.api.example.json",
+      "size": 2629,
+      "sha256_16": "0b86cc88c08cecde"
+    },
+    {
+      "path": "providers/README.md",
+      "size": 4077,
+      "sha256_16": "5460563d86c68867"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 2100,
+      "sha256_16": "d044013400bf8000"
+    },
+    {
+      "path": "README.md",
+      "size": 63142,
+      "sha256_16": "4f67d06aff9fb739"
+    },
+    {
+      "path": "README_EN.md",
+      "size": 68320,
+      "sha256_16": "83fe2c5a9ec92a12"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 2281,
+      "sha256_16": "a6252d31167b63e4"
+    },
+    {
+      "path": "schemas/case.schema.json",
+      "size": 2518,
+      "sha256_16": "3b37943a17e934bd"
+    },
+    {
+      "path": "schemas/concept-render.schema.json",
+      "size": 4992,
+      "sha256_16": "72fa86406b493a9e"
+    },
+    {
+      "path": "schemas/design-style.schema.json",
+      "size": 10382,
+      "sha256_16": "2d1b7e4b1621c596"
+    },
+    {
+      "path": "schemas/intake.schema.json",
+      "size": 5909,
+      "sha256_16": "f634b24610c44935"
+    },
+    {
+      "path": "schemas/presentation.schema.json",
+      "size": 4460,
+      "sha256_16": "42e25b3516491128"
+    },
+    {
+      "path": "schemas/project.schema.json",
+      "size": 4062,
+      "sha256_16": "5bcdaf3fa1520176"
+    },
+    {
+      "path": "schemas/tool-capability.schema.json",
+      "size": 2595,
+      "sha256_16": "394259d5778b83ea"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 23998,
+      "sha256_16": "d4d7b87cd6294c9a"
+    },
+    {
+      "path": "skills/3d-modeling.md",
+      "size": 5777,
+      "sha256_16": "1072262dda2f1bcf"
+    },
+    {
+      "path": "skills/ai-visualization.md",
+      "size": 6120,
+      "sha256_16": "c2049bfbc6c566eb"
+    },
+    {
+      "path": "skills/architectural-design.md",
+      "size": 5763,
+      "sha256_16": "45c32af9e16c5600"
+    },
+    {
+      "path": "skills/bim-modeling.md",
+      "size": 6094,
+      "sha256_16": "81344db4206cab82"
+    },
+    {
+      "path": "skills/building-services.md",
+      "size": 6623,
+      "sha256_16": "47b569cf88db9a83"
+    },
+    {
+      "path": "skills/cad-drafting.md",
+      "size": 6281,
+      "sha256_16": "41aa9bc1d2b1b984"
+    },
+    {
+      "path": "skills/concept-design.md",
+      "size": 6006,
+      "sha256_16": "726ace0690aca60d"
+    },
+    {
+      "path": "skills/concept-visualization.md",
+      "size": 5905,
+      "sha256_16": "c749c2ef5104e378"
+    },
+    {
+      "path": "skills/construction-detailing.md",
+      "size": 6571,
+      "sha256_16": "ae0dea7fe6543f15"
+    },
+    {
+      "path": "skills/coordination-check.md",
+      "size": 6313,
+      "sha256_16": "05558057da93a036"
+    },
+    {
+      "path": "skills/cost-check.md",
+      "size": 6086,
+      "sha256_16": "a1dc84167953b6d5"
+    },
+    {
+      "path": "skills/create-draw.md",
+      "size": 4505,
+      "sha256_16": "90c3109e97c40c58"
+    },
+    {
+      "path": "skills/delivery.md",
+      "size": 6215,
+      "sha256_16": "2793abb4949598bd"
+    },
+    {
+      "path": "skills/design-brief.md",
+      "size": 6199,
+      "sha256_16": "b88e08fc3dec0e23"
+    },
+    {
+      "path": "skills/design-presentation.md",
+      "size": 7705,
+      "sha256_16": "18348140a5e59c38"
+    },
+    {
+      "path": "skills/design-review.md",
+      "size": 6212,
+      "sha256_16": "cb37051b7f61e05b"
+    },
+    {
+      "path": "skills/documentation.md",
+      "size": 5988,
+      "sha256_16": "ab7a4dbae04d632b"
+    },
+    {
+      "path": "skills/ergonomics.md",
+      "size": 5609,
+      "sha256_16": "8e2b8acc3af46d53"
+    },
+    {
+      "path": "skills/existing-drawing-analysis.md",
+      "size": 4925,
+      "sha256_16": "7f542f6ebf374f22"
+    },
+    {
+      "path": "skills/interior-design.md",
+      "size": 5580,
+      "sha256_16": "546efbf2573e4fde"
+    },
+    {
+      "path": "skills/landscape-design.md",
+      "size": 5794,
+      "sha256_16": "1aca20caef47d197"
+    },
+    {
+      "path": "skills/layout-optimization.md",
+      "size": 5293,
+      "sha256_16": "26011285e59c0862"
+    },
+    {
+      "path": "skills/lighting-design.md",
+      "size": 5572,
+      "sha256_16": "489bc45d7904e157"
+    },
+    {
+      "path": "skills/material-design.md",
+      "size": 5663,
+      "sha256_16": "971cbf2d1e5a9763"
+    },
+    {
+      "path": "skills/material-schedule.md",
+      "size": 5987,
+      "sha256_16": "04108139c107dd15"
+    },
+    {
+      "path": "skills/moodboard-aesthetic-iteration.md",
+      "size": 5311,
+      "sha256_16": "7a95dcae47b08cf6"
+    },
+    {
+      "path": "skills/quantity-takeoff.md",
+      "size": 6056,
+      "sha256_16": "1fc24e795e930850"
+    },
+    {
+      "path": "skills/scene-rendering.md",
+      "size": 6140,
+      "sha256_16": "2ee41c4fe39b5323"
+    },
+    {
+      "path": "skills/site-analysis.md",
+      "size": 5304,
+      "sha256_16": "51288721030942f7"
+    },
+    {
+      "path": "skills/space-planning.md",
+      "size": 5591,
+      "sha256_16": "085822870657f721"
+    },
+    {
+      "path": "skills/walkthrough.md",
+      "size": 6318,
+      "sha256_16": "90488550201e1a43"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 6971,
+      "sha256_16": "18dd7375a7394b3f"
+    },
+    {
+      "path": "VERSION",
+      "size": 8,
+      "sha256_16": "7b8b9916ae3a2439"
+    },
+    {
+      "path": "workflows/interior-full.yaml",
+      "size": 728,
+      "sha256_16": "f47d14ac2fa49a5a"
+    }
+  ],
+  "truncated": false,
+  "entrypoint": "SKILL.md",
+  "python_package": "omniarchitect",
+  "whitelist": "omniarchitect/packaging.py:DIST_DIRS",
+  "standalone": {
+    "requires_platform_account": false,
+    "requires_network": false,
+    "required_python": ">=3.10",
+    "hard_dependencies": []
+  }
+}

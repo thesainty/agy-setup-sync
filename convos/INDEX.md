@@ -1,6 +1,6 @@
 # Synced Conversations Index
 
-Updated: 2026-12-27 15:11 (84 conversations across PCs)
+Updated: 2026-12-28 08:58 (95 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
@@ -68,12 +68,22 @@ Updated: 2026-12-27 15:11 (84 conversations across PCs)
 | 2026-12-20 | [i would like you to search compatible skill from claude and install it...](./2026-12-20-7ad8e0af.md) | 33 | `7ad8e0af` |
 | 2026-12-20 | [Help me connect to my existing private GitHub repository: https://gith...](./2026-12-20-74bdd681.md) | 57 | `74bdd681` |
 | 2026-12-20 | [Build a web app called "HANDY PLAY" for an occupational therapist to m...](./2026-12-20-49c07ece.md) | 202 | `49c07ece` |
+| 2026-12-19 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-19-af7b481c.md) | 27 | `af7b481c` |
+| 2026-12-18 | [Help me connect to my existing private GitHub repository: https://gith...](./2026-12-18-fccb2636.md) | 1 | `fccb2636` |
+| 2026-12-17 | [@[c:\Users\jvaberasturijr\Downloads\threejs-skills-main (1).zip] insta...](./2026-12-17-ded96e85.md) | 2 | `ded96e85` |
+| 2026-12-17 | [Attached is my Documentary Videos studio by RANAsVFX.zip. Do the follo...](./2026-12-17-744a3333.md) | 6 | `744a3333` |
+| 2026-12-16 | [Conversation f226740e](./2026-12-16-f226740e.md) | 0 | `f226740e` |
+| 2026-12-16 | [Conversation ab6eed6d](./2026-12-16-ab6eed6d.md) | 0 | `ab6eed6d` |
+| 2026-12-16 | [Conversation 5b50f421](./2026-12-16-5b50f421.md) | 0 | `5b50f421` |
+| 2026-12-16 | [Conversation 437c1f97](./2026-12-16-437c1f97.md) | 0 | `437c1f97` |
 | 2026-12-15 | [Conversation fefb6382](./2026-12-15-fefb6382.md) | 0 | `fefb6382` |
 | 2026-12-15 | [Conversation 8913ced2](./2026-12-15-8913ced2.md) | 0 | `8913ced2` |
 | 2026-12-15 | [Conversation 867dc1f8](./2026-12-15-867dc1f8.md) | 0 | `867dc1f8` |
 | 2026-12-15 | [Conversation 710908d8](./2026-12-15-710908d8.md) | 0 | `710908d8` |
 | 2026-12-15 | [Conversation 5ce50e61](./2026-12-15-5ce50e61.md) | 0 | `5ce50e61` |
+| 2026-12-15 | [i need a skill that could create a motion in reels, search for this](./2026-12-15-51fb314d.md) | 6 | `51fb314d` |
 | 2026-12-15 | [Conversation 3dc6f597](./2026-12-15-3dc6f597.md) | 0 | `3dc6f597` |
+| 2026-12-15 | [can i access my projects from here? i have projects at home on another...](./2026-12-15-17440190.md) | 3 | `17440190` |
 | 2026-12-13 | [let build a website, uploading the branding collaterals of the company...](./2026-12-13-ae375dca.md) | 15 | `ae375dca` |
 | 2026-12-13 | [Conversation 3170ec2f](./2026-12-13-3170ec2f.md) | 0 | `3170ec2f` |
 | 2026-12-13 | [Conversation 038306ac](./2026-12-13-038306ac.md) | 0 | `038306ac` |
@@ -86,5 +96,6 @@ Updated: 2026-12-27 15:11 (84 conversations across PCs)
 | 2026-11-22 | [Conversation f66fadeb](./2026-11-22-f66fadeb.md) | 0 | `f66fadeb` |
 | 2026-11-22 | [Conversation 9e8071b6](./2026-11-22-9e8071b6.md) | 0 | `9e8071b6` |
 | 2026-11-22 | [Conversation 1568b670](./2026-11-22-1568b670.md) | 0 | `1568b670` |
+| 2026-11-06 | [Build my five-brand interactive content planner for HESREAL, A-Plus To...](./2026-11-06-98f11818.md) | 10 | `98f11818` |
 | 2026-06-12 | [i want you to check this code, lets code this here](./2026-06-12-b39515e1.md) | 40 | `b39515e1` |
 | 2026-06-12 | [i have archive this, pls undo](./2026-06-12-7dfde34e.md) | 3 | `7dfde34e` |
