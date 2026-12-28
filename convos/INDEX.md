@@ -1,9 +1,10 @@
 # Synced Conversations Index
 
-Updated: 2026-12-28 09:03 (95 conversations across PCs)
+Updated: 2026-12-28 13:31 (96 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
+| 2026-12-28 | [i just have sync my pc home to this pc office](./2026-12-28-7e618df9.md) | 3 | `7e618df9` |
 | 2026-12-27 | [search skill that is needed for creatives, reels creation, video editi...](./2026-12-27-fd2ee67e.md) | 69 | `fd2ee67e` |
 | 2026-12-27 | [Conversation fd170fef](./2026-12-27-fd170fef.md) | 0 | `fd170fef` |
 | 2026-12-27 | [i would like to remove all i follow on facebook, is there a skill that...](./2026-12-27-e44db717.md) | 4 | `e44db717` |
