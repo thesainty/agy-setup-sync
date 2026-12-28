@@ -1,6 +1,6 @@
 {
-    "count":  834,
-    "built_at":  "2026-12-28T09:08:30.2958861+08:00",
+    "count":  845,
+    "built_at":  "2026-12-28T16:03:02.7576183+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -3828,6 +3828,51 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\scientific-literature\\skills\\predictingthepast\\SKILL.md"
                    },
                    {
+                       "name":  "code-to-design",
+                       "description":  "Brings an existing local or running web app (React, Vite, Next.js, Angular, Vue, Svelte, or static HTML) into Stitch as editable screens on the canvas, so redesign and exploration start from the real product. Use when the user wants to capture, import, save, or upload their app, a localhost page, or local HTML files into Stitch. Don\u0027t use for extracting only DESIGN.md tokens (use design-md), generating new options for a feature (use explore-designs), or turning Stitch designs into code (use design-to-code).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\code-to-design\\SKILL.md"
+                   },
+                   {
+                       "name":  "design-critique",
+                       "description":  "Gets a UX, visual, and accessibility review of existing Stitch screens or flows from the Stitch design agent and pins the prioritized findings as comments on the canvas. Use when the user asks to critique, review, audit, or get feedback on a design or mockup in Stitch, or on their app\u0027s UI after capturing it. Don\u0027t use for code reviews, design documents, replying to existing canvas comments without a review (use edit-design), or making the fixes themselves (use edit-design or explore-designs).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\design-critique\\SKILL.md"
+                   },
+                   {
+                       "name":  "design-md",
+                       "description":  "Creates, extracts, and applies a Stitch project\u0027s DESIGN.md so Stitch designs match a product\u0027s real colors, type, spacing, and components. Use when the user specifically wants a DESIGN.md or design system in Stitch extracted from their frontend code (CSS, Tailwind, theme files), a brand guide, or a live website, wants to update DESIGN.md, or wants existing Stitch screens restyled to match it. Don\u0027t use for capturing or importing existing apps, HTML pages, or routes into Stitch as editable screens (use code-to-design), architecture or engineering design docs (including a repo design.md about system design), posters, moodboards, brand kits, or social posts (use visual-boards), 16:9 slide decks (use slide-decks), generating new screens or variants (use explore-designs), or implementing designs in code (use design-to-code).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\design-md\\SKILL.md"
+                   },
+                   {
+                       "name":  "design-to-code",
+                       "description":  "Builds a chosen Stitch screen or flow into the user\u0027s local codebase (React, Vue, Angular, Svelte, React Native, or HTML/CSS) using the project\u0027s DESIGN.md and the repo\u0027s existing components, then checks the result against the design. Use when the user wants to implement, build, code, or ship a Stitch design, including screens picked with Add to Chat or an @stitch: reference. Don\u0027t use for bringing existing code into Stitch (use code-to-design), code changes unrelated to a Stitch design, or reviewing code.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\design-to-code\\SKILL.md"
+                   },
+                   {
+                       "name":  "edit-design",
+                       "description":  "Makes small, targeted changes to an existing Stitch screen (spacing, copy, color, contrast, an element\u0027s size or position) without regenerating it, including changes to screens picked with Add to Chat or an @stitch: reference, applying teammates\u0027 canvas comments, and tidying or grouping screens on the canvas. Use when the user asks to tweak, fix, or adjust something specific in an existing Stitch design. Don\u0027t use for new screens, several options, or flows (use explore-designs), a review (use design-critique), or changing code in the workspace (use design-to-code).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\edit-design\\SKILL.md"
+                   },
+                   {
+                       "name":  "explore-designs",
+                       "description":  "Designs new app or website screens and explores design directions in Stitch: a new screen, 2 to 10 side-by-side layout options or variants, multi-step flows, user journeys, or site maps from a description, PRD, sketch, or captured screen, with trade-offs and a recommended direction. Use when the user wants a new app or website screen, layout options, alternatives, variants, a flow, or wireframes before building, for a new feature or an existing product. Don\u0027t use for a small change to one existing screen (use edit-design), a review only (use design-critique), capturing an existing app (use code-to-design), building code (use design-to-code), multi-card comparison boards, moodboards, posters, or uploads (use visual-boards), or 16:9 slide decks (use slide-decks).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\explore-designs\\SKILL.md"
+                   },
+                   {
+                       "name":  "slide-decks",
+                       "description":  "Designs 16:9 visual presentations, pitch decks, quarterly reviews, keynotes, and launch readouts as numbered 16:9 frames arranged left to right on the Stitch canvas, with optional PNG export of the slides. Use when the user wants a new visual slide deck or presentation designed in Stitch. Don\u0027t use for editing existing Google Slides or PowerPoint files, multi-card comparison or KPI boards (use visual-boards), app screens, layout options, or flows (use explore-designs), or building code (use design-to-code).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\slide-decks\\SKILL.md"
+                   },
+                   {
+                       "name":  "stitch-plugin",
+                       "description":  "Entry point for Google Stitch in Antigravity. Use when the user asks for Stitch without a more specific job, wants to open, show, or share a Stitch project, or works with a `.stitch` canvas card, an `@stitch:` reference, or an Add to Chat selection without a clear edit or code goal. Gets the `stitch` CLI ready with the user\u0027s consent, hands off to the CLI\u0027s bundled skill, previews projects inline in chat, and routes to the Stitch workflow skills (design-md, code-to-design, explore-designs, edit-design, design-critique, design-to-code, visual-boards, slide-decks). Don\u0027t use when one of those workflow skills fits the job.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\stitch-plugin\\SKILL.md"
+                   },
+                   {
+                       "name":  "visual-boards",
+                       "description":  "Builds multi-card visual boards on the Stitch canvas and puts the user\u0027s own HTML, Markdown docs, or images onto a Stitch project: architecture or option comparison boards, trade-off matrices, KPI summary boards, moodboards, brand kits, and one-off visual pieces such as a poster or social post. Use when the user wants a visual board, a side-by-side comparison of ideas, a moodboard or brand kit, a poster or social post, or wants their HTML, docs, or images placed on a Stitch project. Don\u0027t use for app or website screens, layout options, or flows (use explore-designs), 16:9 slide decks (use slide-decks), a review of existing screens (use design-critique), or building code (use design-to-code).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\stitch\\skills\\visual-boards\\SKILL.md"
+                   },
+                   {
                        "name":  "alphafold3",
                        "description":  "Folds protein monomers, multimers, nucleic acids, and ligand complexes with AlphaFold 3 on Google Cloud by running full sharded genetic, RNA, and PDB template searches on Cloud Batch followed by open-weights GPU structure prediction on Cloud Run or Cloud Batch, composing with the google-cloud-developer peer plugin. Use when predicting 3D biomolecular structures, generating AlphaFold 3 MSAs and templates from full sequence databases, or evaluating pTM, ipTM, pLDDT, PAE, and clash metrics. Don\u0027t use for classical molecular dynamics, small-molecule-only conformers without biopolymers, or sequence-only homology BLAST without 3D folding.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\structural-biology\\skills\\alphafold3\\SKILL.md"
@@ -3901,6 +3946,16 @@
                        "name":  "uniprot-database",
                        "description":  "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don\u0027t use for sequence alignment, protein folding, or sequence similarity search (use specialized skills for those tasks).",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\structural-biology\\skills\\uniprot_database\\SKILL.md"
+                   },
+                   {
+                       "name":  "supabase",
+                       "description":  "Use when doing ANY task involving Supabase. Triggers: Supabase products (Database, Auth, Edge Functions, Realtime, Storage, Vectors, Cron, Queues); client libraries and SSR integrations (supabase-js, @supabase/ssr) in Next.js, React, SvelteKit, Astro, Remix; auth issues (login, logout, sessions, JWT, cookies, getSession, getUser, getClaims, RLS); Supabase CLI or MCP server; schema changes, migrations, declarative schemas, security audits, Postgres extensions (pg_graphql, pg_cron, pg_vector); debugging and troubleshooting errors or unexpected behavior on Supabase projects (HTTP errors, Postgres errors, RLS surprises, permission denied, schema cache issues, timeouts, Edge Function crashes, Realtime drops, Storage failures) and reading or querying logs (Logs Explorer, ClickHouse).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\supabase\\skills\\supabase\\SKILL.md"
+                   },
+                   {
+                       "name":  "supabase-postgres-best-practices",
+                       "description":  "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\supabase\\skills\\supabase-postgres-best-practices\\SKILL.md"
                    },
                    {
                        "name":  "access-protected-vercel-deployment",
