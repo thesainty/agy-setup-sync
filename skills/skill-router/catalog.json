@@ -1,6 +1,6 @@
 {
-    "count":  845,
-    "built_at":  "2026-12-28T16:03:02.7576183+08:00",
+    "count":  1045,
+    "built_at":  "2026-12-29T14:11:06.4323814+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -73,6 +73,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\100x-wrapup\\SKILL.md"
                    },
                    {
+                       "name":  "3pp",
+                       "description":  "Guide for authoring and debugging 3pp (third-party package) recipes under `//third_party/**/3pp/`. Covers `3pp.pb` schema, `install.py` platform traps, metadata validation, and driving the `3pp-*-packager` trybots.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\3pp\\SKILL.md"
+                   },
+                   {
                        "name":  "ab-hook-tester",
                        "description":  "Generates two genuinely distinct hook variants for the same reel so you can post-test which opening actually wins. Use when the user says \"give me two hooks to test\", \"A/B this hook\", \"which opening should I use\", \"hook variants\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ab-hook-tester\\SKILL.md"
@@ -83,9 +88,19 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ab-testing\\SKILL.md"
                    },
                    {
+                       "name":  "actor-tool-registration",
+                       "description":  "Use when asked to \"register a tool in the tool registry\", \"add a ToolId\", \"add GetToolDefinition\", \"expose an actor tool schema\", or when working on a \"Register XToolRequest in ToolRegistry\" task. Don\u0027t use for implementing a brand-new Actor tool from scratch or for migrating ToolController callers to the registry.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\actor-tool-registration\\SKILL.md"
+                   },
+                   {
                        "name":  "ad-creative",
                        "description":  "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like \u0027it\u0027s not X, it\u0027s Y\u0027. For campaign strategy, see ads. For landing pages, see copywriting.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ad-creative\\SKILL.md"
+                   },
+                   {
+                       "name":  "add-vector-icon",
+                       "description":  "Automates adding and updating Chromium .icon vector icon files from Google Symbols (GM3), Google Symbols 2 (Aurora), or custom single-path SVGs. Trigger this skill whenever asked to add, create, import, or update a .icon file, register a vector icon in BUILD.gn (aggregate_vector_icons), or convert a Material Symbol / GM3, Aurora, or custom SVG icon into a Chromium kFooIcon / kFooCustomIcon vector icon.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\add-vector-icon\\SKILL.md"
                    },
                    {
                        "name":  "ads",
@@ -103,6 +118,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\agent-reach\\SKILL.md"
                    },
                    {
+                       "name":  "agents-sdk",
+                       "description":  "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\agents-sdk\\SKILL.md"
+                   },
+                   {
                        "name":  "ai-brain",
                        "description":  "Give Claude a permanent, searchable long-term memory using an Obsidian vault as the store. At the end of a session, summarize what mattered and save it as a Markdown note in your \"AI Brain\" vault; at the start of a session (or on demand), read back only the relevant past notes. Local markdown you own — connected via the Filesystem MCP. Trigger with \"wrap up\", \"save this session\", or \"remember this\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ai-brain\\SKILL.md"
@@ -111,6 +131,16 @@
                        "name":  "ai-seo",
                        "description":  "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ai-seo\\SKILL.md"
+                   },
+                   {
+                       "name":  "aimkid-rubber-hose",
+                       "description":  "Create aimkid-style 16:9 kinetic rubber-hose 2D cartoon animation videos (high-energy music-synced animations, expressive bouncy character shorts, retro-modern indie cartoon comedy). Features bold ink outlines, elastic rubber-hose noodle limbs, extreme squash-and-stretch, smear frames, snappy 12 fps \u0027on twos\u0027 animation timing, vibrant flat cel-shaded palettes, rhythmic beat-synced camera punches, and playful cartoon SFX rendered via HTML/SVG/Canvas/GSAP + FFmpeg. Use when the user asks for an aimkid style animation, kinetic rubber-hose 2D cartoon, bouncy beat-synced cartoon, or retro-modern indie 2D animation.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\aimkid-rubber-hose\\SKILL.md"
+                   },
+                   {
+                       "name":  "all-answers-paradox",
+                       "description":  "Create @All_Answersss-style 9:16 vertical visual science, physics paradox, and logic puzzle explainer videos. Features deep midnight blueprint navy canvas with subtle technical grid, ultra-clean monoline white/slate schematic vector diagrams, solar amber/gold odometer metrics and light/motion rays, emerald verified badges, 4-zone vertical layout (odometer header, rule banner, reusable interactive diagram stage, centered monospace amber-highlighted captions), and first-principles escalating scale ladders rendered via HTML/SVG/GSAP + FFmpeg. Use when the user asks for an All Answers style video, @All_Answersss blueprint explainer, physics paradox short, or logic puzzle visual explainer.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\all-answers-paradox\\SKILL.md"
                    },
                    {
                        "name":  "analytics",
@@ -123,9 +153,39 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\analytics-readout\\SKILL.md"
                    },
                    {
+                       "name":  "analyzing-sql-traces",
+                       "description":  "Extracts raw trace data from Perfetto traces, runs arbitrary SQL queries for custom follow-up analysis, and applies expert cognitive principles (Tiered Flow Analysis, Semantic Mismatch, Redundancy) to identify performance bottlenecks, structural redundancies, and tracer gaps. Use when you need to analyze a trace under a specific focus/entrypoint slice, identify uninstrumented \u0027black boxes\u0027, or execute arbitrary SQL queries on trace databases directly using SQLite/Perfetto SQL syntax, and generate a precise instrumentation breakdown plan or refactoring instructions for the Codebase Agent. Don\u0027t use for capture or compilation tasks.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\analyzing-sql-traces\\SKILL.md"
+                   },
+                   {
                        "name":  "anatomy",
                        "description":  "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter\u0027s order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a \"Linear-style\" or \"premium\" technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say \"isometric\". Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\anatomy\\SKILL.md"
+                   },
+                   {
+                       "name":  "android-do-not-mock",
+                       "description":  "How to write (or fix) Chromium Java unit tests (Robolectric / JUnit) without mocking or spying android.view.View, android.app.Activity, or their subclasses. Use when removing @SuppressWarnings(\"DoNotMock\"), fixing a \"DoNotMock\" Error Prone error, replacing Mockito.mock(View.class) / @Mock Activity / spy(view), or when a test introduces a custom TestView / TestRecyclerView / TestActivity subclass.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\android-do-not-mock\\SKILL.md"
+                   },
+                   {
+                       "name":  "android-multiprofile",
+                       "description":  "Gives guidance on multiprofile pitfalls, gotchas, and established solutions. Use whenever you are refactoring Chrome for Android to support multiple profiles, removing `getLastUsedRegularProfile()`, scoping `SharedPreferences` or `ProfileKeyedMap` / `ProfileTokenUtils`, or changing how a feature interacts with profiles.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\android-multiprofile\\SKILL.md"
+                   },
+                   {
+                       "name":  "android-test-batching",
+                       "description":  "Guide for auditing and applying batching annotations (@Batch) and AutoReset rules (AutoResetCtaTransitTestRule) to Android javatests in Chromium. Use this skill when optimizing Java instrumentation test runtimes, resolving test state leaks, or migrating tests to batched execution.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\android-test-batching\\SKILL.md"
+                   },
+                   {
+                       "name":  "android-unit-test",
+                       "description":  "Guide for writing and converting Chromium Android unit tests across host Robolectric (chrome_junit_tests) and on-device (chrome_public_unit_test_apk) suites.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\android-unit-test\\SKILL.md"
+                   },
+                   {
+                       "name":  "angle-branch-merge",
+                       "description":  "Use when merging, cherry-picking, or rebasing an ANGLE CL onto a Chromium milestone release branch (e.g., chromium/8127 or M158), or resolving conflicts on a chrome-cherry-picker ANGLE merge CL.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\angle-branch-merge\\SKILL.md"
                    },
                    {
                        "name":  "angular-architect",
@@ -163,6 +223,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\api-designer\\SKILL.md"
                    },
                    {
+                       "name":  "apply-fix-from-crbug-with-diff",
+                       "description":  "Automates applying a bug fix from a bug report containing a diff and CL description. Supports processing multiple bugs in parallel using subagents.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\apply-fix-from-crbug-with-diff\\SKILL.md"
+                   },
+                   {
                        "name":  "archify",
                        "description":  "Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline or waterfall diagrams. Show a complete behavior on canvas with distinct roles, the key guard or failure and the outcome. Use role sublabels and verified cards where helpful. Standalone HTML with image/SVG/WebM export and guided video. Code Analysis maps repos with repository evidence. Not for dashboards. By default, briefly offer Explainers. Generate only on request (做成一页, 用页面讲). [archify explainer: on-demand] [archify explainer: proactive].",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\archify\\SKILL.md"
@@ -181,6 +246,11 @@
                        "name":  "architecture-designer",
                        "description":  "Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions. Invoke to create architecture diagrams, write Architecture Decision Records (ADRs), evaluate technology trade-offs, design component interactions, and plan for scalability. Use for system design, architecture review, microservices structuring, ADR authoring, scalability planning, and infrastructure pattern selection — distinct from code-level design patterns or database-only design tasks.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\architecture-designer\\SKILL.md"
+                   },
+                   {
+                       "name":  "artifacts",
+                       "description":  "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\artifacts\\SKILL.md"
                    },
                    {
                        "name":  "ask-matt",
@@ -223,6 +293,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\autoclip\\SKILL.md"
                    },
                    {
+                       "name":  "automated-tracing",
+                       "description":  "Automated Tracing \u0026 Performance Telemetry in Chromium using Perfetto and Telemetry benchmarks. Use when you need to launch the browser binary, execute a specific scenario/story, and collect Perfetto traces. Don\u0027t use for trace analysis (use analyzing-sql-traces).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\automated-tracing\\SKILL.md"
+                   },
+                   {
                        "name":  "b-roll-shot-list",
                        "description":  "Turns a script into a shoot-ready shot list — every clip, angle and visual you need to film, in order. Use when the user says \"what do I need to film\", \"shot list for this\", \"b-roll list\", \"how do I shoot this reel\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\b-roll-shot-list\\SKILL.md"
@@ -243,6 +318,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\baseline-ui\\SKILL.md"
                    },
                    {
+                       "name":  "basin",
+                       "description":  "Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\basin\\SKILL.md"
+                   },
+                   {
                        "name":  "behind-the-person",
                        "description":  "Edits a talking-head clip so the graphics sit BEHIND the speaker. The speaker is cut out and stays in front of a panel (a grid of posts, a bar chart or a screenshot), big words land on the chest as they are said, and a profile card counts a number up. Use when the user runs /behind-the-person or asks for \"visuals behind me\", \"graphs behind the person\" or a professional depth effect on a 9:16 clip.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\behind-the-person\\SKILL.md"
@@ -251,6 +331,11 @@
                        "name":  "best-time-scheduler",
                        "description":  "Recommends the posting times and weekly cadence that fit your audience\u0027s actual activity windows. Use when the user says \"when should I post\", \"best time to post\", \"posting schedule\", \"how often should I post\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\best-time-scheduler\\SKILL.md"
+                   },
+                   {
+                       "name":  "bisect",
+                       "description":  "Bisect regressions or broken builds in the Chromium repository using deterministic binary search, checking out midpoint commits, syncing dependencies with gclient sync, compiling the target with autoninja, and querying the user for test results until the culprit commit is isolated.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\bisect\\SKILL.md"
                    },
                    {
                        "name":  "blender-addon-development",
@@ -281,6 +366,11 @@
                        "name":  "blender-character-rigging",
                        "description":  "Build and fit Blender armatures, Rigify metarigs and game skeletons. Use for IK/FK, skinning, weight painting, deform bones and stress poses when a mesh collapses at the joints.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\blender-character-rigging\\SKILL.md"
+                   },
+                   {
+                       "name":  "blender-claymation",
+                       "description":  "Make stop-motion claymation videos in Blender from a one-line idea. Builds a miniature clay set and puppet in Python, animates it \"on twos\" at 12 fps with hand-made boil, renders with Cycles, encodes an mp4, and presents it in a video player. Use when the user asks for a claymation, stop-motion, plasticine or clay animation, a clay character or short film made in Blender, or \"an animation that looks like a real studio made it\".",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\blender-claymation\\SKILL.md"
                    },
                    {
                        "name":  "blender-clothing",
@@ -418,6 +508,16 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\blender-weather-fx\\SKILL.md"
                    },
                    {
+                       "name":  "blink-gc-plugin",
+                       "description":  "Develop, build, test, and roll changes to the Blink GC Clang plugin (//tools/clang/blink_gc_plugin). Use when modifying or adding Oilpan/Blink GC Clang plugin checks, running plugin unit tests, checking Chromium/Blink targets for new plugin violations, suppressing violations with GC_PLUGIN_IGNORE, or force-rolling Clang for plugin updates.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\blink-gc-plugin\\SKILL.md"
+                   },
+                   {
+                       "name":  "blink-test-authoring",
+                       "description":  "Guidance for authoring and reviewing Blink tests. Use when adding or updating tests under third_party/blink/, choosing between external WPT, wpt_internal, web_tests, and Blink C++ unit/animation/paint tests, or reviewing Blink test placement, flags, and coverage.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\blink-test-authoring\\SKILL.md"
+                   },
+                   {
                        "name":  "bmad",
                        "description":  "BMad advisor, router, and installation manager across all installed modules. Use when the user addresses BMad directly (\"hey bmad\", \"/bmad\", \"bmad, ...\", \"ask bmad\", \"use bmad help\") — always load this skill first — or asks for BMad help, a capabilities overview or tutorial, what to do next, or where to start; to set up, update, repair, doctor, migrate or check installation status; to list available modules, or add, install or remove a module; or to see or change the active initiative. Not for drafting or authoring documents directly (use bmad-facilitate or a specialist agent) or editing skill or template overrides (use bmad-customize).",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\bmad\\SKILL.md"
@@ -446,6 +546,16 @@
                        "name":  "broll",
                        "description":  "The creator\u0027s own B-roll (their clips, screen recordings, photos) turned into a library any agent can search in one grep - scanned once with ffprobe and ffmpeg (length, orientation, date, GPS, one contact sheet per clip), tagged by cheap Haiku sub-agents (title, description, mood, keywords, creator on screen), then placed full screen in a short by short-editing. Use for /broll setup, /broll add, /broll use, /broll search, or when the user says \"my B-roll\", \"add these clips\", \"put my B-roll on this short\", \"find me a sunset shot\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\broll\\SKILL.md"
+                   },
+                   {
+                       "name":  "browser-use",
+                       "description":  "Direct browser control via CDP for web interaction: automation, scraping, testing, screenshots, and site/app work. Also covers hosted cloud browsers for AI agents: the browser-use Python library (Browser()), Playwright, Puppeteer or any CDP client.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\browser-use\\SKILL.md"
+                   },
+                   {
+                       "name":  "browser-window-feature-refactor",
+                       "description":  "Refactor Chrome desktop `Browser`-scoped logic, such as `Browser` and `BrowserWindow` methods and state, into encapsulated feature controllers owned by `BrowserWindowFeatures`.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\browser-window-feature-refactor\\SKILL.md"
                    },
                    {
                        "name":  "shipping-build-artifacts",
@@ -478,6 +588,16 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\captions-overlay\\SKILL.md"
                    },
                    {
+                       "name":  "cf-cli",
+                       "description":  "Cloudflare\u0027s official cf CLI (1.0, generally available) — the recommended default CLI for all new and existing Cloudflare projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf docs search, cf init/dev/build/deploy, migrating Wrangler projects with cf migrate, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cf-cli\\SKILL.md"
+                   },
+                   {
+                       "name":  "cgp-grey-essay",
+                       "description":  "Create minimalist CGP Grey-style stick-figure video essays (16:9 YouTube essays or 9:16 vertical Reels/Shorts) using crisp 2D vector stick figures, animated flowcharts, simplified maps, clean diagrams, deadpan analytical narration, and tight code-rendered motion graphics (HTML/SVG/GSAP + FFmpeg). Use when the user asks for a CGP Grey style video, stick-figure essay, minimalist diagram explainer, or structured educational video essay.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cgp-grey-essay\\SKILL.md"
+                   },
+                   {
                        "name":  "changelog-video",
                        "description":  "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says \"changelog video\". Self-contained — fonts, background, lexicon, and scripts ship in this skill.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\changelog-video\\SKILL.md"
@@ -498,6 +618,36 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chat-motion-overlay\\SKILL.md"
                    },
                    {
+                       "name":  "chrome-performance-optimizer",
+                       "description":  "Autonomous multi-agent performance optimization loop for Chromium and V8. Supports profile-seeded mode (analyzing Speedometer 3 / JetStream profiles via pprof or Sagacity MCP) and pattern-driven discovery mode (fan-out exploration of Blink and V8 macro-patterns grounded in historical wins and past rejected CLs). Dispatches isolated implementations in git worktrees, verifies local tests, uploads CLs, triggers 150-iteration Pinpoint try jobs on Apple Silicon M1 hardware, pipelines subsequent hypotheses asynchronously, evaluates statistical significance, and manages CL lifecycles.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chrome-performance-optimizer\\SKILL.md"
+                   },
+                   {
+                       "name":  "chrome-releases",
+                       "description":  "Maps Git commits, version tags, channel releases, and milestone schedules. Use when finding first landed versions of commits/CLs, channel releases, milestone branches/dates, version containment, or commit ranges. Don\u0027t use for UMA/crash metrics, installing Chrome, CI builders, bugs, or code diffs.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chrome-releases\\SKILL.md"
+                   },
+                   {
+                       "name":  "chromevox-debugging-on-chromebook",
+                       "description":  "Toggle ChromeVox screen reader on ChromeOS devices and send raw keyboard input events. Use when debugging accessibility features on an external ChromeOS device, needing to enable or disable ChromeVox, or sending specific keys to the system via SSH.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chromevox-debugging-on-chromebook\\SKILL.md"
+                   },
+                   {
+                       "name":  "chromium-code-link-formatting",
+                       "description":  "Use this skill when you need to link to files or specific lines in the Chromium codebase within a document intended for external sharing (e.g., Google Docs, Buganizer). This skill ensures links use the stable `source.chromium.org` format with line numbers and commit hashes for accessibility, even if the user doesn\u0027t explicitly specify the format. Do not use for internal or purely local notes where file:/// links are preferred.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chromium-code-link-formatting\\SKILL.md"
+                   },
+                   {
+                       "name":  "chromium-code-review",
+                       "description":  "Use if asked to review code changes, including a Gerrit CL.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chromium-code-review\\SKILL.md"
+                   },
+                   {
+                       "name":  "chromium-docs",
+                       "description":  "Search and reference Chromium documentation from the local docs index, including design docs, APIs, and development guides. Use when the user asks to find, locate, browse, or learn from Chromium docs about architecture, APIs, testing, GPU, networking, or other Chromium topics.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\chromium-docs\\SKILL.md"
+                   },
+                   {
                        "name":  "churn-prevention",
                        "description":  "When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys, save offers, dunning and failed-payment recovery. For win-back emails, see emails. For in-app upgrade screens, see paywalls.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\churn-prevention\\SKILL.md"
@@ -508,6 +658,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ci-pipeline-synthesizer\\SKILL.md"
                    },
                    {
+                       "name":  "cl-link-from-hash",
+                       "description":  "Use this skill to get a link to a Gerrit Changelist (CL) from a given commit hash in the Chromium repository. Use when you need to find the review discussion, comments, or related issues for a specific commit. Don\u0027t use for linking to files or code lines.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cl-link-from-hash\\SKILL.md"
+                   },
+                   {
                        "name":  "cartoon-3d-short",
                        "description":  "Make a ~55-70 s vertical cartoon story short in the \"2D characters in a colourful 3D world\" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on \"The Bridge That Fell for a Song\" (2026-10-31). Use when the user asks for another video \"like the bridge video\", \"like the soldiers/bridge short\", \"in that cartoon 3D style\", a history/science story short with cartoon characters in 3D, or says \"use the cartoon short skill\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\claude-animated-shorts\\SKILL.md"
@@ -516,6 +671,36 @@
                        "name":  "clips",
                        "description":  "Turns one long video (YouTube link, podcast, webinar, livestream, or a local file) into finished vertical shorts. Use when the user says long to short, repurpose, long video to shorts, clips from my video, podcast clips, cut my YouTube video into shorts, or gives a long video link. Finds clips that stand alone (one idea, 20 to 60 seconds), scores them, cuts them and edits each one with short-editing (split-screen paper look, captions, cuts, hook, boards, 1080x1920), and writes new scripts in the studio-script format from the ideas too spread out to clip. Reads YouTube captions and chapters with yt-dlp, or transcribes a local file with the short-editing engine (whisper.cpp, free, offline).",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\clips\\SKILL.md"
+                   },
+                   {
+                       "name":  "cloud",
+                       "description":  "Build on Browser Use Cloud, the hosted API and SDK (V4): stealth cloud browsers for Playwright or Puppeteer over CDP, and hosted agents that do a task. Use for browser-use-sdk (Python or TypeScript), the Cloud REST API, X-Browser-Use-API-Key, cdpUrl, liveUrl, Selenium, profile sync, CAPTCHAs, proxies, recordings, workspaces, structured output, webhooks, 1Password, n8n, Make, Zapier, Cloud MCP, chat UIs, subagents, browser tools for an agent, EU, HIPAA, zero data retention, pricing, limits, or moving from V2 or V3. Not for the open-source library (use open-source) or driving a browser from the shell (use browser-use).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cloud\\SKILL.md"
+                   },
+                   {
+                       "name":  "cloudflare",
+                       "description":  "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cloudflare\\SKILL.md"
+                   },
+                   {
+                       "name":  "cloudflare-app-bootstrap",
+                       "description":  "Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cloudflare-app-bootstrap\\SKILL.md"
+                   },
+                   {
+                       "name":  "cloudflare-email-service",
+                       "description":  "Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cloudflare-email-service\\SKILL.md"
+                   },
+                   {
+                       "name":  "cloudflare-one",
+                       "description":  "Design, configure, troubleshoot, or review Cloudflare One Zero Trust and SASE deployments. Use cloudflare-one-migrations for migration planning from other vendors. Also use when an agent, script, crawler, or other non-browser client needs to reach a webpage or API protected by Cloudflare Access.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cloudflare-one\\SKILL.md"
+                   },
+                   {
+                       "name":  "cloudflare-one-migrations",
+                       "description":  "Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cloudflare-one-migrations\\SKILL.md"
                    },
                    {
                        "name":  "co-marketing",
@@ -531,6 +716,11 @@
                        "name":  "codebase-design",
                        "description":  "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module\u0027s interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\codebase-design\\SKILL.md"
+                   },
+                   {
+                       "name":  "codebase-map",
+                       "description":  "Build an interactive, self-contained HTML map of a Chromium directory — file tree grouped by role, resolved OWNERS (inheritance, per-file, set noparent), DIR_METADATA, recent git activity, who actually reviews there, and a reviewer planner for a CL. Use when the user asks to \"map\", \"explain the layout of\", \"who owns / who should review\", or \"give me an overview of\" a directory, or when onboarding to unfamiliar code.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\codebase-map\\SKILL.md"
                    },
                    {
                        "name":  "codeql",
@@ -598,6 +788,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\competitors\\SKILL.md"
                    },
                    {
+                       "name":  "vercel-composition-patterns",
+                       "description":  "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\composition-patterns\\SKILL.md"
+                   },
+                   {
                        "name":  "computer-use",
                        "description":  "Operate and visually verify real desktop applications, including development builds, through the Antigravity native desktop runtime. Use for interactive app testing, screenshots, controls, dialogs, canvas gestures and task verification. You run its terminal commands yourself; never hand the user manual steps to follow.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\computer-use\\SKILL.md"
@@ -626,6 +821,11 @@
                        "name":  "content-research",
                        "description":  "Turn Claude into a content research machine for any niche. Point it at any creator or account and it pulls their posts, finds the exact ones that blew up (the outliers), then breaks down WHY — the hook, the format, and the retention patterns — and surfaces the repeatable playbook you can copy. Use when the user says \"research this niche\", \"what\u0027s working for @account\", \"find what\u0027s going viral in [niche]\", \"what should I post about\", \"study this creator\", or wants a content strategy grounded in real data instead of guessing.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\content-research\\SKILL.md"
+                   },
+                   {
+                       "name":  "content-review",
+                       "description":  "Use this skill to perform deep code reviews on Chromium //content/ changes (and embedder interactions with //content/public/), focusing on multi-process architecture across all process types, module boundaries, lifecycles, and security.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\content-review\\SKILL.md"
                    },
                    {
                        "name":  "content-strategy",
@@ -673,6 +873,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cpp-pro\\SKILL.md"
                    },
                    {
+                       "name":  "crbug",
+                       "description":  "Triggers when the user mentions, asks to open/fetch, or requests action on (e.g., fix, investigate, resolve) a Chromium issue or bug report (e.g., crbug.com/123456, https://issues.chromium.org/issues/123456, bug 123456, or issue 123456). Fetches public issue details, comments, and attachment metadata from issues.chromium.org. Resolves legacy Monorail IDs via crbug.com and handles restricted or unreachable issues.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\crbug\\SKILL.md"
+                   },
+                   {
                        "name":  "create-sh3d-floorplans",
                        "description":  "Create, validate, inspect, and revise Sweet Home 3D floorplan projects from room descriptions, measurements, sketches, or reference images. Use when producing canonical floorplan JSON, inferring a cautious layout from incomplete visual evidence, generating editable .sh3d files, modelling levels/floors/balconies/walls/doors/windows/ceiling heights/furniture, creating 2D previews, or diagnosing a generated SH3D archive. Do not use for construction-ready, permit, structural, code-compliance, or survey claims.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\create-sh3d-floorplans\\SKILL.md"
@@ -696,6 +901,11 @@
                        "name":  "shipping-across-surfaces",
                        "description":  "Land a change everywhere the same fact is stated — enumerating the full surface inventory (landing copy, docs, machine-readable summaries, changelog badges repeated across every page, sitemap, README, descriptions embedded in code, and untyped frontend consumers of typed responses), generating a surface instead of restating it, drift tests where you cannot generate, never hand-maintaining a copy of a surface another codebase owns, shipping a paired PR when you change a format a different codebase decodes, and keeping overloaded product words apart. Use when adding or renaming a user-facing feature, editing product/marketing copy or docs, renaming a serialized response field, changing a serialization or share-link format, wiring one repo\u0027s output into another\u0027s checks, or reviewing a PR that touched only one place a fact appears.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\cross-surface-changes\\SKILL.md"
+                   },
+                   {
+                       "name":  "crossbench-runner",
+                       "description":  "Assists developers in configuring, executing, and analyzing Crossbench benchmarks (native commands and web-tests) in Chromium. Use when asked how to run Crossbench, browser_startup, web-tests, or Pinpoint Crossbench jobs, or where to find trace/CSV performance results.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\crossbench-runner\\SKILL.md"
                    },
                    {
                        "name":  "csharp-developer",
@@ -723,6 +933,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\defect-reports\\SKILL.md"
                    },
                    {
+                       "name":  "deploy-to-vercel",
+                       "description":  "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\deploy-to-vercel\\SKILL.md"
+                   },
+                   {
                        "name":  "design-brief",
                        "description":  "I-Lang formatted design brief or natural language description",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\design-brief\\SKILL.md"
@@ -748,6 +963,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\destructive-operations\\SKILL.md"
                    },
                    {
+                       "name":  "device-bound-sessions-review",
+                       "description":  "Reviews Chromium changes to Device Bound Session Credentials (DBSC) in net/device_bound_sessions/. Gives the reviewer the DBSC architecture, the standalone, SSO and federated registration flows, and the privacy model; the judgment calls reviewers make on DBSC CLs (behavior and error-order changes, layering, metrics, persisted state); and how to flag drift between the code and this guidance. Use when reviewing or self-reviewing a diff that touches net/device_bound_sessions/. Don\u0027t use for changes limited to chrome/browser/signin/bound_session_credentials or unrelated //net code.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\device-bound-sessions-review\\SKILL.md"
+                   },
+                   {
                        "name":  "diagram-design",
                        "description":  "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\diagram-design\\SKILL.md"
@@ -768,9 +988,69 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\directory-submissions\\SKILL.md"
                    },
                    {
+                       "name":  "disable-test",
+                       "description":  "Guide for disabling Chromium tests (C++, Android Java, or WebUI). Use this skill when you need to disable a failing or flaky test case.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\disable-test\\SKILL.md"
+                   },
+                   {
                        "name":  "django-expert",
                        "description":  "Use when building Django web applications or REST APIs with Django REST Framework. Invoke when working with settings.py, models.py, manage.py, or any Django project file. Creates Django models with proper indexes, optimizes ORM queries using select_related/prefetch_related, builds DRF serializers and viewsets, and configures JWT authentication. Trigger terms: Django, DRF, Django REST Framework, Django ORM, Django model, serializer, viewset, Python web.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\django-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-agent-config",
+                       "description":  "Use this skill when creating or editing an agent.yaml (or .yml/.hcl) configuration file for Docker Agent (cagent), including defining agents, models/providers, built-in or MCP toolsets, multi-agent teams with sub_agents. Even if the user just says they want to \"build an AI agent with Docker\", \"make a coding agent config\", \"add a tool to my agent\", or \"set up a team of agents\", this skill applies. Covers agent properties (model, instruction, toolsets, sub_agents, fallback), the models/providers sections, built-in toolsets (filesystem, shell, think, todo, memory, fetch), MCP toolset references, and named commands.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-agent-config\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-agent-deploy",
+                       "description":  "Use this skill when exposing a Docker Agent as a server (MCP, HTTP API, A2A, ACP, or OpenAI-compatible chat), distributing an agent via an OCI registry with `docker agent share`, or measuring agent quality with `docker agent eval`. Even if the user just says they want to \"turn my agent into an MCP server\", \"let Claude Desktop use my agent\", \"publish my agent to Docker Hub\", \"push my agent like an image\", or \"test my agent in CI\", this skill applies. Covers `serve mcp/api/a2a/acp/chat` listen addresses and auth flags, `share push/pull`, eval session JSON format, scoring metrics, and the `--baseline` regression gate.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-agent-deploy\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-agent-run",
+                       "description":  "Use this skill when running a Docker Agent with `docker agent run`, choosing a safety/approval mode, using the `--sandbox` isolation flag, setting up aliases, or troubleshooting a run (missing credentials, worktrees). Even if the user just says they want to \"run my agent\", \"make my agent auto-approve tool calls\", \"run this agent safely\", or \"why can\u0027t my agent see my API key\", this skill applies. Covers `--safety` (strict/balanced/restricted/autonomous), `--yolo`, `--sandbox` and its network allowlist, `--worktree`, `docker agent alias`, and `docker agent doctor`.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-agent-run\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-build-strategies",
+                       "description":  "Use this skill when writing, reviewing, or optimizing Dockerfiles, even if the user just says their image is too large, their build is slow, or they need to harden a container for production. Covers multi-stage builds, layer caching, .dockerignore, non-root users, and image size optimization.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-build-strategies\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-compose-patterns",
+                       "description":  "Use this skill when creating, modifying, or debugging Docker Compose configurations, even if the user just says they need to wire services together, add a database to their stack, or set up a local development environment with multiple containers. Covers service definitions, health checks, dependency ordering, volumes, networks, environment variables, and development overrides.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-compose-patterns\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-destructive-guardrails",
+                       "description":  "Use this skill before running, or recommending, any Docker command that deletes, wipes, resets, or otherwise irreversibly changes state — even if the user just says to \"clean up\", \"clear the cache\", \"start fresh\", \"wipe everything\", \"nuke it\", \"reset\", \"force remove\", or \"tear down\" Docker resources. Covers generic Docker CLI destructive operations not owned by a more specific skill — `docker rm`, `docker rm -f`, `docker container prune`, `docker kill`, `docker system prune`, `docker rmi`/`docker image rm`, `docker image prune -a`, `docker network rm`, `docker network prune`, `docker builder prune`, `docker buildx rm`, `docker context rm`, and standalone (non-Compose) `docker volume rm`/`docker volume prune`. Also indexes destructive commands owned by other Docker skills (Compose, sandbox, Desktop). Core rule — state exactly what will be lost and get explicit confirmation first, except narrow, low-friction Tier 1 container cleanup.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-destructive-guardrails\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-docs",
+                       "description":  "Use this skill to answer questions about any Docker product from current official Docker documentation instead of memory, even if the user just asks \"how do I…\", \"does Docker support…\", \"what\u0027s the flag for…\", or \"is this still the right way\" about Docker. Covers Docker Desktop, Engine, Build/Buildx/Build Cloud, Compose, Hub, Scout, Docker Hardened Images (DHI), Offload, Testcontainers, Docker Sandboxes (`sbx`, local and cloud sandboxes, Sandboxes API/SDK), Docker Agentic Platform, Docker Agent, MCP Catalog/Toolkit/Gateway, Model Runner, Gordon, and account, admin, security, and billing docs. Searches with the `search_docker_docs` MCP tool when available and otherwise falls back to `docs.docker.com/llms.txt` and per-page Markdown.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-docs\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-project-foundations",
+                       "description":  "Use this skill when setting up, initializing, or Dockerizing a project, even if the user doesn\u0027t explicitly mention Docker but describes a need for containerized local development, adding a database or cache dependency, or running services without host-level installs. Covers Dockerfile, compose.yaml, and .dockerignore creation with Docker best practices.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-project-foundations\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-sandboxes-kits",
+                       "description":  "Use this skill when authoring, verifying, publishing, or composing a Docker Sandboxes kit, even if the user just says they want to \"add a tool to a sandbox agent\", \"package a CLI or agent as a kit\", \"publish a kit to a registry\", or \"give a mixin its own credentials and network access\". Covers the v3 kit descriptor (`# syntax=docker/sandbox-kit:3`, `kind: workload` or `mixin`, typed capabilities, provides/requires, content recipes), building with docker buildx, checking with kit-tck and `sbx kit inspect`, composing onto a workload, referencing and pinning a kit from an `sbxenv.yaml` `agent:`/`kits:` entry, and publishing and signing. Legacy v2 `spec.yaml` kits are not covered; `sbx kit validate` is not a substitute for kit-tck conformance and runtime checks.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-sandboxes-kits\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-sandboxes-lifecycle",
+                       "description":  "Use this skill when creating, running, reattaching to, listing, stopping, or removing Docker Sandboxes (the standalone `sbx` CLI that runs AI coding agents in isolated microVMs), even if the user just says they want to \"run claude in a sandbox\", \"isolate an agent from my repo\", \"give an agent its own git clone\", or \"clean up old sandboxes\". Covers `sbx run`/`sbx create` (including the built-in agents claude, codex, copilot, cursor, devin, docker-agent, droid, kiro, opencode, shell), workspace bind-mount vs `--clone` isolation, additional read-only workspaces, reattaching by `--name`, `sbx ls`/`stop`/`rm`/`prune`, `sbx exec`, `sbx cp`, and `sbx port`.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-sandboxes-lifecycle\\SKILL.md"
+                   },
+                   {
+                       "name":  "docker-sandboxes-network-credentials",
+                       "description":  "Use this skill when configuring what a Docker Sandboxes (`sbx`) sandbox can reach on the network or which credentials it authenticates with, even if the user just says they want to \"let the agent call an internal API\", \"block all network access\", \"give the agent a GitHub token\", or \"use a private registry image for a sandbox\". Covers `sbx policy init/allow/deny/ls/inspect/log/check/rm network` (global and per-sandbox egress rules, deny-over-allow precedence) and `sbx secret set/set-custom/ls/rm/import` (service secrets, dynamic secrets via --ref/--command, and registry pull credentials with their host-pulls-only-by-default injection scope).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\docker-sandboxes-network-credentials\\SKILL.md"
                    },
                    {
                        "name":  "docx",
@@ -786,6 +1066,11 @@
                        "name":  "explainer-video",
                        "description":  "Replicate the visual styles of 100+ iconic YouTube 3D \u0026 animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas code at $0 AI generation cost. Choose from 133 deterministic templates across 8 categories, including 33 developer 3D launch styles, CLI demos and Shorts. Use for youtube-animation, 3d-explainer videos, faceless documentaries, motion graphics, maps, SaaS product launches and open-source project reels. Also use for standalone thumbnails or cover images (缩略图、视频封面), editable text, hook variants, and horizontal or vertical cover art. Render 1080p MP4 in 16:9 or 9:16 with neural TTS, captions, Foley, -14 LUFS mastering and automated dual-aspect readcheck QA.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\doorless-explainer-video\\SKILL.md"
+                   },
+                   {
+                       "name":  "durable-objects",
+                       "description":  "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\durable-objects\\SKILL.md"
                    },
                    {
                        "name":  "probing-edge-values",
@@ -858,9 +1143,24 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\elevenlabs-voice-isolator\\SKILL.md"
                    },
                    {
+                       "name":  "email-affiliation",
+                       "description":  "Resolves a contributor email address and optional date to JSON containing its affiliated domain and friendly organization name (or \u0027Individual\u0027 / \u0027Undisclosed\u0027) using Chromium\u0027s affiliations.json5 and org-list.txt files. Use when determining which company or organization a Chromium contributor, commit author, or reviewer is or was affiliated with.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\email-affiliation\\SKILL.md"
+                   },
+                   {
                        "name":  "emails",
                        "description":  "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like \u0027it\u0027s not X, it\u0027s Y\u0027, \u0027no X, no Y, no Z\u0027 lists, or fake \u0027Re:\u0027 subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\emails\\SKILL.md"
+                   },
+                   {
+                       "name":  "enable-check-includes-strict",
+                       "description":  "Enable and migrate Chromium targets and directories to check_includes_strict = true, diagnosing and resolving header include violations as part of the check_includes_strict LSC. Use when adding directories to the allowlist, enabling strict header checks on targets, or resolving CHECK_INCLUDES_STRICT_UNTRIAGED targets.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\enable-check-includes-strict\\SKILL.md"
+                   },
+                   {
+                       "name":  "engineered-within",
+                       "description":  "Create @EngineeredWithin-style 9:16 vertical 3D mechanical engineering cutaway explainers (\u0027How X Works\u0027 — engines, gearboxes, watches, locks, turbines, firearms, hydraulics, transmissions). Features studio-lit PBR CAD-style cutaways, precision animated gear/linkage kinematics, transparent housings, glowing force/fluid/heat vectors, clean technical callouts, and smooth macro dives via Three.js or Blender + FFmpeg. Use when the user asks for an EngineeredWithin style reel, 3D mechanical cutaway Short, or vertical CAD engineering explainer.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\engineered-within\\SKILL.md"
                    },
                    {
                        "name":  "environment-artist",
@@ -871,6 +1171,61 @@
                        "name":  "events",
                        "description":  "When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conferences, booths, meetups, show-up rates, and follow-up into pipeline. For launches, see launch. For joint webinars, see co-marketing. For community programs, see community-marketing. For podcasts, see public-relations. For event emails, see emails.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\events\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-ci-only-validator",
+                       "description":  "Checks if a Chromium test suite is barred by `ci_only = True` configuration on coverage trybots, which prevents the test suite from running automatically on Gerrit CQ runs and can cause underreported code coverage.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-ci-only-validator\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-build-inspector",
+                       "description":  "Inspects LUCI build details using the inspect_coverage_build.py script to validate code coverage configurations, test execution, and target file coverage.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-build-inspector\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-build-invoker",
+                       "description":  "Triggers LUCI try jobs to generate code coverage data. Supports Mode 1 (standard git cl try for source CLs) and Mode 2 (led for custom builds).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-build-invoker\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-config-validator",
+                       "description":  "Validates Chromium generated builder configurations (gn-args.json) for code coverage correctness based on language context.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-config-validator\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-cq-debugger",
+                       "description":  "Executes the phased, multi-skill code coverage debugging playbook for triaging underreported code coverage in the Gerrit Commit Queue (CQ).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-cq-debugger\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-installer",
+                       "description":  "Verifies and initializes the Chromium development environment and dependencies required for running code coverage tools and services.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-installer\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-local-debugger",
+                       "description":  "Runs code coverage locally via Universal Test Runner (UTR) or helper scripts, mimicking LUCI trybots. Activate when CQ tryjobs fail or underreport coverage, to test local GN/recipe repairs before uploading, or to debug hermetic crashes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-local-debugger\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-orchestrator",
+                       "description":  "Triages Chrome code coverage bugs, initializes the environment, and delegates to the appropriate debugging sub-agent (CQ or CI) using a shared state file.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-orchestrator\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-swarming-output-validator",
+                       "description":  "Validates code coverage Swarming execution logs, CAS input/output profile artifacts, and profile generation environments to isolate remote trybot code coverage failures.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-swarming-output-validator\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-code-coverage-verification-prep",
+                       "description":  "Prepares a Gerrit CL for code coverage verification try jobs. Adds dummy comments to trigger builds, optimizes builder configs by isolating test suites, and commits all changes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-code-coverage-verification-prep\\SKILL.md"
+                   },
+                   {
+                       "name":  "experimental-read-code-coverage-metrics",
+                       "description":  "Retrieves and analyzes Chromium per-CL code coverage data from the Findit API. Records per-CL coverage metrics for all modified source files and extracts unexecuted code lines.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\experimental-read-code-coverage-metrics\\SKILL.md"
                    },
                    {
                        "name":  "explainer",
@@ -893,9 +1248,29 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\expo-native-ui\\SKILL.md"
                    },
                    {
+                       "name":  "fake-dmserver",
+                       "description":  "Use this skill when starting, running, testing, or configuring fake_dmserver with Chromium/Chrome (desktop, iOS, Android) for policy testing, or when authoring policy.json configurations.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fake-dmserver\\SKILL.md"
+                   },
+                   {
                        "name":  "fastapi-expert",
                        "description":  "Use when building high-performance async Python APIs with FastAPI and Pydantic V2. Invoke to create REST endpoints, define Pydantic models, implement authentication flows, set up async SQLAlchemy database operations, add JWT authentication, build WebSocket endpoints, or generate OpenAPI documentation. Trigger terms: FastAPI, Pydantic, async Python, Python API, REST API Python, SQLAlchemy async, JWT authentication, OpenAPI, Swagger Python.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fastapi-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "feature-flag-creation",
+                       "description":  "Guide for adding new base::Feature flags and feature parameters (BASE_FEATURE, BASE_FEATURE_PARAM, BASE_FEATURE_ENUM_PARAM) in Chromium, including choosing the right feature file, macro syntax, comment placement, testing with ScopedFeatureList, and optional chrome://flags or Android Java exposure.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\feature-flag-creation\\SKILL.md"
+                   },
+                   {
+                       "name":  "feature-flag-removal",
+                       "description":  "Use when removing a `base::Feature` and its associated code",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\feature-flag-removal\\SKILL.md"
+                   },
+                   {
+                       "name":  "fern-3d-noir",
+                       "description":  "Create Fern-style 16:9 3D noir investigative documentary videos (true crime, mysteries, disasters, espionage, corporate/historical deep-dives). Features stylized low-poly/matte clay-like 3D characters (faceless or minimal silhouettes), moody high-contrast noir lighting (volumetric fog, sodium streetlights, neon accents, dramatic shadows), evidence boards, 3D tactical maps, timeline reconstructions, slow cinematic dolly/drone camera moves, and suspenseful documentary narration via Three.js or Blender + FFmpeg. Use when the user asks for a Fern style documentary, 3D noir investigative video, or moody 3D mystery explainer.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fern-3d-noir\\SKILL.md"
                    },
                    {
                        "name":  "ffmpeg-skill",
@@ -918,6 +1293,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\firebase-expert\\SKILL.md"
                    },
                    {
+                       "name":  "first-run-feature-showcase-reviewer",
+                       "description":  "Review changes to the Desktop First Run Experience (FRE) Feature Showcase (chrome://feature-showcase): chrome/browser/ui/views/profiles/feature_showcase/, chrome/browser/ui/webui/feature_showcase/, chrome/browser/resources/feature_showcase/, the FeatureShowcaseStepController in first_run_flow_controller.cc, their tests and histogram metadata. Use when reviewing CLs that add or modify a showcase step, an eligibility checker, a Mojo page handler, a WebUI step component, metrics, or the FRE flow integration.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\first-run-feature-showcase-reviewer\\SKILL.md"
+                   },
+                   {
                        "name":  "probing-first-try-use",
                        "description":  "Find the places where an agent that has not read the docs gets an ffmpeg-skill tool wrong on the first try — having a fresh agent write calls blind from each tool\u0027s name and one line about it, running them with tests/first_try.py, reading the calls that ran as carefully as the ones that failed, teaching each miss through a help string or the shared hint, and recording it in docs/stumbles.jsonl so a test replays it. Use when asked how usable the tools are, before promoting a tool from beta to stable, after adding or renaming options, at the weekly measurement, or when a user reports that an agent \"kept guessing the wrong flag\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\first-try-probe\\SKILL.md"
@@ -936,6 +1316,11 @@
                        "name":  "fixing-motion-performance",
                        "description":  "Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fixing-motion-performance\\SKILL.md"
+                   },
+                   {
+                       "name":  "flagship",
+                       "description":  "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\flagship\\SKILL.md"
                    },
                    {
                        "name":  "floorplan-vectorizer",
@@ -1043,6 +1428,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\framer-motion-variants\\SKILL.md"
                    },
                    {
+                       "name":  "frameworks-on-cloudflare",
+                       "description":  "Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Workers deployment configuration.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\frameworks-on-cloudflare\\SKILL.md"
+                   },
+                   {
                        "name":  "free-tools",
                        "description":  "When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building or which one to pick: calculators, graders, generators, and other interactive tools for leads, SEO, and links. For downloadable lead magnets, see lead-magnets.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\free-tools\\SKILL.md"
@@ -1068,6 +1458,16 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\furniture\\SKILL.md"
                    },
                    {
+                       "name":  "fuzzing",
+                       "description":  "Implements, registers, and verifies fuzz tests in Chromium. Use when the user asks to add or write fuzzers in C++, or mentions fuzz testing or FUZZ_TEST.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fuzzing\\SKILL.md"
+                   },
+                   {
+                       "name":  "gateway-workers",
+                       "description":  "Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gateway-workers\\SKILL.md"
+                   },
+                   {
                        "name":  "gflow-cli",
                        "description":  "Use when the user wants to drive Google Flow (Veo image-to-video, Veo text-to-video, Imagen / Nano Banana image generation) or create local speech narration from the terminal. The CLI is `gflow` (or `flow`); install with `uv tool install gflow-cli` or run ad-hoc with `uvx --from gflow-cli gflow ...`. Flow commands run in real Chrome; for measured request shapes it starts headless only to mint the reCAPTCHA token and sends the request over direct HTTP, and the other surfaces drive the Flow web UI headed; audio narration uses an external TTS provider and needs no Flow account.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gflow-cli\\SKILL.md"
@@ -1076,6 +1476,11 @@
                        "name":  "video-production",
                        "description":  "Use when the user wants a finished video out of gflow rather than a single clip — a scripted scene, a talking-head or dialogue piece, an explainer, a product montage, a story sequence, an audition or rehearsal reference, a short film — or asks for consistent actors, a consistent location, a specific prop that must not change, several camera angles, captions or subtitles, or joining clips into one file. Also use when clips came back wrong: a film-strip border, a room that changes between shots, a prop that morphs, rushed or cut-off speech, audio out of sync, a person-policy refusal, or exit 36 / RecaptchaError on a generation.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gflow-video-production\\SKILL.md"
+                   },
+                   {
+                       "name":  "ghibli-anime-cooking-asmr",
+                       "description":  "Create Desi Ghibli Kitchen-style 16:9 cozy Studio Ghibli anime cooking ASMR videos. Features warm hand-painted watercolor/gouache kitchen interiors, golden-hour sunbeams with drifting dust motes, mouth-watering glossy anime food (steaming curries, sizzling flatbreads, simmering spices, glistening glazes), gentle looping cel-style micro-animations (rising steam curls, simmering bubbles, flame flicker, swaying curtains), and hyper-tactile cooking ASMR foley with zero narration. Use when the user asks for a Desi Ghibli Kitchen style video, cozy Ghibli anime cooking ASMR, aesthetic anime food video, or relaxing illustrated cooking loop.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ghibli-anime-cooking-asmr\\SKILL.md"
                    },
                    {
                        "name":  "ghost-editor",
@@ -1093,6 +1498,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\github-actions\\SKILL.md"
                    },
                    {
+                       "name":  "gn-deps-debugging",
+                       "description":  "Diagnose Chromium GN dependency and include-visibility failures, including BUILD.gn deps/public_deps, DEPS include rules, private headers, and circular dependencies. Use for build or gn check dependency errors, not C++/link/runtime/test failures.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gn-deps-debugging\\SKILL.md"
+                   },
+                   {
                        "name":  "going-viral",
                        "description":  "The strategy layer for making short-form video actually go viral — pick the goal, manufacture the emotion that drives it, then build the hook + funnel around it. Use when the user says \"go viral\", \"make it go viral\", \"why isn\u0027t my content getting views\", \"how do I get more reach / saves / shares / followers\", \"my reels flop\", \"viral strategy\", \"what makes a reel go viral\", or \"how do I grow on Instagram / TikTok / Shorts\". This is the WHY/strategy above the tactical skills (viral-hook-writer writes the hook; this decides what to make it about and why).",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\going-viral\\SKILL.md"
@@ -1101,6 +1511,11 @@
                        "name":  "golang-pro",
                        "description":  "Implements concurrent Go patterns using goroutines and channels, designs and builds microservices with gRPC or REST, optimizes Go application performance with pprof, and enforces idiomatic Go with generics, interfaces, and robust error handling. Use when building Go applications requiring concurrent programming, microservices architecture, or high-performance systems. Invoke for goroutines, channels, Go generics, gRPC integration, CLI tools, benchmarks, or table-driven testing.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\golang-pro\\SKILL.md"
+                   },
+                   {
+                       "name":  "gold-triage",
+                       "description":  "Triage Skia Gold failures (\"Untriaged or negative image\", \"Skia Gold reported failure for RenderTest\", or pixel/render baseline mismatches) in Chromium CI and CQ builds: compare against positives, present Gold diff links and an optional self-contained HTML report, and triage only after user approval. Use when a render or pixel test fails on Skia Gold or the user shares a Gold /detail, /diff, or /cl/ link. Don\u0027t use for other test failures.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gold-triage\\SKILL.md"
                    },
                    {
                        "name":  "google-colab-runner",
@@ -1201,6 +1616,11 @@
                        "name":  "hashtag-keyword-research",
                        "description":  "Builds searchable, niche-fit hashtag and keyword sets so your reels surface in Explore and in search. Use when the user says \"hashtags for this\", \"keyword research\", \"how do I get in Explore\", \"what tags should I use\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hashtag-keyword-research\\SKILL.md"
+                   },
+                   {
+                       "name":  "histograms",
+                       "description":  "Manage Chromium histograms and enums across code and XML metadata. Use when adding, extending, revising/renaming, or removing/obsoleting histograms or enums in C++, Java, histograms.xml, or enums.xml.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\histograms\\SKILL.md"
                    },
                    {
                        "name":  "hook-mining",
@@ -1348,9 +1768,19 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\interior-design-master\\SKILL.md"
                    },
                    {
+                       "name":  "iterative-latency-investigation",
+                       "description":  "Iteratively investigate the source of latency in a Chrome build or in an experiment. Coordinates the multi-agent swarm (Capture, SQL Analysis, Trace Injection) to run automated browser scenarios, capture traces, analyze them using Perfetto SQL, and surgically inject trace macros to recursively break down \"black box\" latency gaps.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\iterative-latency-investigation\\SKILL.md"
+                   },
+                   {
                        "name":  "java-architect",
                        "description":  "Use when building, configuring, or debugging enterprise Java applications with Spring Boot 3.x, microservices, or reactive programming. Invoke to implement WebFlux endpoints, optimize JPA queries and database performance, configure Spring Security with OAuth2/JWT, or resolve authentication issues and async processing challenges in cloud-native Spring applications.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\java-architect\\SKILL.md"
+                   },
+                   {
+                       "name":  "java-memory-leaks",
+                       "description":  "How to identify and fix Java memory leaks in Android Chrome using LeakCanary traces.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\java-memory-leaks\\SKILL.md"
                    },
                    {
                        "name":  "javascript-animation",
@@ -1361,6 +1791,21 @@
                        "name":  "javascript-pro",
                        "description":  "Writes, debugs, and refactors JavaScript code using modern ES2025+ features, async/await patterns, ESM module systems, and Node.js APIs. Use when building vanilla JavaScript applications, implementing Promise-based async flows, optimising browser or Node.js performance, working with Web Workers or Fetch API, or reviewing .js/.mjs/.cjs files for correctness and best practices.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\javascript-pro\\SKILL.md"
+                   },
+                   {
+                       "name":  "jni-type-conversion",
+                       "description":  "How to use @JniType annotations for ergonomic JNI. Relevant for Java files that use @NativeMethods or @CalledByNative.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\jni-type-conversion\\SKILL.md"
+                   },
+                   {
+                       "name":  "k2",
+                       "description":  "Build and troubleshoot Cloudflare K2 or K2 Streams durable logs. Use for stream setup, producing from Workers or HTTP, configuring retention and inputs, and consuming through subscriptions.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\k2\\SKILL.md"
+                   },
+                   {
+                       "name":  "kombucha-testing",
+                       "description":  "Author, update, and debug Chromium Kombucha interactive UI tests (tests deriving from InteractiveBrowserTest, InteractiveBrowserWindowTest, InteractiveFeaturePromoTest, or other Kombucha-derived fixtures and mixins) for Views desktop UI, WebUI (DOM via DeepQuery), menus, dialogs, and multi-window flows. Use whenever writing or fixing end-to-end interactive UI tests, scaffolding RunTestSequence suites, instrumenting WebContents, or triaging Kombucha failures and flakiness.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\kombucha-testing\\SKILL.md"
                    },
                    {
                        "name":  "kotlin-specialist",
@@ -1376,6 +1821,11 @@
                        "name":  "laravel-specialist",
                        "description":  "Build and configure Laravel 12+ applications, including creating Eloquent models and relationships, implementing Sanctum authentication, configuring Horizon queues, designing RESTful APIs with API resources, and building reactive interfaces with Livewire. Use when creating Laravel models, setting up queue workers, implementing Sanctum auth flows, building Livewire components, optimising Eloquent queries, or writing Pest/PHPUnit tests for Laravel features.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\laravel-specialist\\SKILL.md"
+                   },
+                   {
+                       "name":  "latency-instrumentation",
+                       "description":  "Surgically injects trace macros (TRACE_EVENT) into Chromium C++ files to expose \"black box\" latency gaps, resolves headers, and compiles the browser using a self-healing loop. Strictly no performance optimizations or refactoring.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\latency-instrumentation\\SKILL.md"
                    },
                    {
                        "name":  "launch",
@@ -1416,6 +1866,11 @@
                        "name":  "lip-sync",
                        "description":  "Make a character speak or sing to an audio track with open weights in ComfyUI - talking shot from a photo + audio (LTX-2.3), re-dub an existing video (LTX-2.3 IC-LoRA lipdub), or low-VRAM singing/talking (Wan 2.1 + InfiniteTalk). Use for dialogue, presenters and music-video performance.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\lip-sync\\SKILL.md"
+                   },
+                   {
+                       "name":  "loadline",
+                       "description":  "Running and analyzing LoadLine 1 and 2 benchmarks on Android using Crossbench. Use when you need to measure page loading performance, evaluate performance-related changes in Chrome, or collect Perfetto traces with realistic Chrome workload.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\loadline\\SKILL.md"
                    },
                    {
                        "name":  "logo-design",
@@ -1493,6 +1948,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\materials\\SKILL.md"
                    },
                    {
+                       "name":  "maya-shadow-puppet",
+                       "description":  "Create Maya Effects-style 9:16 vertical mythic shadow-puppet \u0026 2.5D folk theater storytelling videos (folklore, ancient mythology, legends, parables, wayang/shadow-theater aesthetics). Features backlit golden/amber parchment theater screen, articulated black-ink silhouette puppets with ornate filigree cutouts, warm flickering oil-lamp vignette, layered temple/forest silhouette planes, dramatic theatrical staging, and mythic narration + folk percussion rendered via HTML/SVG/GSAP + FFmpeg. Use when the user asks for a Maya Effects style video, shadow puppet theater reel, 2.5D mythic folklore animation, or silhouette legend short.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\maya-shadow-puppet\\SKILL.md"
+                   },
+                   {
                        "name":  "building-python-mcp-servers",
                        "description":  "Builds robust Python MCP (Model Context Protocol) servers with FastMCP — tool design, error contracts, event-loop-safe blocking work, subprocess/CLI wrapping, single-file vs packaged distribution, global-state-free testing, and prompt-injection awareness. Use when writing an MCP server, exposing a tool or CLI to an LLM client, debugging tool registration/packaging, or testing MCP tools.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\mcp-server-design\\SKILL.md"
@@ -1511,6 +1971,11 @@
                        "name":  "minimax-h3-video",
                        "description":  "Animate a still, land on an exact end frame, or build a shot from reference images with open-weights MiniMax H3 in ComfyUI, including native dialogue, effects and music in stereo. Use for hero shots and talking characters when the user has confirmed a territory where H3 is licensed (not the US, EU, UK or South Korea) or holds a MiniMax licence; otherwise use ltx25-image-to-video.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\minimax-h3-video\\SKILL.md"
+                   },
+                   {
+                       "name":  "minutephysics",
+                       "description":  "Create @MinutePhysics-style hand-drawn whiteboard/sketchpad science explainer videos (16:9 YouTube or 9:16 vertical Shorts/Reels). Features textured white sketchpad paper, real-time time-lapse black sharpie/marker stroke reveals, restrained 2-3 color highlighter accents (red/blue/gold/green), hand-lettered equations and force vectors, stick-figure physics doodles, continuous sketchbook panning, and crisp conversational narration rendered deterministically via HTML/SVG/GSAP + FFmpeg. Use when the user asks for a MinutePhysics style video, @MinutePhysics explainer, time-lapse whiteboard science sketch, or hand-drawn physics explainer.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\minutephysics\\SKILL.md"
                    },
                    {
                        "name":  "mobile-app-ui-design",
@@ -1618,14 +2083,169 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\music-sfx\\SKILL.md"
                    },
                    {
+                       "name":  "n8n-agents",
+                       "description":  "Design n8n AI agents the right way. Use when building or editing any @n8n/n8n-nodes-langchain.* AI node — an AI Agent, LLM chain, Text Classifier, or Information Extractor — and whenever the user mentions AI agents, LLM with tools, tool calling, $fromAI, system prompts, agent memory, sessionId, structured/JSON output, output parser, RAG, vector store, a chat assistant/bot, or human-in-the-loop review. Covers Agent-vs-chain-vs-classifier choice, the model/memory/tools/outputParser slots, tool names/descriptions as prompt, structured output with autoFix, memory, RAG, human review, and chat topologies.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-agents\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-agents-official",
+                       "description":  "Use when the user wants an agent, assistant, or bot in n8n, or is building, editing, testing, publishing, or debugging a first-class n8n Agent. Covers choosing an Agent vs a workflow vs the AI Agent node, the Agent MCP tools (create_agent, mutate_agent, validate_agent, call_agent, publish_agent, update_agent_integration), Agent config JSON, tools and approvals, skills, sub-agents, model routing, knowledge files, vector stores, memory and sessions, Slack / Telegram / Discord / Linear / n8n Chat channels, scheduled tasks, the Message an Agent node, and reading Agent sessions and traces. Triggers on \"build me an agent\", \"assistant\", \"chatbot\", \"Slack bot\", \"Telegram bot\", \"agent skills\", \"sub-agent\", \"knowledge base\", \"agent memory\", \"session\", \"Message an Agent\", \"publish the agent\", or any Agent tool call.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-agents-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-ai-nodes-official",
+                       "description":  "Use when building or editing AI inside an n8n workflow: the AI Agent node, Text Classifier, Information Extractor, Sentiment Analysis, Summarization Chain, Basic LLM Chain, embeddings, vector stores, single one-shot LLM calls, or AI media generation (image / audio / video) via the native LangChain provider nodes. Also when a first-class n8n Agent can\u0027\u0027t do the job: trigger data mapped exactly into tool parameters, or memory shared across workflows. Triggers on any `@n8n/n8n-nodes-langchain.*` node, \"AI Agent node\", \"LLM with tools\", \"tool calling\", \"fromAi\", \"system prompt\", \"memory window\", \"structured output\", \"outputParser\", \"RAG\", \"vector store\", \"embeddings\", \"classify with AI\", \"extract fields with LLM\", \"sentiment analysis\", \"summarize with LLM\", \"single LLM call\", chat triggers with files, Slack / Discord / Teams / Telegram bot workflows, AI image / video / audio generation, or any multi-turn or one-shot LLM step in a workflow.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-ai-nodes-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-binary-and-data",
+                       "description":  "Handle files and binary data in n8n correctly. Use when working with files, images, PDFs, attachments, uploads or downloads, base64, vision/multimodal input, or when an AI agent needs a file as tool input or output — and whenever the user mentions $binary, binaryPropertyName, \"read the PDF\", \"attach the file\", \"send the image\", Merge losing binary, or a CDN for chat images. Covers the $binary vs $json split, reading/writing binary, keeping binary alive across transforms with Merge, the agent-tool binary boundary, and the CDN/URL requirement for chat surfaces.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-binary-and-data\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-binary-and-data-official",
+                       "description":  "Use when handling files, images, attachments, or binary data in n8n, OR when an AI agent needs to take a user-uploaded file as tool input or return a generated file. For Data Tables (schemas, dedup, persistent state), see the separate n8n-data-tables-official skill. Triggers on \"file\", \"image\", \"PDF\", \"attachment\", \"binary\", \"upload\", \"download\", chat trigger with files, agent tool that needs a file, vision/multimodal, or any handling of non-JSON file data.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-binary-and-data-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-code-javascript",
+                       "description":  "Write, review, or debug JavaScript in an n8n Code node. Use when a Code node is already in the workflow (editing it, fixing an error, choosing its mode, making it faster), or when a new one is justified: no native node fits (check the job-to-node table in using-n8n-mcp-skills first) and the job is on the closed list — loops or recursion no node expresses, state across runs, parsing no node handles, an allowlisted library, heavy all-items work, or one short node replacing 4+ glue nodes. Covers $input/$json/$node in code, this.helpers, Luxon, SplitInBatches loops, cross-iteration data, pairedItem, per-item performance, and the \\\"Why Code:\\\" note. Filtering, totals, dedupe, sorting, joins, file formats and API paging have native nodes (Filter, Summarize, Remove Duplicates, Sort, Merge, Extract From File, HTTP Request): see n8n-node-configuration. EXCEPTION — for the AI-agent-callable Custom Code Tool (@n8n/n8n-nodes-langchain.toolCode), use n8n-code-tool; it has a different runtime contract.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-code-javascript\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-code-nodes-official",
+                       "description":  "Use when the user reaches for a Code node, mentions writing JavaScript or Python in n8n, or any custom logic comes up in workflow design. Triggers on \"Code node\", \"Code\", \"JavaScript\", \"Python\", \"custom logic\", \"transform data\", \"$input\", \"$json transformation\", \"loop in code\", \"write a function\", or any time the obvious answer seems to be \"just put it in code.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-code-nodes-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-code-python",
+                       "description":  "Write Python in n8n Code nodes (native Python, `language` pythonNative, n8n ≥ 2.0 incl. 3.x). Use when the user explicitly wants Python in a Code node, when migrating old Pyodide/\"Python (Beta)\" code that used _input/_json/_node/_now, or when a Python Code node fails with NameError, \"Security violations detected\", \"Import of standard library module … is disallowed\", \"__build_class__ not found\", \"A \u0027json\u0027 property isn\u0027t a dictionary\", or \"Python runner unavailable\". Covers the only two variables (_items/_item), dict-only access, imports blocked by default, the sandbox\u0027s denied builtins, accepted return shapes, and how errors interact with onError. JavaScript is the default for Code nodes — native Python has no n8n helpers and, by default, no imports. EXCEPTION — for Python in the AI-agent-callable Custom Code Tool (@n8n/n8n-nodes-langchain.toolCode), use the n8n-code-tool skill instead (input is _query, return must be a string).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-code-python\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-code-tool",
+                       "description":  "Write JavaScript or Python for the n8n Custom Code Tool (@n8n/n8n-nodes-langchain.toolCode) — the AI-agent-callable tool, NOT the workflow Code node. Use when building a Code Tool attached to an AI Agent, writing code that an LLM will invoke, parsing the `query` input, returning a string result, defining an input schema for structured arguments (specifyInputSchema, jsonSchemaExample, DynamicStructuredTool), or troubleshooting errors like \\\"Wrong output type returned\\\", \\\"No execution data available\\\", \\\"The response property should be a string, but it is an object\\\", \\\"Cannot assign to read only property \u0027name\u0027\\\", or an AI agent that refuses to call the tool. Covers the critical differences between Code node and Code Tool: return format (string vs `[{json:{...}}]`), unavailability of `$fromAI`/`$input`/`$helpers` in the Code Tool sandbox, naming rules for AI invocation, and when to use `toolWorkflow`/HTTP Request Tool instead.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-code-tool\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-credentials-and-security-official",
+                       "description":  "Use when handling any auth, API keys, tokens, OAuth, bearer tokens, basic auth, or secret values in n8n workflows. Triggers on \"API key\", \"token\", \"bearer\", \"OAuth\", \"secret\", \"auth\", \"credentials\", \"Authorization header\", \"x-api-key\", or any node configuration that mentions a third-party service.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-credentials-and-security-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-data-tables-official",
+                       "description":  "Use when working with n8n\u0027s built-in Data Tables, designing schemas, inserting/updating/upserting rows, deduping, or querying. Triggers on \"Data Table\", \"data table\", `n8n-nodes-base.dataTable`, \"dedup\", \"idempotency\", \"lookup\", \"persistent state\", \"store across executions\", or any schema design discussion inside n8n.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-data-tables-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-debugging-official",
+                       "description":  "Use when an n8n workflow isn\u0027t working, errors appear, results don\u0027t match what was expected, or the user says \"this isn\u0027t working.\" Triggers on errors, unexpected output, \"it\u0027s not working\", \"why is this happening\", \"the workflow stopped\", failure investigation, or any debugging context.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-debugging-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-error-handling",
+                       "description":  "Wire n8n error handling so failures are loud, structured, and recoverable. Use when building any webhook/API workflow, a scheduled or unattended workflow, or any path where a silent failure would drop user-visible work — and whenever the user mentions error handling, onError, continueErrorOutput, error branches/outputs, retries, retryOnFail, Respond to Webhook status codes, 4xx/5xx, Error Trigger, or \"my workflow fails silently\". Covers per-node error outputs and wiring, retry/self-healing, error-trigger workflows, and 4xx/5xx response shapes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-error-handling\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-error-handling-official",
+                       "description":  "Use when building any webhook-triggered workflow, scheduled/production-bound workflow, wiring a per-node error output, or any workflow where silent failure would drop user-visible work. Triggers on \"webhook\", \"respond to webhook\", \"API\", \"production\", \"error\", \"failure\", \"5xx\", \"try/catch\", \"error workflow\", \"onError\", \"continueErrorOutput\", \"error branch\", \"node error output\", \"output(1)\", \"main[1]\", \"scheduled\", or any workflow that runs unattended.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-error-handling-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-expression-syntax",
+                       "description":  "Validate n8n expression syntax and fix common errors. Use when writing n8n expressions, using {{}} syntax, accessing $json/$node variables, troubleshooting expression errors, mapping data between nodes, or referencing webhook data in workflows. Use this skill whenever configuring node fields that reference data from previous nodes — expressions are how n8n passes data between nodes, and getting the syntax wrong is the most common source of workflow errors. Also use when asked whether a complex expression hurts performance.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-expression-syntax\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-expressions-official",
+                       "description":  "Use when writing or reviewing n8n expressions (`{{...}}` syntax), `$json` / `$node` references, Luxon date code, or expression errors. Triggers on `{{}}`, `$json`, `$node`, `$input`, `DateTime`, `Luxon`, \"expression error\", \"evaluating\", \"format date\", \"transform field\", or any node-parameter assignment.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-expressions-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-extending-mcp-official",
+                       "description":  "Use when you want to expose an n8n workflow as a tool the coding agent can call. Two cases. (1) Wrap n8n API capabilities the MCP doesn\u0027\u0027t natively expose: folder deletion, project create/rename, tag rename/delete, instance metadata, credential creation. (2) Expose a general-purpose workflow as an agent tool: a workflow that calls a third-party API, runs business logic, or does any task you want the agent to invoke. Triggers on \"expose as MCP tool\", \"build a tool for my agent\", \"I need to know X\" where X isn\u0027\u0027t an MCP tool, \"delete folder\", \"rename tag\", or any capability gap.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-extending-mcp-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-loops-official",
+                       "description":  "Use when working with multi-item data, batches, paginated APIs, rate-limited APIs, fan-out across multiple branches, anything that needs to \"do this for each\", or any time the user mentions looping, iterating, batching, paging, parallelism, or \"loop over items\". Triggers on \"loop\", \"iterate\", \"for each\", \"batch\", \"page through\", \"paginate\", \"rate limit\", \"process all\", \"fan-out\", \"parallel branches\", \"concurrency\", or any node that should run once vs once-per-item.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-loops-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-mcp-tools-expert",
+                       "description":  "Expert guide for using n8n-mcp MCP tools effectively. Use when searching for nodes, validating configurations, accessing templates, managing workflows, organizing workflows into folders, managing credentials, auditing instance security, or using any n8n-mcp tool. Provides tool selection guidance, parameter formats, and common patterns. IMPORTANT — Always consult this skill before calling any n8n-mcp tool — it prevents common mistakes like wrong nodeType formats, incorrect parameter structures, and inefficient tool usage. If the user mentions n8n, workflows, nodes, or automation and you have n8n MCP tools available, use this skill first.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-mcp-tools-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-multi-instance",
+                       "description":  "Use when an n8n-mcp account targets more than one n8n instance — i.e. the `n8n_instances` tool is available, the user mentions multiple n8n instances or environments (prod vs staging, several teams or clients), several agents or chats work on one account in parallel, a workflow / datatable / credential / execution call returns an unexpected NOT_FOUND or reads data you don\u0027t recognize, or a call is refused with `INSTANCE_AMBIGUOUS` or `INSTANCE_NOT_FOUND`. Covers naming the target instance on each call with the `instance` argument, setting the default with `switch`, verifying the target before high-stakes work — credential writes above all — and recovering from misroutes and fail-closes. Always consult this skill before operating on a specific instance, before any credential create/update/delete on a multi-instance account, or when a call hits the wrong/empty data or an instance error.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-multi-instance\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-node-configuration",
+                       "description":  "Operation-aware node configuration guidance. Use when configuring nodes, understanding property dependencies, determining required fields, choosing between get_node detail levels, or learning common configuration patterns by node type — including the native nodes that replace Code (Summarize, Aggregate, Split Out, Merge, Compare Datasets, Remove Duplicates, Sort, Limit, Date \u0026 Time, HTTP Request pagination, Crypto). Always use this skill when setting up node parameters — it explains which fields are required for each operation, how displayOptions control field visibility, and when to use patchNodeField for surgical edits vs full node updates.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-node-configuration\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-node-configuration-official",
+                       "description":  "Use when configuring any n8n node: HTTP, webhooks, database, comms (Slack/Gmail/Discord), AI, triggers, Merge, anything. Triggers on any node-builder call (`node(...)`, `trigger(...)`, `tool(...)`, `memory(...)`, `languageModel(...)`, `ifElse(...)`, `merge(...)`, etc.), configuring a parameter, `useDataOfInput`, `numberOfInputs`, fan-in convergence, or any node-specific debugging.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-node-configuration-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-self-hosting",
+                       "description":  "Deploy a production self-hosted n8n 3.x end-to-end to a fresh Linux VM over SSH — Docker Compose behind Caddy with automatic HTTPS and external task runners. Use whenever the user wants to self-host, install, provision, or deploy n8n on their own server/VPS (Hetzner, DigitalOcean, AWS EC2, bare metal) — single mode or queue mode with workers — or to update, upgrade (2.x → 3.x, Postgres 16 → 17/18), back up, restore, or harden it, or make Python Code nodes run on it. For SELF-HOSTED n8n (Docker), not n8n Cloud and not building workflows. The agent asks single-vs-queue first, collects domain/SSH/timezone inputs, pins the version, generates fresh secrets on the box, and brings the stack up with TLS. Trigger on \"deploy/self-host n8n\", \"n8n docker compose\", \"queue mode / workers\", \"reverse proxy / SSL\", \"back up / update / upgrade my n8n\", \"Migration Report\", \"Postgres 16 is outside the supported range\", \"Python runner unavailable\", or \"enable Sign in with Google\" / shared OAuth app (credential overwrites).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-self-hosting\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-subworkflows",
+                       "description":  "Build reusable, composable n8n sub-workflows. Use when extracting shared logic, building anything multi-step or reused across workflows, or any workflow over ~10 nodes — and whenever the user mentions sub-workflows, Execute Workflow, reuse, shared/common logic, modular workflows, \"Define Below\" inputs, waitForSubWorkflow, mode each vs all, or exposing a workflow as an agent tool. Covers typed sub-workflow inputs, all-vs-each execution, verb-first naming for discovery, stateless vs stateful design, and splitting by input shape.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-subworkflows\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-subworkflows-official",
+                       "description":  "Use when building anything multi-step, anything that looks repeatable, anything the user mentions reusing, or any workflow with more than ~10 nodes. Triggers on \"reuse\", \"I do this in another workflow\", \"extract\", \"modular\", \"shared logic\", \"subworkflow\", multi-step builds, or any task that mentions logic the user has built before.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-subworkflows-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-validation-expert",
+                       "description":  "Interpret validation errors and guide fixing them. Use when encountering validation errors, validation warnings, false positives, operator structure issues, or need help understanding validation results. Also use when asking about validation profiles, error types, the validation loop process, or auto-fix capabilities. Consult this skill whenever a validate_node or validate_workflow call returns errors or warnings — it knows which warnings are false positives and which errors need real fixes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-validation-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-workflow-lifecycle-official",
+                       "description":  "Use when starting, designing, organizing, finishing, or shipping an n8n workflow. Covers visual layout (sticky notes), descriptions that capture the *why*, node names, validation, testing, folders/projects, and publishing. Triggers on create_workflow_from_code, update_workflow, validate_workflow, publish_workflow, archive_workflow, \"design\", \"lay out\", \"organize\", \"structure\", \"sticky\", \"describe this workflow\", \"ship\", \"deploy\", \"publish\", \"name this workflow\", or any folder/project organization request.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-workflow-lifecycle-official\\SKILL.md"
+                   },
+                   {
+                       "name":  "n8n-workflow-patterns",
+                       "description":  "Proven workflow architectural patterns from real n8n workflows. Use when building new workflows, designing workflow structure, choosing workflow patterns, planning workflow architecture, or asking about webhook processing, HTTP API integration, database operations, AI agent workflows, batch processing, or scheduled tasks. Always consult this skill when the user asks to create, build, or design an n8n workflow, automate a process, or connect services — even if they don\u0027t explicitly mention \u0027patterns\u0027. Covers webhook, API, database, AI, batch processing, and scheduled automation architectures. Also use when optimizing a slow workflow or speeding up large-item-count processing (node count, batchSize, all-items vs per-item).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\n8n-workflow-patterns\\SKILL.md"
+                   },
+                   {
                        "name":  "nestjs-expert",
                        "description":  "Creates and configures NestJS modules, controllers, services, DTOs, guards, and interceptors for enterprise-grade TypeScript backend applications. Use when building NestJS REST APIs or GraphQL services, implementing dependency injection, scaffolding modular architecture, adding JWT/Passport authentication, integrating TypeORM or Prisma, or working with .module.ts, .controller.ts, and .service.ts files. Invoke for guards, interceptors, pipes, validation, Swagger documentation, and unit/E2E testing in NestJS projects.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\nestjs-expert\\SKILL.md"
                    },
                    {
+                       "name":  "network-traffic-annotations",
+                       "description":  "Guide for writing and managing Network Traffic Annotations in Chromium. Use this skill when adding or updating code that makes network requests.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\network-traffic-annotations\\SKILL.md"
+                   },
+                   {
                        "name":  "nextjs-developer",
                        "description":  "Use when building Next.js 16+ applications with App Router, server components, or server actions. Invoke to configure route handlers, implement proxy, set up API routes, add streaming SSR, write generateMetadata for SEO, scaffold loading.tsx/error.tsx boundaries, or deploy to Vercel. Triggers on: Next.js, Next.js 16, App Router, RSC, use server, Server Components, Server Actions, React Server Components, generateMetadata, loading.tsx, Next.js deployment, Vercel, Next.js performance.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\nextjs-developer\\SKILL.md"
+                   },
+                   {
+                       "name":  "nextjs-on-cloudflare",
+                       "description":  "Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or deployment, install vinext\u0027s upstream skills with `npx skills add cloudflare/vinext` if missing, then read and follow the applicable skill and docs.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\nextjs-on-cloudflare\\SKILL.md"
+                   },
+                   {
+                       "name":  "nullaway",
+                       "description":  "Guide for resolving NullAway static analysis errors. Best practices for: - Passing ObservableSupplier/Supplier\u003c@Nullable T\u003e - Dereferencing potentially @Nullable values - Adding @NullMarked to Java code",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\nullaway\\SKILL.md"
                    },
                    {
                        "name":  "offers",
@@ -1658,6 +2278,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\one-take-vfx\\SKILL.md"
                    },
                    {
+                       "name":  "open-source",
+                       "description":  "Reference for writing Python code against the browser-use 1.0 open-source library (Agent, Browser, Tools, models, sensitive data, results). Use it whenever the user writes code that imports from browser_use, asks about Agent or Browser options, supported models, custom tools, or migrating from browser-use 0.x. Do NOT use this for Cloud API/SDK usage or pricing (use the cloud skill), or for driving a browser through the CLI (use the browser-use skill).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\open-source\\SKILL.md"
+                   },
+                   {
                        "name":  "create-video",
                        "description":  "Create videos from a text prompt using HeyGen\u0027s Video Agent. Use when: (1) Creating a video from a description or idea, (2) Generating explainer, demo, or marketing videos from a prompt, (3) Making a video without specifying exact avatars, voices, or scenes, (4) Quick video prototyping or drafts, (5) One-shot prompt-to-video generation, (6) User says \"make me a video\" or \"create a video about X\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\openmontage-create-video\\SKILL.md"
@@ -1676,6 +2301,11 @@
                        "name":  "paid-social-brief",
                        "description":  "Use when an approved social campaign needs a media-ready brief for paid distribution, creative testing, and measurement. Trigger phrases include \"brief paid social\", \"plan this ad test\", \"turn this campaign into paid\", \"what should we test in ads?\", and \"make a Meta or LinkedIn ad brief\". Do not use this to claim ad-account access, launch spend, bypass platform policy, or invent targeting capabilities; use campaign-brief for the source strategy, utm-campaign-plan for tracking conventions, and social-analytics-report for results interpretation.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\paid-social-brief\\SKILL.md"
+                   },
+                   {
+                       "name":  "paint-explainer",
+                       "description":  "Create @ThePaintExplainer-style MS Paint doodle explainer videos (\u0027Every [X] Explained in [Y] Minutes\u0027, rapid-fire listicles, and comedic educational explainers) in 16:9 YouTube or 9:16 vertical Shorts/Reels format. Features intentionally crude MS Paint mouse-drawn line art, flat bucket-fill colors, deadpan rapid-fire narration, instant smash-cuts, comedic visual gags, and punchy SFX rendered deterministically via HTML/SVG/Canvas + FFmpeg. Use when the user asks for a Paint Explainer style video, @ThePaintExplainer, MS Paint explainer, \u0027Every X Explained\u0027, or goofy doodle explainer.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\paint-explainer\\SKILL.md"
                    },
                    {
                        "name":  "paywalls",
@@ -1698,14 +2328,29 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\php-pro\\SKILL.md"
                    },
                    {
+                       "name":  "physical-chromebook-debugging",
+                       "description":  "Build and deploy Chrome to a physical ChromeOS device, monitor logs, and take screenshots over SSH. Use when working with remote Chromebook testing hardware, deploying new builds of Chrome or ChromeOS, reading specific log files via SSH, or taking screenshots of a connected test endpoint.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\physical-chromebook-debugging\\SKILL.md"
+                   },
+                   {
                        "name":  "picture-stack",
                        "description":  "A small cluster of photographs floats above the speaker in the original room, then one photograph takes focus. Use for /picture-stack or to apply this specific portrait-video treatment.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\picture-stack\\SKILL.md"
                    },
                    {
+                       "name":  "pixel-test",
+                       "description":  "Create or update a Chromium desktop pixel test end-to-end up to the point of human Skia Gold triage. Covers writing the Screenshot step (Kombucha) or InvokeUi_ test (DialogBrowserTest), choosing a stable surface, registering the test in testing/buildbot/filters/pixel_tests.filter with a pattern that actually matches, the baseline_cl two-upload sequence, local sanity capture, what tryjobs do and do not verify, and bumping baselines on later intentional UI changes. Use when asked to add pixel/visual-regression coverage for a dialog, bubble, menu, toolbar region or WebUI surface, or when a pixel test fails after a UI change.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pixel-test\\SKILL.md"
+                   },
+                   {
                        "name":  "pixelfx",
                        "description":  "Make pixel art effects and sprite animations in code with the pixelfx library, which has 244 ready-made ones, acted out by a character who winds up, freezes on contact and recovers (fire, explosions, water, ice, lightning, sci-fi, melee, impacts, projectiles, spawn and death, arcane, holy, shadow, status, nature, weather, UI, pickups, transitions, critters) to drop into a game, recolor, export as sprite sheets or remix, plus a draft, render, look, refine loop that makes new ones look hand-animated. Use when someone wants pixel art VFX, sprite animations or sprite sheets, game juice, a specific effect (\"a frost nova for my mage\", \"a coin pickup sparkle\"), wants to use or export a pixelfx effect in Godot, Unity, Phaser or a canvas game, or wants their pixel effects to look better.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pixelfx\\SKILL.md"
+                   },
+                   {
+                       "name":  "policy-creation",
+                       "description":  "Guide for adding new enterprise policies to Chromium. Complete guide for policy definitions, pref mapping, and writing tests.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\policy-creation\\SKILL.md"
                    },
                    {
                        "name":  "ponytail",
@@ -1748,6 +2393,16 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ppt-master\\SKILL.md"
                    },
                    {
+                       "name":  "pre-mail-check",
+                       "description":  "Runs an author-only pre-mail self-review and readiness check before mailing your own Chromium CL to reviewers (`git cl upload -r` or `--send-mail`), aligned with //agents/ai_policy.md. Use only when the CL author asks to verify readiness, catch defects before mailing, or check understanding of their own local diff. Do not use when reviewing another author\u0027s CL, conducting an OWNERS code review (`code-review`), applying patches, or sending trivial reverts, P0 build fixes, or WIP uploads.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pre-mail-check\\SKILL.md"
+                   },
+                   {
+                       "name":  "preference-deprecation",
+                       "description":  "Safely deprecate, clean up, or migrate Chrome browser and local state preferences following Chromium Prefs owners\u0027 guidelines across Desktop, Android, and iOS. Use when removing, deprecating, or migrating an obsolete Chromium preference.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\preference-deprecation\\SKILL.md"
+                   },
+                   {
                        "name":  "previs-control-passes",
                        "description":  "Block a shot in 3D and export deterministic control passes (OpenPose skeleton MP4, depth MP4, subject alpha, 4x4 camera matrices, 24 fps previs) from ComfyUI Motion Previs Studio, then feed them to control-to-video or camera-control. Also applies its verified template-binding format to ComfyUI API graphs. Use when blocking and camera must be designed before generation.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\previs-control-passes\\SKILL.md"
@@ -1766,6 +2421,11 @@
                        "name":  "product-marketing",
                        "description":  "When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new project, when the audience or positioning changes, and to log learnings.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\product-marketing\\SKILL.md"
+                   },
+                   {
+                       "name":  "programmable-flow-protection",
+                       "description":  "Write, verify, test, debug, review, or deploy Cloudflare Programmable Flow Protection (PFP) programs, C compiled to eBPF that passes or drops UDP packets for Magic Transit. Use for `cf_ebpf_main`, pfp-tools, pfp-verifier errors, PCAP debugging, PFP rules, state, challenges, and parameter maps, and for custom UDP protocols, such as gaming or VoIP, that must survive spoofed floods.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\programmable-flow-protection\\SKILL.md"
                    },
                    {
                        "name":  "programmatic-seo",
@@ -1798,6 +2458,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\public-relations\\SKILL.md"
                    },
                    {
+                       "name":  "public-transit",
+                       "description":  "Use when writing, migrating, or reviewing Android instrumentation tests (javatests) or Public Transit code (Stations, Facilities, Outcomes, Conditions, ViewFinder, hopOnAt/hopOnTo), or debugging TravelException failures and timeouts.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\public-transit\\SKILL.md"
+                   },
+                   {
                        "name":  "publish",
                        "description":  "Gets a finished video out on YouTube (Shorts or long), Instagram Reels and TikTok - picks the video, makes the light export for Instagram and TikTok, the cover, the caption and the YouTube title, sets the time, shows the plan, then after the creator\u0027s yes publishes through Treg on their own connected accounts (setup included), or hands a ready-to-post kit when Treg isn\u0027t set up. Use when the user says publish, post it, schedule, upload to YouTube, put it on Instagram, TikTok, publier, poster, programmer, mets-le en ligne.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\publish\\SKILL.md"
@@ -1806,6 +2471,11 @@
                        "name":  "python-pro",
                        "description":  "Use when building Python 3.11+ applications requiring type safety, async programming, or robust error handling. Generates type-annotated Python code, configures mypy in strict mode, writes pytest test suites with fixtures and mocking, and validates code with black and ruff. Invoke for type hints, async/await patterns, dataclasses, dependency injection, logging configuration, and structured error handling.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\python-pro\\SKILL.md"
+                   },
+                   {
+                       "name":  "qa",
+                       "description":  "QA-test a website or web app and return a 1-5 quality score (5 = flawless, 1 = broken) with evidence. Use when the user wants to test, QA, evaluate, score, or \"check how good\" a site, page, flow, or app — including a local dev server (e.g. \"qa test localhost:5173\", \"does the checkout work?\", \"rate this landing page\"). Drives a real Browser Use cloud browser, tunneling localhost automatically.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\qa\\SKILL.md"
                    },
                    {
                        "name":  "ranking-list",
@@ -1823,6 +2493,16 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\react-native-expert\\SKILL.md"
                    },
                    {
+                       "name":  "vercel-react-native-skills",
+                       "description":  "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\react-native-skills\\SKILL.md"
+                   },
+                   {
+                       "name":  "vercel-react-view-transitions",
+                       "description":  "Guide for implementing smooth, native-feeling animations using React\u0027s View Transition API (`\u003cViewTransition\u003e` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\react-view-transitions\\SKILL.md"
+                   },
+                   {
                        "name":  "reanimate",
                        "description":  "Clone a section, widget, page or animation from any reference (a live website URL, a screen recording, an mp4/mov/webm, a gif, a Lottie file, a prototype export) frame by frame into the user\u0027s own codebase, then record the clone and verify it against the reference frame by frame, iterating until timing, easing, sequence and layout match. Use whenever the user wants to clone, copy, replicate, recreate, reverse-engineer, port or \"steal\" a hero, section, widget, marquee, carousel, hover effect, page transition, loader, scroll animation or interaction from a site or video, says \"make it look/feel/move like this\", \"same animation as\", \"match this exactly\", or hands over a gif/video and asks to build it, including when they also want to add their own content, colours or extra features on top, or only want part of the reference (one section, one widget, a few seconds). Covers canvas, WebGL, WebGPU and three.js / 3D scenes (shaders, particles, globes, glTF models) as well as CSS and JS motion. Pixel-level matching of fonts, colours and spacing is done only when they ask for it.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\reanimate\\SKILL.md"
@@ -1831,6 +2511,11 @@
                        "name":  "reels-motion",
                        "description":  "Create programmatic motion-graphics vertical videos for Instagram Reels, TikTok, and YouTube Shorts using Remotion (React/TypeScript) and FFmpeg. Use this skill whenever the user asks to create a Reel, animate text or visuals for a vertical video, build kinetic typography, add motion graphics or captions to short-form video, or render 9:16 social video clips.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\reels-motion\\SKILL.md"
+                   },
+                   {
+                       "name":  "reenable-test",
+                       "description":  "Guide for investigating, fixing, verifying via TDD, and re-enabling disabled or flaky Chromium tests (C++, Android Java, or WebUI). Use this skill when asked to deflake, fix, or re-enable a disabled or flaky test case, or to verify post-submit stability of a re-enabled test. Don\u0027t use for disabling a failing test without fixing it (use the disable-test skill instead).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\reenable-test\\SKILL.md"
                    },
                    {
                        "name":  "referrals",
@@ -1853,6 +2538,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\relighting\\SKILL.md"
                    },
                    {
+                       "name":  "remote-browser",
+                       "description":  "Controls an isolated Browser Use Cloud browser from a sandboxed machine with the current Browser Use CLI.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remote-browser\\SKILL.md"
+                   },
+                   {
                        "name":  "remotion-best-practices",
                        "description":  "Router for all Remotion skills",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remotion-best-practices\\SKILL.md"
@@ -1861,6 +2551,16 @@
                        "name":  "remotion-captions",
                        "description":  "Transcribing, displaying and animating captions",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remotion-captions\\SKILL.md"
+                   },
+                   {
+                       "name":  "remove-circular-includes",
+                       "description":  "Systematically eliminate allow_circular_includes_from declarations in Chromium GN build files while preserving build graph equivalence and ensuring multi-platform build and header-check correctness.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remove-circular-includes\\SKILL.md"
+                   },
+                   {
+                       "name":  "remove-unused-includes",
+                       "description":  "Look through a given folder to find and safely remove unused includes specifically for Clang-compiled code (using clang-include-cleaner), verifying that referencing targets compile.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remove-unused-includes\\SKILL.md"
                    },
                    {
                        "name":  "replica-architect",
@@ -1953,6 +2653,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\roblox\\SKILL.md"
                    },
                    {
+                       "name":  "ruled-code-review",
+                       "description":  "Audits Chromium code changes against directory-specific in-tree review rules and capabilities configured in DIR_METADATA.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ruled-code-review\\SKILL.md"
+                   },
+                   {
                        "name":  "rust-engineer",
                        "description":  "Writes, reviews, and debugs idiomatic Rust code with memory safety and zero-cost abstractions. Implements ownership patterns, manages lifetimes, designs trait hierarchies, builds async applications with tokio, and structures error handling with Result/Option. Use when building Rust applications, solving ownership or borrowing issues, designing trait-based APIs, implementing async/await concurrency, creating FFI bindings, or optimizing for performance and memory safety. Invoke for Rust, Cargo, ownership, borrowing, lifetimes, async Rust, tokio, zero-cost abstractions, memory safety, systems programming.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\rust-engineer\\SKILL.md"
@@ -1961,6 +2666,21 @@
                        "name":  "sales-enablement",
                        "description":  "When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-pagers, objection handling, demo scripts, talk tracks, battle cards, proposals, win-loss. For public comparison pages, see competitors. For buyer research, see customer-research. For website copy, see copywriting. For cold emails, see cold-email. For the offer, see offers.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sales-enablement\\SKILL.md"
+                   },
+                   {
+                       "name":  "sandbox-migrate-to-next",
+                       "description":  "Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sandbox-migrate-to-next\\SKILL.md"
+                   },
+                   {
+                       "name":  "sandbox-next",
+                       "description":  "Build or maintain Cloudflare Sandbox apps on @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-migrate-to-next when porting a stable app.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sandbox-next\\SKILL.md"
+                   },
+                   {
+                       "name":  "sandbox-stable",
+                       "description":  "Build or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sandbox-stable\\SKILL.md"
                    },
                    {
                        "name":  "sarif-parsing",
@@ -1978,9 +2698,24 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\schema\\SKILL.md"
                    },
                    {
+                       "name":  "screen-recording-on-chromebook",
+                       "description":  "Records screen video on ChromeOS devices, Chromebooks, and CrOS DUTs over SSH using ffmpeg KMS grab, and transcodes the video to MP4 on the host workstation. Use when recording the screen of a Chromebook, ChromeOS device, cros DUT, or CrOS test hardware, capturing visual bug reproductions or feature demonstrations on ChromeOS/cros, starting/stopping background screen capture on a Chromebook or ChromeOS DUT, checking recording status on a cros device, or pulling and transcoding recorded video files from a DUT. Don\u0027t use for Android devices (use recording-device-screens or adb-uiautomator), desktop Linux/Mac screen capture, taking static screenshots (use physical-chromebook-debugging), uploading videos (use screencast skill), or browser-only DOM recordings.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\screen-recording-on-chromebook\\SKILL.md"
+                   },
+                   {
                        "name":  "secure-code-guardian",
                        "description":  "Use when implementing authentication/authorization, securing user input, or preventing OWASP Top 10 vulnerabilities — including custom security implementations such as hashing passwords with bcrypt/argon2, sanitizing SQL queries with parameterized statements, configuring CORS/CSP headers, validating input with Zod, and setting up JWT tokens. Invoke for authentication, authorization, input validation, encryption, OWASP Top 10 prevention, secure session management, and security hardening. For pre-built OAuth/SSO integrations or standalone security audits, consider a more specialized skill.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\secure-code-guardian\\SKILL.md"
+                   },
+                   {
+                       "name":  "security-architect",
+                       "description":  "Skill for assessing security architecture and suggesting improvements. - This skill is only useful for C++ code.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\security-architect\\SKILL.md"
+                   },
+                   {
+                       "name":  "security-review",
+                       "description":  "This skill should be triggered when a security code review, or security variation review is requested. You will be asked to review changes the agent or operator has made, a diff, a bug-id, or a Gerrit CL number.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\security-review\\SKILL.md"
                    },
                    {
                        "name":  "semgrep",
@@ -2213,6 +2948,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\studio-setup\\SKILL.md"
                    },
                    {
+                       "name":  "style-guide",
+                       "description":  "Expert in Chromium code editing following project style guides and best practices",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\style-guide\\SKILL.md"
+                   },
+                   {
                        "name":  "subtitles-captions",
                        "description":  "Make captions and subtitles - SRT/ASS from the shot plan\u0027s narration timing or from Whisper ASR (open weights, local ComfyUI node), then burn them in or ship a sidecar with ffmpeg. Use for every film with speech or lyrics, and for accessibility deliveries.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\subtitles-captions\\SKILL.md"
@@ -2226,6 +2966,31 @@
                        "name":  "swift-expert",
                        "description":  "Builds iOS/macOS/watchOS/tvOS applications, implements SwiftUI views and state management, designs protocol-oriented architectures, handles async/await concurrency, implements actors for thread safety, and debugs Swift-specific issues. Use when building iOS/macOS applications with Swift 5.9+, SwiftUI, or async/await concurrency. Invoke for protocol-oriented programming, SwiftUI state management, actors, server-side Swift, UIKit integration, Combine, or Vapor.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\swift-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "sync-bridge",
+                       "description":  "Reviews and guides Chromium Sync Model API (DataTypeSyncBridge) implementations, including DataTypeStore persistence and forwards/backwards compatibility for sync specifics. Use when implementing or reviewing a DataTypeSyncBridge subclass, DataTypeStore usage, sync metadata persistence, conflict resolution, or specifics/model conversion code. Don\u0027t use for standalone .proto wire-format reviews (use sync-proto-review), internal processor changes in components/sync/model/ (use sync-model-processor), or initial new data type scaffolding (use sync-new-data-type).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sync-bridge\\SKILL.md"
+                   },
+                   {
+                       "name":  "sync-model-processor",
+                       "description":  "Reviews changes to Chromium Sync model internals in components/sync/model/, including ClientTagBasedDataTypeProcessor, ClientTagBasedRemoteUpdateHandler, ProcessorEntity, ProcessorEntityMetadata, and ProcessorEntityTracker. Use when modifying or reviewing processor state transitions, entity metadata tracking, conflict resolution handling, or commit/update flows in components/sync/model/. Don\u0027t use for data type bridge implementations (use sync-bridge) or standalone .proto reviews (use sync-proto-review).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sync-model-processor\\SKILL.md"
+                   },
+                   {
+                       "name":  "sync-new-data-type",
+                       "description":  "Adds scaffolding for a new Sync data type in Chromium across protocol buffers, DataType definitions, feature flags, controller builders, unit tests, and metrics.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sync-new-data-type\\SKILL.md"
+                   },
+                   {
+                       "name":  "sync-proto-review",
+                       "description":  "Reviews changes to Sync protobufs (components/sync/protocol/*.proto). Use when reviewing CLs or diffs that modify Sync protos.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sync-proto-review\\SKILL.md"
+                   },
+                   {
+                       "name":  "sync-unique-positions",
+                       "description":  "Guides implementing and reviewing entity ordering in Chrome Sync using Unique Positions (sync_pb::UniquePosition) in DataTypeSyncBridge and specifics protobufs. Use when a Sync data type requires relative ordering of entities across devices, or when adding, modifying, or reviewing UniquePosition, SupportsUniquePositions, GetUniquePosition, UniquePositionBefore/After/Between, or ApplyIncrementalSyncChanges ordering logic. Don\u0027t use for unordered Sync data types.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sync-unique-positions\\SKILL.md"
                    },
                    {
                        "name":  "talking-head-b-roll",
@@ -2251,6 +3016,11 @@
                        "name":  "theme-factory",
                        "description":  "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\theme-factory\\SKILL.md"
+                   },
+                   {
+                       "name":  "three-d-series",
+                       "description":  "Create @ThreeDSeries-style 3D engineering \u0026 mechanical cutaway explainer videos (\u0027How [Machine/System] Works\u0027 — electric trains, airbags, induction heaters, jet engines, engines, electronics, infrastructure) in 16:9 YouTube or 9:16 vertical Shorts/Reels format. Supports both fast code-rendered Three.js/WebGL cutaways and photoreal Blender (bpy/Cycles/EEVEE) hard-surface cutaway renders, featuring transparent X-ray housings, exploded views, glowing current/fluid/heat flow paths, clean 3D leader-line callouts, and smooth orbital camera dives. Use when the user asks for a Three D Series style video, @ThreeDSeries, 3D mechanical cutaway, exploded-view engineering explainer, or \u0027how X works\u0027 3D animation.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\three-d-series\\SKILL.md"
                    },
                    {
                        "name":  "threejs-animation",
@@ -2343,6 +3113,16 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\threejs-webxr\\SKILL.md"
                    },
                    {
+                       "name":  "trace-analysis",
+                       "description":  "Skill for analyzing trace files and finding hard causal links across threads and processes (using waker_utid).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\trace-analysis\\SKILL.md"
+                   },
+                   {
+                       "name":  "translation-screenshots",
+                       "description":  "Identifies new or updated translatable strings in a Chromium change (.grd/.grdp), guides capturing appropriate UI screenshots with sufficient surrounding context, and uploads them to Google Cloud Storage via tools/translation/upload_screenshots.py to generate and stage .png.sha1 hash files.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\translation-screenshots\\SKILL.md"
+                   },
+                   {
                        "name":  "trend-spotter",
                        "description":  "Scans what is breaking in your niche right now — formats, sounds, angles — and tells you which trends actually fit your brand, and which to sit out. Use when the user says \"what\u0027s trending in my niche\", \"what should I make this week\", \"is this trend worth doing\", \"find me a format that\u0027s working\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\trend-spotter\\SKILL.md"
@@ -2351,6 +3131,11 @@
                        "name":  "trial-reels",
                        "description":  "Turns one talking-head clip into 3 visually distinct reels to post as Instagram trial reels, so you can see which look wins. Version 1 has a big yellow title and karaoke captions, version 2 a white post-card header with punch-in zooms and bold uppercase captions, and version 3 a dark grid backdrop with a pixel-font stat and the clip in an orange frame. Use when the user runs /trial-reels or asks for trial reel versions, variations or A/B looks of a 9:16 clip.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\trial-reels\\SKILL.md"
+                   },
+                   {
+                       "name":  "turnstile-spin",
+                       "description":  "Set up, repair, or migrate to Cloudflare Turnstile bot verification in an existing frontend and backend, including server-side Siteverify.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\turnstile-spin\\SKILL.md"
                    },
                    {
                        "name":  "typescript-pro",
@@ -2393,6 +3178,21 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\unslop\\SKILL.md"
                    },
                    {
+                       "name":  "update-web-vitals-changelog",
+                       "description":  "Maintains changelogs for Core Web Vitals and related web performance metrics in //docs/speed/metrics_changelog/ (LCP, INP, CLS, FCP, Soft Navigations, LoAF, and Container Timing). Use when auditing Chrome milestones for changelog updates, documenting a landed CL or feature launch, or drafting milestone deep-dive pages. Don\u0027t use for CrUX release notes, Lighthouse scoring changelogs, internal UMA histograms, or docs outside //docs/speed/metrics_changelog/.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\update-web-vitals-changelog\\SKILL.md"
+                   },
+                   {
+                       "name":  "using-n8n-mcp-skills",
+                       "description":  "Use when building, editing, validating, testing, or debugging an n8n workflow through the n8n-mcp MCP server — designing a flow, configuring a node, writing an expression or Code node, wiring credentials, or fixing one that misbehaves. The entry-point skill for the n8n-mcp-skills pack: it routes you to the right specialist skill, gives working knowledge of every n8n-mcp tool from turn one, and states the rules that keep workflows from breaking in production. Always consult it first on any n8n, workflow, node, or automation task — even a quick one-off, and even when the user names no skill — because n8n\u0027s surface drifts between versions and the specialist skills prevent silent failures.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\using-n8n-mcp-skills\\SKILL.md"
+                   },
+                   {
+                       "name":  "using-n8n-skills-official",
+                       "description":  "Use when working with n8n workflows in any capacity. The always-on protocol for the n8n-skills plugin, loaded by the SessionStart hook every session. Routes to the right skill, summarizes every n8n MCP tool (closing the deferred-description gap), and lists the cross-cutting rules.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\using-n8n-skills-official\\SKILL.md"
+                   },
+                   {
                        "name":  "utm-campaign-plan",
                        "description":  "Use when a campaign needs a consistent, approved way to label links so the team can distinguish sources and make later reporting possible. Trigger phrases include \"plan our UTMs\", \"name campaign links\", \"make tracking links\", \"how should we tag creator links?\", and \"set up attribution for this launch\". Do not use this to claim analytics access, create tracking without consent or policy review, or decide campaign strategy; use campaign-brief for the campaign source, paid-social-brief for media requirements, and social-analytics-report to interpret available data.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\utm-campaign-plan\\SKILL.md"
@@ -2411,6 +3211,16 @@
                        "name":  "variant-analysis",
                        "description":  "Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form (\"are there others like this?\", \"is this the same bug?\"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\variant-analysis\\SKILL.md"
+                   },
+                   {
+                       "name":  "vercel-cli-with-tokens",
+                       "description":  "Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. \"deploy to vercel\", \"set up vercel\", \"add environment variables to vercel\".",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\vercel-cli-with-tokens\\SKILL.md"
+                   },
+                   {
+                       "name":  "vercel-optimize",
+                       "description":  "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\vercel-optimize\\SKILL.md"
                    },
                    {
                        "name":  "verifying-external-behavior",
@@ -2498,6 +3308,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\vue-expert\\SKILL.md"
                    },
                    {
+                       "name":  "vuln-report-check",
+                       "description":  "Pre-screens Chrome VRP vulnerability reports, proof-of-concept (PoC) attachments, and reproduction patches before submission, evaluating report completeness and automated reproduction readiness across Chrome and V8 environments. Use when a security researcher asks to validate, lint, or pre-check a Chrome or V8 bug report, HTML or d8 JavaScript PoC, Python HTTP server PoC, reproduction patch, report fields, or asks whether a submission will reproduce automatically. Don\u0027t use for judging security severity, bounty amounts, or full exploit development.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\vuln-report-check\\SKILL.md"
+                   },
+                   {
                        "name":  "watch",
                        "description":  "Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so it can answer questions about what\u0027s in the video. With a Gemini API key, Google\u0027s agentic video model watches the full video instead.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\watch\\SKILL.md"
@@ -2518,6 +3333,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\web-design-guidelines\\SKILL.md"
                    },
                    {
+                       "name":  "web-perf",
+                       "description":  "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\web-perf\\SKILL.md"
+                   },
+                   {
                        "name":  "webapp-testing",
                        "description":  "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\webapp-testing\\SKILL.md"
@@ -2528,9 +3348,39 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\wireframe-skill\\SKILL.md"
                    },
                    {
+                       "name":  "workers-best-practices",
+                       "description":  "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\workers-best-practices\\SKILL.md"
+                   },
+                   {
+                       "name":  "workers-development",
+                       "description":  "Run, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whether or not the project uses Wrangler.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\workers-development\\SKILL.md"
+                   },
+                   {
+                       "name":  "workers-profiling",
+                       "description":  "Profile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\workers-profiling\\SKILL.md"
+                   },
+                   {
+                       "name":  "wrangler",
+                       "description":  "Run or troubleshoot Wrangler CLI commands in existing projects that still have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. Cloudflare CLI (cf) 1.0 is the recommended default for all new applications, and existing Wrangler projects are advised to attempt migrating to cf with cf migrate.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\wrangler\\SKILL.md"
+                   },
+                   {
+                       "name":  "writing-guidelines",
+                       "description":  "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\".",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\writing-guidelines\\SKILL.md"
+                   },
+                   {
                        "name":  "x-thread-strategy",
                        "description":  "Use when a real lesson, analysis, launch explanation, or resource needs a structured X thread rather than a single post. Trigger phrases include \"make this an X thread\", \"outline a thread\", \"break this down for X\", \"turn this research into a thread\", and \"what is the thread angle?\". Do not use this to manufacture hot takes, publish unverified breaking news, or create a long-form blog post; use content-research for the source material, campaign-brief for a coordinated launch, and linkedin-thought-leadership for a LinkedIn-native argument.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\x-thread-strategy\\SKILL.md"
+                   },
+                   {
+                       "name":  "x402",
+                       "description":  "Set up Browser Use Cloud payments with x402 — pay per request from a crypto wallet (USDC on Base mainnet), no signup or API key. Two setups it works out up front — \"just use it\" (set up a wallet so you or Claude Code can run cloud browser tasks paid from the wallet — Claude writes and runs throwaway scripts, nothing touches your codebase) or \"build it in\" (install the SDK and write the key + code into your project). Walks through wallet setup, funding, .env, and a ~$1 test run. Use when the user asks about x402, pay-per-use, USDC payments, or wants Browser Use Cloud without an API key. For an API key instead, run `browser-use login` or use the `cloud` skill.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\x402\\SKILL.md"
                    },
                    {
                        "name":  "xlsx",
@@ -2556,6 +3406,11 @@
                        "name":  "yt-comment",
                        "description":  "Draft replies to YouTube comments in the creator\u0027s voice, triaged by which ones are worth answering. Use for \"reply to my comments\", \"handle the comment section\", \"someone asked X\", or a pasted comment thread.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\yt-comment\\SKILL.md"
+                   },
+                   {
+                       "name":  "yt-dlp",
+                       "description":  "Download videos, shorts, reels, playlists, audio tracks, thumbnails, subtitles, or metadata from YouTube, Instagram, TikTok, X/Twitter, and 1,000+ sites using yt-dlp and FFmpeg. Use when the user shares a media URL or asks to download, clip, extract audio, or grab captions/transcripts from online video.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\yt-dlp\\SKILL.md"
                    },
                    {
                        "name":  "yt-edit",
@@ -2608,6 +3463,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\zach-d-films\\SKILL.md"
                    },
                    {
+                       "name":  "zelva-25d-parallax",
+                       "description":  "Create ZelvaStudio-style 9:16 vertical 2.5D hand-drawn ink-wash parallax story videos. Features multi-plane atmospheric depth (foreground silhouettes, mid-ground illustrated characters/architecture, misty ink-wash skies), painterly parchment/sumi-ink textures, slow cinematic camera push-ins and parallax drifts, subtle floating particles (ash, rain, embers, petals), poetic storytelling, and immersive ambient soundscapes rendered via HTML/CSS/WebGL/GSAP + FFmpeg. Use when the user asks for a ZelvaStudio style video, 2.5D ink-wash parallax story, painterly layered parallax reel, or atmospheric illustrated short.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\zelva-25d-parallax\\SKILL.md"
+                   },
+                   {
                        "name":  "compose-preview",
                        "description":  "Instructions for the Android Compose Preview sidecar, which renders Jetpack Compose @Preview functions with `android preview render` and shows them in the Android Compose Preview pane. Use it when the user wants to see a Compose preview, or to review the result of UI changes — re-render after changing the code so that the pane shows the result.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\android-cli-plugin\\skills\\compose-preview\\SKILL.md"
@@ -2616,6 +3476,11 @@
                        "name":  "android-device-hub",
                        "description":  "Instructions for working with the Android Device Hub sidecar, which lists, starts, stops, creates and removes Android Virtual Devices (AVDs), lists physical devices connected to adb, and lets the user mirror and control any of them (video, touch, keyboard, mouse wheel) in the Device Hub pane. Also explains how to inspect and interact with the screen the user is mirroring, with `android layout`, `android screen` and `adb`.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\android-cli-plugin\\skills\\device-hub\\SKILL.md"
+                   },
+                   {
+                       "name":  "blender",
+                       "description":  "Use Blender via the official Blender Lab MCP server (`blender_blender`), or redirect the user to install and connect Blender when `blender_blender` is missing or unreachable.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\blender\\skills\\blender\\SKILL.md"
                    },
                    {
                        "name":  "cad-ecad",
@@ -2801,6 +3666,41 @@
                        "name":  "workflow-skill-creator",
                        "description":  "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that).",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chemistry\\skills\\workflow_skill_creator\\SKILL.md"
+                   },
+                   {
+                       "name":  "a11y-debugging",
+                       "description":  "Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev guidelines. Use when testing semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\a11y-debugging\\SKILL.md"
+                   },
+                   {
+                       "name":  "chrome-devtools",
+                       "description":  "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\chrome-devtools\\SKILL.md"
+                   },
+                   {
+                       "name":  "cookie-debugging",
+                       "description":  "Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or third-party cookie/SameSite/Partitioned cookie warnings.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\cookie-debugging\\SKILL.md"
+                   },
+                   {
+                       "name":  "debug-optimize-lcp",
+                       "description":  "Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome DevTools MCP tools. Use this skill whenever the user asks about LCP performance, slow page loads, Core Web Vitals optimization, or wants to understand why their page\u0027s main content takes too long to appear. Also use when the user mentions \"largest contentful paint\", \"page load speed\", \"CWV\", or wants to improve how fast their hero image or main content renders.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\debug-optimize-lcp\\SKILL.md"
+                   },
+                   {
+                       "name":  "inspect-in-devtools",
+                       "description":  "Use this skill to connect to the Chrome DevTools UI for interactive debugging, UI/UX review, Q\u0026A, showing elements/network requests/panels to the user, inspecting the user\u0027s current DevTools selection, and addressing or watching for DevTools UI comment threads.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\inspect-in-devtools\\SKILL.md"
+                   },
+                   {
+                       "name":  "memory-leak-debugging",
+                       "description":  "Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user reports high memory usage, OOM errors, or wants to capture, compare, or inspect heap snapshots with Chrome DevTools MCP memory tools.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\memory-leak-debugging\\SKILL.md"
+                   },
+                   {
+                       "name":  "troubleshooting",
+                       "description":  "Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. Trigger this skill when list_pages, new_page, or navigate_page fail, or when the server initialization fails.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\chrome-devtools-plugin\\skills\\troubleshooting\\SKILL.md"
                    },
                    {
                        "name":  "algorithmic-art",
@@ -3613,6 +4513,31 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\kling-ai\\skills\\kling-ai-generate-video\\SKILL.md"
                    },
                    {
+                       "name":  "benchmark-my-pay",
+                       "description":  "Benchmark the user\u0027s current pay with Levels.fyi data. Use for \u0027am I underpaid\u0027, raise or promotion talks, merit-cycle or comp statements, equity refreshers, and recruiter pay-expectation questions.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\levels-fyi\\skills\\benchmark-my-pay\\SKILL.md"
+                   },
+                   {
+                       "name":  "compare-offers",
+                       "description":  "Compare job offers side by side with Levels.fyi pay data. Use when the user has two or more offers, a counteroffer, or an offer and their current job, and asks which to take or which pays more.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\levels-fyi\\skills\\compare-offers\\SKILL.md"
+                   },
+                   {
+                       "name":  "contribute-salary",
+                       "description":  "Add the user\u0027s own salary or offer to Levels.fyi. Use when the user wants to share, submit or add their pay, including from an offer letter or comp statement, or says yes after you offer to add it.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\levels-fyi\\skills\\contribute-salary\\SKILL.md"
+                   },
+                   {
+                       "name":  "evaluate-offer",
+                       "description":  "Evaluate a job offer, counteroffer or retention offer against Levels.fyi pay. Use when the user shares or uploads an offer letter and asks if it\u0027s good, fair or low, or what to negotiate.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\levels-fyi\\skills\\evaluate-offer\\SKILL.md"
+                   },
+                   {
+                       "name":  "levels-fyi",
+                       "description":  "Answer pay and job questions with Levels.fyi data, or report wrong or missing data. Use for any salary or pay question, company pay by level, pay by city or country, RSU vesting, or open jobs.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\levels-fyi\\skills\\levels-fyi\\SKILL.md"
+                   },
+                   {
                        "name":  "best-practices",
                        "description":  "Tells your agent what Mobbin can and can\u0027t do and how the Mobbin skills work together, so it picks the right one or says when Mobbin isn\u0027t the right tool. Read it first, before any other Mobbin skill or tools, when the user asks about Mobbin or its connection, or starts a design task Mobbin could help with, including one that\u0027s too big or outside what Mobbin does.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\mobbin\\skills\\best-practices\\SKILL.md"
@@ -3956,6 +4881,81 @@
                        "name":  "supabase-postgres-best-practices",
                        "description":  "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\supabase\\skills\\supabase-postgres-best-practices\\SKILL.md"
+                   },
+                   {
+                       "name":  "brainstorming",
+                       "description":  "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\brainstorming\\SKILL.md"
+                   },
+                   {
+                       "name":  "diagnosing-superpowers",
+                       "description":  "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn\u0027t fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\diagnosing-superpowers\\SKILL.md"
+                   },
+                   {
+                       "name":  "dispatching-parallel-agents",
+                       "description":  "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\dispatching-parallel-agents\\SKILL.md"
+                   },
+                   {
+                       "name":  "executing-plans",
+                       "description":  "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\executing-plans\\SKILL.md"
+                   },
+                   {
+                       "name":  "finishing-a-development-branch",
+                       "description":  "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\finishing-a-development-branch\\SKILL.md"
+                   },
+                   {
+                       "name":  "receiving-code-review",
+                       "description":  "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\receiving-code-review\\SKILL.md"
+                   },
+                   {
+                       "name":  "requesting-code-review",
+                       "description":  "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\requesting-code-review\\SKILL.md"
+                   },
+                   {
+                       "name":  "subagent-driven-development",
+                       "description":  "Use when executing implementation plans with independent tasks in the current session",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\subagent-driven-development\\SKILL.md"
+                   },
+                   {
+                       "name":  "systematic-debugging",
+                       "description":  "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\systematic-debugging\\SKILL.md"
+                   },
+                   {
+                       "name":  "test-driven-development",
+                       "description":  "Use when implementing any feature or bugfix, before writing implementation code",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\test-driven-development\\SKILL.md"
+                   },
+                   {
+                       "name":  "using-git-worktrees",
+                       "description":  "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\using-git-worktrees\\SKILL.md"
+                   },
+                   {
+                       "name":  "using-superpowers",
+                       "description":  "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\using-superpowers\\SKILL.md"
+                   },
+                   {
+                       "name":  "verification-before-completion",
+                       "description":  "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\verification-before-completion\\SKILL.md"
+                   },
+                   {
+                       "name":  "writing-plans",
+                       "description":  "Use when you have a spec or requirements for a multi-step task, before touching code",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\writing-plans\\SKILL.md"
+                   },
+                   {
+                       "name":  "writing-skills",
+                       "description":  "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\plugins\\superpowers\\skills\\writing-skills\\SKILL.md"
                    },
                    {
                        "name":  "access-protected-vercel-deployment",

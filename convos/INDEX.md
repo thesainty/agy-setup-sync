@@ -1,9 +1,14 @@
 # Synced Conversations Index
 
-Updated: 2026-12-28 17:09 (103 conversations across PCs)
+Updated: 2026-12-29 14:17 (108 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
+| 2026-12-29 | [install threejs-skills](./2026-12-29-d44c5e30.md) | 12 | `d44c5e30` |
+| 2026-12-29 | [install hyperframes, ffmpeg, whisper and edge tts](./2026-12-29-b6906e22.md) | 3 | `b6906e22` |
+| 2026-12-29 | [push everything to github including conversations and skills](./2026-12-29-9cf00262.md) | 1 | `9cf00262` |
+| 2026-12-29 | [install](./2026-12-29-8017f60f.md) | 7 | `8017f60f` |
+| 2026-12-29 | [list all skills installed here please](./2026-12-29-1ac7ecbd.md) | 2 | `1ac7ecbd` |
 | 2026-12-28 | [Conversation d64b8f06](./2026-12-28-d64b8f06.md) | 0 | `d64b8f06` |
 | 2026-12-28 | [Conversation afa8c21b](./2026-12-28-afa8c21b.md) | 0 | `afa8c21b` |
 | 2026-12-28 | [i just have sync my pc home to this pc office](./2026-12-28-7e618df9.md) | 3 | `7e618df9` |
