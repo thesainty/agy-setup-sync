@@ -1,6 +1,6 @@
 {
-    "count":  1045,
-    "built_at":  "2026-12-29T14:11:06.4323814+08:00",
+    "count":  1108,
+    "built_at":  "2026-12-29T14:31:42.5613750+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -73,6 +73,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\100x-wrapup\\SKILL.md"
                    },
                    {
+                       "name":  "3d-asset-generation",
+                       "description":  "Generate, reconstruct, inspect, and route production 3D assets for OpenMontage worlds using Atlas Cloud, fal.ai, Meshy, licensed catalogs, and Blender.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\3d-asset-generation\\SKILL.md"
+                   },
+                   {
                        "name":  "3pp",
                        "description":  "Guide for authoring and debugging 3pp (third-party package) recipes under `//third_party/**/3pp/`. Covers `3pp.pb` schema, `install.py` platform traps, metadata validation, and driving the `3pp-*-packager` trybots.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\3pp\\SKILL.md"
@@ -86,6 +91,11 @@
                        "name":  "ab-testing",
                        "description":  "When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and experiment backlogs. For tracking setup, see analytics. For page-level conversion fixes, see cro.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ab-testing\\SKILL.md"
+                   },
+                   {
+                       "name":  "acestep",
+                       "description":  "AI music generation with ACE-Step 1.5 — background music, vocal tracks, covers, stem extraction for video production. Use when generating music, soundtracks, jingles, or working with audio stems. Triggers include background music, soundtrack, jingle, music generation, stem extraction, cover, style transfer, or musical composition tasks.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\acestep\\SKILL.md"
                    },
                    {
                        "name":  "actor-tool-registration",
@@ -118,6 +128,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\agent-reach\\SKILL.md"
                    },
                    {
+                       "name":  "agents",
+                       "description":  "Build voice AI agents with ElevenLabs. Use when creating voice assistants, customer service bots, interactive voice characters, or any real-time voice conversation experience.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\agents\\SKILL.md"
+                   },
+                   {
                        "name":  "agents-sdk",
                        "description":  "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\agents-sdk\\SKILL.md"
@@ -131,6 +146,11 @@
                        "name":  "ai-seo",
                        "description":  "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ai-seo\\SKILL.md"
+                   },
+                   {
+                       "name":  "ai-video-gen",
+                       "description":  "Generate AI videos from text prompts using multiple provider gateways. Use when: (1) Generating videos from text descriptions, (2) Creating AI-generated video clips for content production, (3) Image-to-video generation with a reference image, (4) Choosing between video generation providers (VEO, Kling, Sora, Runway, Seedance, MiniMax, Gemini Omni). Supports gateways: HeyGen API, fal.ai API, Kling official direct API, and the Gemini API (Gemini Omni Flash).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ai-video-gen\\SKILL.md"
                    },
                    {
                        "name":  "aimkid-rubber-hose",
@@ -263,6 +283,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\aso\\SKILL.md"
                    },
                    {
+                       "name":  "atlas-cloud",
+                       "description":  "Generate or edit images and videos through the Atlas Cloud gateway. Use for Atlas-hosted Seedance 2.5/2.0, Gemini Omni Flash, MiniMax H3, Seedream 5.0, GPT Image 2, Nano Banana 2, or when one ATLASCLOUD_API_KEY should access multiple media model families.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\atlas-cloud\\SKILL.md"
+                   },
+                   {
                        "name":  "attribution",
                        "description":  "When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or how to credit podcasts and dark social: attribution models, platforms that over-claim, MMM, incrementality and holdout tests, self-reported attribution. For tracking and UTMs, see analytics. For pixels and CAPI, see conversion-tracking. For CRM revenue, see revops. For AI search blind spots, see ai-seo.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\attribution\\SKILL.md"
@@ -298,6 +323,21 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\automated-tracing\\SKILL.md"
                    },
                    {
+                       "name":  "avatar-video",
+                       "description":  "Create AI avatar videos with precise control over avatars, voices, scripts, scenes, and backgrounds using HeyGen\u0027s v2 API. Use when: (1) Choosing a specific avatar and voice for a video, (2) Writing exact scripts for an avatar to speak, (3) Building multi-scene videos with different backgrounds per scene, (4) Creating transparent WebM videos for compositing, (5) Using talking photos as video presenters, (6) Integrating HeyGen avatars with Remotion, (7) Batch video generation with exact specs, (8) Brand-consistent production videos with precise control.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\avatar-video\\SKILL.md"
+                   },
+                   {
+                       "name":  "azure-speech-to-text",
+                       "description":  "Transcribe audio to text using Azure AI Speech (Fast Transcription REST API). Use when converting audio/video to text, generating subtitles, or processing spoken content in OpenMontage. Optional cloud STT provider — preferred when AZURE_SPEECH_KEY is configured; the local faster-whisper `transcriber` is the default offline path.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\azure-speech-to-text\\SKILL.md"
+                   },
+                   {
+                       "name":  "azure-text-to-speech",
+                       "description":  "Generate neural narration audio using Azure AI Speech (REST text-to-speech). Use when synthesizing voiceovers or narration in OpenMontage. Optional cloud TTS provider — preferred when AZURE_SPEECH_KEY is configured; the local piper_tts remains the default offline path. Shares one Speech resource with azure_stt.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\azure-text-to-speech\\SKILL.md"
+                   },
+                   {
                        "name":  "b-roll-shot-list",
                        "description":  "Turns a script into a shoot-ready shot list — every clip, angle and visual you need to film, in order. Use when the user says \"what do I need to film\", \"shot list for this\", \"b-roll list\", \"how do I shoot this reel\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\b-roll-shot-list\\SKILL.md"
@@ -323,6 +363,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\basin\\SKILL.md"
                    },
                    {
+                       "name":  "beautiful-mermaid",
+                       "description":  "Render Mermaid diagrams as SVG and PNG using the Beautiful Mermaid library. Use when the user asks to render a Mermaid diagram.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\beautiful-mermaid\\SKILL.md"
+                   },
+                   {
                        "name":  "behind-the-person",
                        "description":  "Edits a talking-head clip so the graphics sit BEHIND the speaker. The speaker is cut out and stays in front of a panel (a grid of posts, a bar chart or a screenshot), big words land on the chest as they are said, and a profile card counts a number up. Use when the user runs /behind-the-person or asks for \"visuals behind me\", \"graphs behind the person\" or a professional depth effect on a 9:16 clip.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\behind-the-person\\SKILL.md"
@@ -331,6 +376,11 @@
                        "name":  "best-time-scheduler",
                        "description":  "Recommends the posting times and weekly cadence that fit your audience\u0027s actual activity windows. Use when the user says \"when should I post\", \"best time to post\", \"posting schedule\", \"how often should I post\".",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\best-time-scheduler\\SKILL.md"
+                   },
+                   {
+                       "name":  "bfl-api",
+                       "description":  "BFL FLUX API integration guide covering endpoints, async polling patterns, rate limiting, error handling, webhooks, and regional endpoints with Python and TypeScript code examples.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\bfl-api\\SKILL.md"
                    },
                    {
                        "name":  "bisect",
@@ -583,6 +633,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\canvas-design\\SKILL.md"
                    },
                    {
+                       "name":  "canvas-procedural-animation",
+                       "description":  "Use p5.js/canvas for local procedural character effects: particles, weather, squash/stretch, walk cycles, and environmental motion.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\canvas-procedural-animation\\SKILL.md"
+                   },
+                   {
                        "name":  "captions-overlay",
                        "description":  "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill\u0027s references/captions.md.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\captions-overlay\\SKILL.md"
@@ -601,6 +656,16 @@
                        "name":  "changelog-video",
                        "description":  "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says \"changelog video\". Self-contained — fonts, background, lexicon, and scripts ship in this skill.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\changelog-video\\SKILL.md"
+                   },
+                   {
+                       "name":  "character-animation-qa",
+                       "description":  "Review local character animation with schema checks, Playwright browser previews, frame sampling, and FFmpeg/ffprobe final output checks.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\character-animation-qa\\SKILL.md"
+                   },
+                   {
+                       "name":  "character-rigging",
+                       "description":  "Build data-driven 2D character rigs for local animation: parts, pivots, layers, constraints, views, and reusable rig packages.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\character-rigging\\SKILL.md"
                    },
                    {
                        "name":  "character-swap-h3",
@@ -743,6 +808,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\collab-outreach\\SKILL.md"
                    },
                    {
+                       "name":  "comfyui",
+                       "description":  "Use when working with ComfyUI workflows in OpenMontage, including comfyui_image/comfyui_video/comfyui_music, custom workflow_json/workflow_path inputs, output_node selection, missing model setup, LoRAs, low-VRAM workflow choices, and community workflow imports.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\comfyui\\SKILL.md"
+                   },
+                   {
                        "name":  "comfyui-connect",
                        "description":  "Submit ComfyUI API-format workflows to any ComfyUI server (local, a Google Colab tunnel, or a hosted instance), poll for completion, download outputs, upload inputs, and cancel jobs. Use whenever another skill needs to run a ComfyUI workflow.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\comfyui-connect\\SKILL.md"
@@ -883,6 +953,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\create-sh3d-floorplans\\SKILL.md"
                    },
                    {
+                       "name":  "create-video",
+                       "description":  "Create videos from a text prompt using HeyGen\u0027s Video Agent. Use when: (1) Creating a video from a description or idea, (2) Generating explainer, demo, or marketing videos from a prompt, (3) Making a video without specifying exact avatars, voices, or scenes, (4) Quick video prototyping or drafts, (5) One-shot prompt-to-video generation, (6) User says \"make me a video\" or \"create a video about X\".",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\create-video\\SKILL.md"
+                   },
+                   {
                        "name":  "creator-outreach",
                        "description":  "Use when a specific creator has been selected and you need a concise, personal, permission-respecting first contact about a relevant collaboration. Trigger phrases include \"write outreach to this creator\", \"contact these partners\", \"make a creator pitch\", \"how should I ask this creator?\", and \"follow up on this collaboration\". Do not use this for mass cold outreach, automated DMs, undisclosed affiliate offers, or creator selection; use influencer-partnerships to assess fit and campaign-brief to establish the offer first.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\creator-outreach\\SKILL.md"
@@ -923,9 +998,19 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\customer-research\\SKILL.md"
                    },
                    {
+                       "name":  "d3-viz",
+                       "description":  "Creating interactive data visualisations using d3.js. This skill should be used when creating custom charts, graphs, network diagrams, geographic visualisations, or any complex SVG-based data visualisation that requires fine-grained control over visual elements, transitions, or interactions. Use this for bespoke visualisations beyond standard charting libraries, whether in React, Vue, Svelte, vanilla JavaScript, or any other environment.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\d3-viz\\SKILL.md"
+                   },
+                   {
                        "name":  "dan-koe",
                        "description":  "Makes Dan Koe style minimal black-and-white line art for a reel. One white dot on pure black grows into a hairline tree that splits in two at every step, the tips light up, a pulse ring and sparks go off, and one quiet lowercase line swaps to a second. Use when the user runs /dan-koe or asks for Dan Koe style visuals, calm black and white motion graphics about choices, habits or compounding, or line art with one moving dot.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\dan-koe\\SKILL.md"
+                   },
+                   {
+                       "name":  "dashscope",
+                       "description":  "DashScope (Alibaba Cloud Bailian / 阿里云百炼) integration — image generation (qwen-image-2.0-pro), text-to-speech (qwen3-tts-flash), and ASR with word-level timestamps (qwen3-asr-flash-filetrans). Use when generating images via Qwen-Image, narrating via Qwen-TTS, or transcribing with word-level timestamps via Qwen-ASR.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\dashscope\\SKILL.md"
                    },
                    {
                        "name":  "writing-defect-reports",
@@ -1068,6 +1153,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\doorless-explainer-video\\SKILL.md"
                    },
                    {
+                       "name":  "doubao-tts",
+                       "description":  "Generate Mandarin and multilingual narration with Volcengine Doubao Speech 2.0. Use when creating Chinese voiceovers, when the user prefers Doubao/Volcengine/火山引擎/豆包 TTS, or when narration needs character-level timestamp metadata for subtitles.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\doubao-tts\\SKILL.md"
+                   },
+                   {
                        "name":  "durable-objects",
                        "description":  "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\durable-objects\\SKILL.md"
@@ -1088,9 +1178,9 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\effect-recipe-read\\SKILL.md"
                    },
                    {
-                       "name":  "agents",
-                       "description":  "Build voice AI agents with ElevenLabs. Use when creating voice assistants, customer service bots, interactive voice characters, or any real-time voice conversation experience, and when configuring an agent\u0027s tools, workflows, or procedures, including creating, editing, and publishing free-form and structured procedure drafts on an agent branch over the SDKs or REST API.",
-                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\elevenlabs-agents\\SKILL.md"
+                       "name":  "elevenlabs",
+                       "description":  "Generate AI voiceovers, sound effects, and music using ElevenLabs APIs. Use when creating audio content for videos, podcasts, or games. Triggers include generating voiceovers, narration, dialogue, sound effects from descriptions, background music, soundtrack generation, voice cloning, or any audio synthesis task.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\elevenlabs\\SKILL.md"
                    },
                    {
                        "name":  "dubbing",
@@ -1248,6 +1338,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\expo-native-ui\\SKILL.md"
                    },
                    {
+                       "name":  "faceswap",
+                       "description":  "Swap faces in a video using AI via the HeyGen API. Use when: (1) Replacing a face in a video with another face, (2) Face swapping from a source image onto a target video, (3) Creating personalized videos by swapping in a person\u0027s face, (4) Working with HeyGen\u0027s /v1/workflows/executions endpoint for face swap processing.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\faceswap\\SKILL.md"
+                   },
+                   {
                        "name":  "fake-dmserver",
                        "description":  "Use this skill when starting, running, testing, or configuring fake_dmserver with Chromium/Chrome (desktop, iOS, Android) for policy testing, or when authoring policy.json configurations.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fake-dmserver\\SKILL.md"
@@ -1271,6 +1366,11 @@
                        "name":  "fern-3d-noir",
                        "description":  "Create Fern-style 16:9 3D noir investigative documentary videos (true crime, mysteries, disasters, espionage, corporate/historical deep-dives). Features stylized low-poly/matte clay-like 3D characters (faceless or minimal silhouettes), moody high-contrast noir lighting (volumetric fog, sodium streetlights, neon accents, dramatic shadows), evidence boards, 3D tactical maps, timeline reconstructions, slow cinematic dolly/drone camera moves, and suspenseful documentary narration via Three.js or Blender + FFmpeg. Use when the user asks for a Fern style documentary, 3D noir investigative video, or moody 3D mystery explainer.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fern-3d-noir\\SKILL.md"
+                   },
+                   {
+                       "name":  "ffmpeg",
+                       "description":  "Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. Triggers include converting GIF to MP4, resizing video, extracting audio, compressing files, or any media transformation task.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ffmpeg\\SKILL.md"
                    },
                    {
                        "name":  "ffmpeg-skill",
@@ -1303,6 +1403,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\first-try-probe\\SKILL.md"
                    },
                    {
+                       "name":  "fish-audio-tts",
+                       "description":  "Generate expressive, multilingual narration with fish.audio (S1 / S2-generation models) and reuse cloned voices via reference_id. Use when the user prefers fish.audio/Fish Audio TTS, wants a specific playground voice model, or needs high-emotion voice-clone narration.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fish-audio-tts\\SKILL.md"
+                   },
+                   {
                        "name":  "fixing-accessibility",
                        "description":  "Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\fixing-accessibility\\SKILL.md"
@@ -1331,6 +1436,11 @@
                        "name":  "flutter-expert",
                        "description":  "Use when building cross-platform applications with Flutter 3+ and Dart. Invoke for widget development, Riverpod/Bloc state management, GoRouter navigation, platform-specific implementations, performance optimization.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\flutter-expert\\SKILL.md"
+                   },
+                   {
+                       "name":  "flux-best-practices",
+                       "description":  "Comprehensive guide for BFL FLUX image generation models. Covers prompting, T2I, I2I, structured JSON, hex colors, typography, multi-reference editing, and model-specific best practices for FLUX.2 and FLUX.1 families.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\flux-best-practices\\SKILL.md"
                    },
                    {
                        "name":  "flux3-klein-stills",
@@ -1403,6 +1513,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\frame-interpolation\\SKILL.md"
                    },
                    {
+                       "name":  "framer-motion",
+                       "description":  "Use when implementing Disney\u0027s 12 animation principles with Framer Motion in React applications",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\framer-motion\\SKILL.md"
+                   },
+                   {
                        "name":  "framer-motion-gestures",
                        "description":  "Official Framer Motion skill for gesture animations — drag, pan, tap, hover, focus, touch animations. Use when building interactive elements with drag, pan, tap, hover, or touch gestures, or when asking about Framer Motion drag constraints, gesture handlers, or interactive animations.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\framer-motion-gestures\\SKILL.md"
@@ -1466,6 +1581,11 @@
                        "name":  "gateway-workers",
                        "description":  "Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gateway-workers\\SKILL.md"
+                   },
+                   {
+                       "name":  "gemini-omni",
+                       "description":  "Generate and conversationally edit short videos with stable Google Gemini Omni Flash (`gemini-omni-1.1-flash`). Use when: (1) iterating on a clip with natural-language edits instead of regenerating (\"make the phone invisible, keep everything else the same\"), (2) generating 3-10s 720p clips with synthesized audio, rendered on-screen text, or timecoded beats, (3) binding reference images to roles with \u003cFIRST_FRAME\u003e/\u003cIMAGE_REF_N\u003e prompt tags, (4) editing an existing uploaded video. Accessed via the `gemini_omni_video` tool using the project\u0027s GEMINI_API_KEY/GOOGLE_API_KEY — the same key as Imagen and Google TTS.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\gemini-omni\\SKILL.md"
                    },
                    {
                        "name":  "gflow-cli",
@@ -1536,6 +1656,11 @@
                        "name":  "graph",
                        "description":  "Makes a minimal line-graph animation for a reel. A smooth black line draws itself on white (or white on black) while one big number counts up with the tip, then lands on the final value. Use when the user runs /graph or asks for a growth chart, a \"0 to 100K\" number animation or an animated stat.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\graph\\SKILL.md"
+                   },
+                   {
+                       "name":  "grok-media",
+                       "description":  "xAI Grok image and video generation guide covering authentication, endpoints, prompt structure, image editing, reference-image video, and async polling.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\grok-media\\SKILL.md"
                    },
                    {
                        "name":  "gsap-core",
@@ -1618,6 +1743,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hashtag-keyword-research\\SKILL.md"
                    },
                    {
+                       "name":  "heygen",
+                       "description":  "[DEPRECATED] Use `create-video` for prompt-based video generation or `avatar-video` for precise avatar/scene control. This legacy skill combines both workflows — the newer focused skills provide clearer guidance.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\heygen\\SKILL.md"
+                   },
+                   {
                        "name":  "histograms",
                        "description":  "Manage Chromium histograms and enums across code and XML metadata. Use when adding, extending, revising/renaming, or removing/obsoleting histograms or enums in C++, Java, histograms.xml, or enums.xml.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\histograms\\SKILL.md"
@@ -1636,6 +1766,36 @@
                        "name":  "hyperframes",
                        "description":  "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes\\SKILL.md"
+                   },
+                   {
+                       "name":  "hyperframes-animation",
+                       "description":  "All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). HyperFrames-native: single paused timeline, seek-safe, deterministic.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes-animation\\SKILL.md"
+                   },
+                   {
+                       "name":  "hyperframes-cli",
+                       "description":  "HyperFrames CLI dev loop. Use when running npx hyperframes init, add, catalog, capture, lint, validate, inspect, layout, snapshot, preview, play, render, publish, lambda, doctor, browser, info, upgrade, skills, compositions, docs, benchmark, telemetry, transcribe, tts, or remove-background, or when troubleshooting the HyperFrames build/render environment. Entry point for AWS Lambda cloud rendering (`hyperframes lambda deploy / render / progress / destroy / policies`).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes-cli\\SKILL.md"
+                   },
+                   {
+                       "name":  "hyperframes-core",
+                       "description":  "The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Read before writing composition HTML.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes-core\\SKILL.md"
+                   },
+                   {
+                       "name":  "hyperframes-creative",
+                       "description":  "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes-creative\\SKILL.md"
+                   },
+                   {
+                       "name":  "hyperframes-media",
+                       "description":  "Audio and media assets for HyperFrames compositions, produced by one shared audio engine (`scripts/audio.mjs`) — multi-provider TTS (HeyGen / ElevenLabs / Kokoro local), background music + sound effects (HeyGen audio-library retrieval by default, with local Lyria / MusicGen BGM generation and a bundled SFX library as the no-credential fallback), Whisper transcription, background removal, and caption authoring. Use for voiceover / TTS, BGM, SFX / sound effects, transcription, captions / subtitles / lyrics / karaoke / per-word styling, voice + provider selection, and music-mood prompting.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes-media\\SKILL.md"
+                   },
+                   {
+                       "name":  "hyperframes-registry",
+                       "description":  "Install and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add, installing a block or component, wiring an installed item into index.html, or working with hyperframes.json. Covers the add command, install locations, block sub-composition wiring, component snippet merging, registry discovery, and authoring a new block or component to contribute upstream (idea → scaffold → validate → PR).",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\hyperframes-registry\\SKILL.md"
                    },
                    {
                        "name":  "ig-audit",
@@ -1803,6 +1963,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\k2\\SKILL.md"
                    },
                    {
+                       "name":  "kling-official",
+                       "description":  "Official Kling direct API guidance for OpenMontage providers. Use before calling `kling_official_video`, `kling_official_image`, `kling_tts`, `kling_avatar`, or `kling_lip_sync`.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\kling-official\\SKILL.md"
+                   },
+                   {
                        "name":  "kombucha-testing",
                        "description":  "Author, update, and debug Chromium Kombucha interactive UI tests (tests deriving from InteractiveBrowserTest, InteractiveBrowserWindowTest, InteractiveFeaturePromoTest, or other Kombucha-derived fixtures and mixins) for Views desktop UI, WebUI (DOM via DeepQuery), menus, dialogs, and multi-window flows. Use whenever writing or fixing end-to-end interactive UI tests, scaffolding RunTestSequence suites, instrumenting WebContents, or triaging Kombucha failures and flakiness.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\kombucha-testing\\SKILL.md"
@@ -1883,6 +2048,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\lora-training\\SKILL.md"
                    },
                    {
+                       "name":  "lottie-bodymovin",
+                       "description":  "Use when implementing Disney\u0027s 12 animation principles with Lottie animations exported from After Effects",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\lottie-bodymovin\\SKILL.md"
+                   },
+                   {
                        "name":  "low-poly",
                        "description":  "Makes a PS1/N64-era low-poly 3D animation for a reel, in the style of \"low poly shorts\". Chunky low-resolution pixels, wobbly vertices, dithering, flat warm lighting and small yellow captions with a thin black outline. The built-in scene is a train platform: a dog sits and waits, a train brakes in and pulls away, and he is still there in the snow. Use when the user runs /low-poly or asks for a low-poly, PS1-style, retro 3D or \"low poly shorts\" animation.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\low-poly\\SKILL.md"
@@ -1898,14 +2068,39 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ltx-iclora-utils\\SKILL.md"
                    },
                    {
+                       "name":  "ltx2",
+                       "description":  "AI video generation with LTX-2.3 22B — text-to-video, image-to-video clips for video production. Use when generating video clips, animating images, creating b-roll, animated backgrounds, or motion content. Triggers include video generation, animate image, b-roll, motion, video clip, text-to-video, image-to-video.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ltx2\\SKILL.md"
+                   },
+                   {
                        "name":  "ltx25-image-to-video",
                        "description":  "Animate a still into a shot with open-weights LTX-2.5 in ComfyUI (image-to-video with optional last frame, or text-to-video), including LTX\u0027s native audio latent. Use after a keyframe passes still-qa.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\ltx25-image-to-video\\SKILL.md"
                    },
                    {
+                       "name":  "lyria",
+                       "description":  "Generate and validate music with Google Lyria through the Gemini Interactions API. Use before calling OpenMontage `google_music`, designing Lyria 3.5 or Clip prompts, using image-to-music or custom lyrics, choosing between single-turn Lyria and Lyria RealTime, diagnosing Google music-generation failures, or preparing exact-duration music for a video.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\lyria\\SKILL.md"
+                   },
+                   {
+                       "name":  "manim-composer",
+                       "description":  "Trigger when: (1) User wants to create an educational/explainer video, (2) User has a vague concept they want visualized, (3) User mentions \"3b1b style\" or \"explain like 3Blue1Brown\", (4) User wants to plan a Manim video or animation sequence, (5) User asks to \"compose\" or \"plan\" a math/science visualization.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\manim-composer\\SKILL.md"
+                   },
+                   {
                        "name":  "manim-video",
                        "description":  "Production pipeline for mathematical and technical animations using Manim Community Edition. Creates 3Blue1Brown-style explainer videos, algorithm visualizations, equation derivations, architecture diagrams, and data stories. Use when users request: animated explanations, math animations, concept visualizations, algorithm walkthroughs, technical explainers, 3Blue1Brown style videos, or any programmatic animation with geometric/mathematical content.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\manim-video\\SKILL.md"
+                   },
+                   {
+                       "name":  "manimce-best-practices",
+                       "description":  "Trigger when: (1) User mentions \"manim\" or \"Manim Community\" or \"ManimCE\", (2) Code contains `from manim import *`, (3) User runs `manim` CLI commands, (4) Working with Scene, MathTex, Create(), or ManimCE-specific classes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\manimce-best-practices\\SKILL.md"
+                   },
+                   {
+                       "name":  "manimgl-best-practices",
+                       "description":  "Trigger when: (1) User mentions \"manimgl\" or \"ManimGL\" or \"3b1b manim\", (2) Code contains `from manimlib import *`, (3) User runs `manimgl` CLI commands, (4) Working with InteractiveScene, self.frame, self.embed(), ShowCreation(), or ManimGL-specific patterns.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\manimgl-best-practices\\SKILL.md"
                    },
                    {
                        "name":  "map-route",
@@ -1958,6 +2153,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\mcp-server-design\\SKILL.md"
                    },
                    {
+                       "name":  "media-use",
+                       "description":  "Agent Media OS — resolve any media need (BGM, SFX, image, icon) into a frozen local file + ledger record. One verb (`resolve`) handles the full cascade — project cache, global cache, HeyGen catalog search, freeze, register. Keeps search noise on disk, hands the agent a path. Use when a composition needs background music, sound effects, images, or icons.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\media-use\\SKILL.md"
+                   },
+                   {
                        "name":  "minecraft",
                        "description":  "Makes a Minecraft-style blocky voxel animation for a reel. A cottage builds itself block by block on a grassy hill, about 165 blocks dropping in with a bounce, then the chimney slams in with a puff of dust, the windows light up warm, smoke rises and a big pixel-font word lands. Procedural 16x16 pixel textures, blocky trees and flat blocky clouds, rendered with three.js. Use when the user runs /minecraft or asks for a Minecraft-style, voxel or blocky animation, or a build-it-block-by-block visual.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\minecraft\\SKILL.md"
@@ -1966,6 +2166,11 @@
                        "name":  "minimalistic-graphics",
                        "description":  "Makes a minimal black-and-white line-art animation for a reel. Thin outlined steps rise one by one, a white dot hops up them, and at the top an orbit draws around it and a short second line swaps in. One quiet lowercase line of text on top. Use when the user runs /minimalistic-graphics or asks for simple black and white motion graphics, a calm self-improvement visual or line art with one moving dot.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\minimalistic-graphics\\SKILL.md"
+                   },
+                   {
+                       "name":  "minimax-h3",
+                       "description":  "Generate MiniMax H3 (Hailuo 3.0) video through the official MiniMax v2 API, fal.ai, Runway, ComfyUI Partner Nodes, or local open weights in ComfyUI. Use for 4-15 second 2K clips, first/last-frame animation, and image/video/audio reference-conditioned video.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\minimax-h3\\SKILL.md"
                    },
                    {
                        "name":  "minimax-h3-video",
@@ -1996,6 +2201,11 @@
                        "name":  "motion-doctrine",
                        "description":  "GATEWAY — load FIRST before composing any HyperFrames animation or video. The high-level motion law that makes a multi-scene video feel like ONE continuous camera move instead of a stack of independently-animated slides. Covers the vector law (how you exit determines how you enter, incl. the Z scale-sign rule), the film\u0027s current, carrier elements, causal motion, the Seam Gate (build-gate enforcement), the ban on idle wobble (motion must PERFORM, not breathe), stillness-before-climax, and the sustained-motion routes. Routes to the low-level technique skills (cut-the-curve — the full catalog incl. waterfall entry + nudge curve, oversized-cursor, seam-craft). These rules SUPERSEDE generic / upstream motion guidance. [continuity, direction, vector, momentum, seam, transition, ease, performance, idle-motion, narrative-motion, film-grammar]",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\motion-doctrine\\SKILL.md"
+                   },
+                   {
+                       "name":  "motion-graphics",
+                       "description":  "Use when the user wants a short, design-led motion graphic where motion is the message: kinetic typography, stat or number count-up, chart/data-viz hit, logo sting, brand lockup, lower-third, callout, social overlay, animated headline/tweet/news item, motion poster, or quick captured-page highlight. Usually under 10s and up to ~30s, with no narration arc, voice-over, or live-action subject. Can render to MP4 or transparent overlay. Not for longer, multi-scene, narrated, or brand-reel pieces (use general-video), narrated website videos (website-to-video), topic explainers (faceless-explainer), product promos (product-launch-video), PR videos (pr-to-video), or captions on existing footage (embedded-captions). When unsure whether it\u0027s a quick motion-first piece or a longer / narrated treatment, see /hyperframes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\motion-graphics\\SKILL.md"
                    },
                    {
                        "name":  "motion-lab",
@@ -2081,6 +2291,11 @@
                        "name":  "music-sfx",
                        "description":  "Generate music beds, songs and sound effects with open-weights ACE Music V1 Flash, ACE-Step 1.5, Stable Audio Open / Stable Audio 3 and MiniMax Music 3 in ComfyUI, using model-specific prompt rules. Use for score, stingers, ambience and foley.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\music-sfx\\SKILL.md"
+                   },
+                   {
+                       "name":  "music-to-video",
+                       "description":  "Use when the user has a music track (an audio file, or a video to pull audio from) and wants a beat-synced HyperFrames video, calm to hard-hitting. The music drives everything: one analyzer reads it once, the orchestrator lays out the frames and fills a per-frame plan, and one sub-agent builds each frame. Typography and templates are the floor — a complete video needs zero assets — but any images or videos the user supplies are cut into the frames on the same beat grid (beat-cut / ken-burns). The genre (lyric video, slideshow, kinetic promo) falls out of the per-frame choices; the pipeline never branches on it.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\music-to-video\\SKILL.md"
                    },
                    {
                        "name":  "n8n-agents",
@@ -2283,11 +2498,6 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\open-source\\SKILL.md"
                    },
                    {
-                       "name":  "create-video",
-                       "description":  "Create videos from a text prompt using HeyGen\u0027s Video Agent. Use when: (1) Creating a video from a description or idea, (2) Generating explainer, demo, or marketing videos from a prompt, (3) Making a video without specifying exact avatars, voices, or scenes, (4) Quick video prototyping or drafts, (5) One-shot prompt-to-video generation, (6) User says \"make me a video\" or \"create a video about X\".",
-                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\openmontage-create-video\\SKILL.md"
-                   },
-                   {
                        "name":  "orbit-reel",
                        "description":  "Portrait image cards travel around the speaker in a 3D ring, passing behind the head and across the foreground. Use for /orbit-reel or to apply this specific portrait-video treatment.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\orbit-reel\\SKILL.md"
@@ -2338,6 +2548,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\picture-stack\\SKILL.md"
                    },
                    {
+                       "name":  "pika-h3-flex",
+                       "description":  "Generate 3-15 second video with native synchronized audio using Pika H3 Flex through the Pika API (`pika_video`). Use for text-to-video, first/last-frame conditioning, and reference-guided generation from up to 9 images, 3 videos and 3 audio clips, with 480p/768p native output and 1080p/2k/4k upscale. Covers the prompt structure the model responds to, when to turn prompt rewriting off, reference rules, pricing and billing behavior, and resume after a polling timeout.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pika-h3-flex\\SKILL.md"
+                   },
+                   {
                        "name":  "pixel-test",
                        "description":  "Create or update a Chromium desktop pixel test end-to-end up to the point of human Skia Gold triage. Covers writing the Screenshot step (Kombucha) or InvokeUi_ test (DialogBrowserTest), choosing a stable surface, registering the test in testing/buildbot/filters/pixel_tests.filter with a pattern that actually matches, the baseline_cl two-upload sequence, local sanity capture, what tryjobs do and do not verify, and bumping baselines on later intentional UI changes. Use when asked to add pixel/visual-regression coverage for a dialog, bubble, menu, toolbar region or WebUI surface, or when a pixel test fails after a UI change.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pixel-test\\SKILL.md"
@@ -2346,6 +2561,11 @@
                        "name":  "pixelfx",
                        "description":  "Make pixel art effects and sprite animations in code with the pixelfx library, which has 244 ready-made ones, acted out by a character who winds up, freezes on contact and recovers (fire, explosions, water, ice, lightning, sci-fi, melee, impacts, projectiles, spawn and death, arcane, holy, shadow, status, nature, weather, UI, pickups, transitions, critters) to drop into a game, recolor, export as sprite sheets or remix, plus a draft, render, look, refine loop that makes new ones look hand-animated. Use when someone wants pixel art VFX, sprite animations or sprite sheets, game juice, a specific effect (\"a frost nova for my mage\", \"a coin pickup sparkle\"), wants to use or export a pixelfx effect in Godot, Unity, Phaser or a canvas game, or wants their pixel effects to look better.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pixelfx\\SKILL.md"
+                   },
+                   {
+                       "name":  "playwright-recording",
+                       "description":  "Record browser interactions as video using Playwright. Use for capturing demo videos, app walkthroughs, and UI flows for Remotion videos. Triggers include recording a demo, capturing browser video, screen recording a website, or creating walkthrough footage.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\playwright-recording\\SKILL.md"
                    },
                    {
                        "name":  "policy-creation",
@@ -2371,6 +2591,11 @@
                        "name":  "popups",
                        "description":  "When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether one will help or annoy and when to show it: exit intent, email capture, scroll and time triggers, announcements. For forms and pages outside popups, see cro.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\popups\\SKILL.md"
+                   },
+                   {
+                       "name":  "pose-library-design",
+                       "description":  "Design reusable 2D character pose libraries, action cycles, and expression states for data-driven animation.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\pose-library-design\\SKILL.md"
                    },
                    {
                        "name":  "positioning-audit",
@@ -2446,6 +2671,16 @@
                        "name":  "prototype",
                        "description":  "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\prototype\\SKILL.md"
+                   },
+                   {
+                       "name":  "provider-model-refresh",
+                       "description":  "Use the September 2026 image, video, speech and Avatar V adapters with explicit model/host contracts.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\provider-model-refresh\\SKILL.md"
+                   },
+                   {
+                       "name":  "provider-refresh-oct23",
+                       "description":  "API contracts and production routing for the October 23, 2026 provider refresh.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\provider-refresh-oct23\\SKILL.md"
                    },
                    {
                        "name":  "ps2",
@@ -2543,6 +2778,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remote-browser\\SKILL.md"
                    },
                    {
+                       "name":  "remotion",
+                       "description":  "Toolkit-specific Remotion patterns — custom transitions, shared components, and project conventions. For core Remotion framework knowledge (hooks, animations, rendering, etc.), see the `remotion-official` skill.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remotion\\SKILL.md"
+                   },
+                   {
                        "name":  "remotion-best-practices",
                        "description":  "Router for all Remotion skills",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remotion-best-practices\\SKILL.md"
@@ -2551,6 +2791,11 @@
                        "name":  "remotion-captions",
                        "description":  "Transcribing, displaying and animating captions",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remotion-captions\\SKILL.md"
+                   },
+                   {
+                       "name":  "remotion-to-hyperframes",
+                       "description":  "Port an existing Remotion (React) composition to HyperFrames HTML. Use ONLY when the user explicitly asks to port/convert/migrate/translate a Remotion source. Do NOT use: (a) authoring a new HyperFrames composition; (b) Remotion mentioned in passing; (c) Remotion code shared as reference only; (d) \"same video as my Remotion one\" without explicit migrate request — treat as fresh build. Doubt → `/general-video`. One-way, Remotion-only: no reverse export (HyperFrames→Remotion or any framework), no non-Remotion source (After Effects, Framer Motion, plain React/CSS) → out of scope, re-create via `/general-video`. Flags unsupported patterns (useState, useEffect, async calculateMetadata, third-party React libs, `@remotion/lambda`) and recommends runtime interop over lossy translation. Unsure whether to port vs. build fresh, or only a passing Remotion mention? → /hyperframes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\remotion-to-hyperframes\\SKILL.md"
                    },
                    {
                        "name":  "remove-circular-includes",
@@ -2716,6 +2961,16 @@
                        "name":  "security-review",
                        "description":  "This skill should be triggered when a security code review, or security variation review is requested. You will be asked to review changes the agent or operator has made, a diff, a bug-id, or a Gerrit CL number.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\security-review\\SKILL.md"
+                   },
+                   {
+                       "name":  "seedance-2-0",
+                       "description":  "Generate cinematic clips with ByteDance Seedance 2.0 — the preferred premium video model in OpenMontage when a paid gateway is configured. Use when: (1) producing trailers, teasers, hype edits, or premium cinematic clips, (2) needing native synchronized audio (speech, SFX, ambience) in a single pass, (3) needing multi-shot cuts inside one generation, (4) needing director-level camera control, (5) needing lip-sync from quoted dialogue in the prompt, (6) needing reference-conditioned generation with up to 9 images + 3 video clips + 3 audio clips, (7) wanting consistent character identity across shots. Accessible via fal.ai (`seedance_video` tool), HeyGen (Video Agent / Avatar Shots), Replicate, Runway (Enterprise, non-US), Freepik, BytePlus ModelArk, Higgsfield, Pollo, and other aggregators.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\seedance-2-0\\SKILL.md"
+                   },
+                   {
+                       "name":  "seedance-2-5",
+                       "description":  "Generate 4-30 second cinematic video with ByteDance Seedance 2.5 through fal.ai, Volcengine Ark, Runway, or ComfyUI Partner Nodes. Use for long single generations, synchronized audio, and large multimodal reference sets (up to 30 images, 10 videos, and 10 audio clips). Also covers the 2.5 prompt contract: section order, multi-shot \"Hard cut\" breakdown, named locks for continuity across cuts, the asset and character-sheet method, voice conditioning, and iteration discipline.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\seedance-2-5\\SKILL.md"
                    },
                    {
                        "name":  "semgrep",
@@ -2963,6 +3218,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\supply-chain-risk-auditor\\SKILL.md"
                    },
                    {
+                       "name":  "svg-character-animation",
+                       "description":  "Animate SVG character rigs with GSAP, CSS transforms, Remotion frame control, and HyperFrames-compatible browser previews.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\svg-character-animation\\SKILL.md"
+                   },
+                   {
                        "name":  "swift-expert",
                        "description":  "Builds iOS/macOS/watchOS/tvOS applications, implements SwiftUI views and state management, designs protocol-oriented architectures, handles async/await concurrency, implements actors for thread safety, and debugs Swift-specific issues. Use when building iOS/macOS applications with Swift 5.9+, SwiftUI, or async/await concurrency. Invoke for protocol-oriented programming, SwiftUI state management, actors, server-side Swift, UIKit integration, Combine, or Vapor.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\swift-expert\\SKILL.md"
@@ -2991,6 +3251,16 @@
                        "name":  "sync-unique-positions",
                        "description":  "Guides implementing and reviewing entity ordering in Chrome Sync using Unique Positions (sync_pb::UniquePosition) in DataTypeSyncBridge and specifics protobufs. Use when a Sync data type requires relative ordering of entities across devices, or when adding, modifying, or reviewing UniquePosition, SupportsUniquePositions, GetUniquePosition, UniquePositionBefore/After/Between, or ApplyIncrementalSyncChanges ordering logic. Don\u0027t use for unordered Sync data types.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\sync-unique-positions\\SKILL.md"
+                   },
+                   {
+                       "name":  "synthetic-screen-recording",
+                       "description":  "Synthetic terminal-style screen recording guidance for Remotion `TerminalScene`.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\synthetic-screen-recording\\SKILL.md"
+                   },
+                   {
+                       "name":  "tailwind-design-system",
+                       "description":  "Build scalable design systems with Tailwind CSS v4, design tokens, component libraries, and responsive patterns. Use when creating component libraries, implementing design systems, or standardizing UI patterns.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\tailwind-design-system\\SKILL.md"
                    },
                    {
                        "name":  "talking-head-b-roll",
@@ -3113,6 +3383,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\threejs-webxr\\SKILL.md"
                    },
                    {
+                       "name":  "threejs-world-generation",
+                       "description":  "Build deterministic, editable, free-viewpoint Three.js worlds from text or structured briefs. Use for cinematic 3D terrain, semantic regions, procedural biomes, explicit landmarks, environmental scattering, camera fly-throughs, world diagnostics, or requests for a real 3D environment rather than generated 2D footage. Integrates OpenMontage\u0027s threejs_world tool with HyperFrames; do not use for a single isolated 3D object or a flat parallax scene.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\threejs-world-generation\\SKILL.md"
+                   },
+                   {
                        "name":  "trace-analysis",
                        "description":  "Skill for analyzing trace files and finding hard causal links across threads and processes (using waker_utid).",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\trace-analysis\\SKILL.md"
@@ -3223,6 +3498,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\vercel-optimize\\SKILL.md"
                    },
                    {
+                       "name":  "vercel-react-best-practices",
+                       "description":  "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\vercel-react-best-practices\\SKILL.md"
+                   },
+                   {
                        "name":  "verifying-external-behavior",
                        "description":  "Confirms what a third-party library, remote API, build backend, or scraped document actually does before writing code that depends on it — throwaway probes that run in seconds, permissive clients that forward wrong arguments instead of rejecting them, per-endpoint docs that don\u0027t generalize, response shapes that make a \"fast path\" always-false, fakes that encode your assumption rather than the service\u0027s behavior, and dry-runs that skip the step that fails. Use when integrating a new dependency or endpoint, writing a tolerated-status or error branch, choosing a client argument name, testing against a fake, or reviewing code that asserts an upstream contract.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\verifying-external-behavior\\SKILL.md"
@@ -3238,9 +3518,14 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-director\\SKILL.md"
                    },
                    {
+                       "name":  "video-download",
+                       "description":  "Download video and audio from YouTube and 1000+ sites using yt-dlp. No API keys needed. Use when: (1) Downloading a video from YouTube or other sites, (2) Extracting audio from a video URL, (3) Downloading subtitles/captions from a video, (4) Getting video metadata without downloading.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-download\\SKILL.md"
+                   },
+                   {
                        "name":  "video-edit",
-                       "description":  "Turns raw 9:16 talking-head clips into a finished, premium Instagram reel end to end: picks the cleanest take of every line across your clips, cuts dead air, punches in from 4K, cuts you out of the background for words behind your head, applies one of three designed looks (bold kinetic words, cool girl, cool dude), builds animated UI inserts with parallel sub-agents, adds subtle sound design, and checks every cut frame by frame inside the Reels safe zone. Trigger with /video-edit or phrases like \u0027edit these clips\u0027, \u0027I dropped clips in my downloads\u0027, \u0027cut this into a reel\u0027, \u0027make this reel look fire\u0027.",
-                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-edit-skill\\SKILL.md"
+                       "description":  "Edit videos locally using ffmpeg. Trim, concat, resize, speed, overlay, extract audio, compress, and convert. Use when: (1) Trimming or cutting video segments, (2) Concatenating multiple clips, (3) Resizing video for social platforms, (4) Extracting or replacing audio, (5) Compressing video, (6) Converting video formats, (7) Getting video info.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-edit\\SKILL.md"
                    },
                    {
                        "name":  "video-inpaint-remove",
@@ -3251,6 +3536,21 @@
                        "name":  "video-shotcraft",
                        "description":  "Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-shotcraft\\SKILL.md"
+                   },
+                   {
+                       "name":  "video-toolkit",
+                       "description":  "Create professional videos autonomously using claude-code-video-toolkit — AI voiceovers, image generation, music, talking heads, and Remotion rendering.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-toolkit\\SKILL.md"
+                   },
+                   {
+                       "name":  "video-translate",
+                       "description":  "Translate and dub existing videos into multiple languages using HeyGen. Use when: (1) Translating a video into another language, (2) Dubbing video content with lip-sync, (3) Creating multi-language versions of existing videos, (4) Audio-only translation without lip-sync, (5) Working with HeyGen\u0027s /v2/video_translate endpoint.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-translate\\SKILL.md"
+                   },
+                   {
+                       "name":  "video-understand",
+                       "description":  "Understand video content locally using ffmpeg frame extraction and Whisper transcription. No API keys needed. Use when: (1) Understanding what a video contains, (2) Transcribing video audio locally, (3) Extracting key frames for visual analysis, (4) Getting video content without API keys.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\video-understand\\SKILL.md"
                    },
                    {
                        "name":  "video-upscale",
@@ -3291,6 +3591,11 @@
                        "name":  "visual-notes",
                        "description":  "An image above the isolated speaker changes from a complete view to a deliberate close-up detail. Use for /visual-notes or to apply this specific portrait-video treatment.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\visual-notes\\SKILL.md"
+                   },
+                   {
+                       "name":  "visual-style",
+                       "description":  "Create, extract, and apply portable visual design systems via visual-style.md files. Use when: (1) Creating a visual-style.md design system from scratch, (2) Extracting a visual style from a website URL, video, or PDF brand guide, (3) Applying a visual style to HeyGen videos, HTML slides, Figma, or paper.design, (4) Browsing the gallery of pre-built visual styles (Swiss, Saul Bass, Game Boy, etc.), (5) User mentions \"visual style\", \"design system\", \"brand style\", or \"style guide\", (6) Styling a HeyGen video with a consistent design language.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\visual-style\\SKILL.md"
                    },
                    {
                        "name":  "voiceover",
@@ -3343,6 +3648,11 @@
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\webapp-testing\\SKILL.md"
                    },
                    {
+                       "name":  "website-to-video",
+                       "description":  "Capture a general website/URL and turn it into a HyperFrames video (site tour, showcase, or social clip from the site\u0027s own visuals). Uses headless Chrome screenshots + brand assets. Use when intent is general — portfolio/blog/landing-page showcase or social clip from the site. NOT for: product/SaaS launch or promo (→ /product-launch-video, even from a URL); topic explainer with no site (→ /faceless-explainer); GitHub PR (→ /pr-to-video); adding captions to existing video (→ /embedded-captions); short unnarrated page-highlight motion graphic (→ /motion-graphics). Unclear launch-vs-general-site? Ask one question or start at /hyperframes.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\website-to-video\\SKILL.md"
+                   },
+                   {
                        "name":  "wireframe",
                        "description":  "Generate JSON wireframe with HTML preview",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\wireframe-skill\\SKILL.md"
@@ -3391,6 +3701,11 @@
                        "name":  "youtube-editing",
                        "description":  "Edits a full YouTube video from its two rushes (the screen recording and the camera recording, as separate files) into a simple, clean, efficient 1080p edit on a white background. Silences cut from the sound itself, filler words, retakes, mistakes and dead moments removed, then three views picked by what is said - the screen big with the face in a small rounded square, split screen, the face big - rounded cards with a soft shadow and smooth eased moves between views, voice at -14 LUFS. No captions, no text, no music. Use when the user says YouTube video, long video, tutorial, demo, screen recording, \"edit my YouTube video\", \"montage YouTube\", a Tella video, or gives a screen file and a camera file.",
                        "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\youtube-editing\\SKILL.md"
+                   },
+                   {
+                       "name":  "youtube-to-skill",
+                       "description":  "Turn a YouTube video (talk, interview, playbook, how-to) into a reusable Agent Skill (SKILL.md, reference files and key video frames) with the yt2skill CLI. Use when the user shares a YouTube link and asks to \"make a skill from this video\", \"learn this from YouTube\", \"turn this talk into a playbook\", or wants an agent to gain a capability shown in a video.",
+                       "path":  "C:\\Users\\jvaberasturijr\\.gemini\\config\\skills\\youtube-to-skill\\SKILL.md"
                    },
                    {
                        "name":  "yt-audit",
