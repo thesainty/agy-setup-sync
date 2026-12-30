@@ -1,0 +1,121 @@
+name: New NSH release
+
+# Native Shell (NSH) has a new version about every week, and a new minor version may break what is
+# built on it. Once a day this looks for one on crates.io, runs the tests of packages/nsh with it and
+# opens an issue with the result, or brings the open one up to date (tools/nsh-release.mjs). Run it
+# by hand from the Actions page to test a certain version.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A version of NSH, such as 0.12.0. Empty for the newest, if it has no issue yet.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nsh-release
+
+jobs:
+  look:
+    name: Look for a new version
+    # Not in forks.
+    if: github.repository == 'kubai087/kubai-icons'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      version: ${{ steps.given.outputs.version || steps.look.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Take the version given
+        id: given
+        if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a version: $VERSION"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Look on crates.io
+        id: look
+        if: inputs.version == ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/nsh-release.mjs check
+
+  # Builds code that is new and not ours, so it can only read.
+  test:
+    name: Test the package with it
+    needs: look
+    if: needs.look.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      result: ${{ steps.test.outcome }}
+    env:
+      VERSION: ${{ needs.look.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate the icon data
+        run: |
+          node packages/rust/generate.mjs
+          node packages/nsh/generate.mjs
+      # The newest Rust, which the new version may need.
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Test
+        id: test
+        continue-on-error: true
+        shell: bash
+        run: |
+          node tools/nsh-release.mjs pin "$VERSION"
+          cd packages/nsh
+          cargo test --no-fail-fast 2>&1 | tee "$RUNNER_TEMP/nsh.log"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nsh-log
+          path: ${{ runner.temp }}/nsh.log
+          if-no-files-found: ignore
+
+  report:
+    name: Open or update the issue
+    needs: [look, test]
+    # Without a result, the tests did not get to run: tomorrow's run tries again.
+    if: needs.test.outputs.result != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: nsh-log
+          path: nsh-log
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NSH_VERSION: ${{ needs.look.outputs.version }}
+          NSH_RESULT: ${{ needs.test.outputs.result }}
+          NSH_LOG: nsh-log/nsh.log
+        run: node tools/nsh-release.mjs report

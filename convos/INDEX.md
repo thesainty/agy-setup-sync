@@ -1,13 +1,26 @@
 # Synced Conversations Index
 
-Updated: 2026-12-28 20:58 (109 conversations across PCs)
+Updated: 2026-12-30 10:44 (122 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
+| 2026-12-30 | [Conversation f7d61a92](./2026-12-30-f7d61a92.md) | 0 | `f7d61a92` |
+| 2026-12-30 | [Conversation f474a1ef](./2026-12-30-f474a1ef.md) | 0 | `f474a1ef` |
+| 2026-12-30 | [Tell us about the project's reach and impact: e.g. download numbers, G...](./2026-12-30-ecd37f53.md) | 20 | `ecd37f53` |
+| 2026-12-30 | [Conversation d1b2c94e](./2026-12-30-d1b2c94e.md) | 0 | `d1b2c94e` |
+| 2026-12-30 | [can you check this and fix](./2026-12-30-b818c6c3.md) | 1 | `b818c6c3` |
+| 2026-12-30 | [Conversation b722613b](./2026-12-30-b722613b.md) | 0 | `b722613b` |
+| 2026-12-30 | [Conversation a06c9006](./2026-12-30-a06c9006.md) | 0 | `a06c9006` |
+| 2026-12-30 | [Conversation 91000df1](./2026-12-30-91000df1.md) | 0 | `91000df1` |
+| 2026-12-30 | [Conversation 6592f6a4](./2026-12-30-6592f6a4.md) | 0 | `6592f6a4` |
+| 2026-12-30 | [Conversation 59706bf2](./2026-12-30-59706bf2.md) | 0 | `59706bf2` |
+| 2026-12-30 | [Conversation 3d51950a](./2026-12-30-3d51950a.md) | 0 | `3d51950a` |
+| 2026-12-30 | [Conversation 180eaf51](./2026-12-30-180eaf51.md) | 0 | `180eaf51` |
 | 2026-12-29 | [install threejs-skills](./2026-12-29-d44c5e30.md) | 12 | `d44c5e30` |
 | 2026-12-29 | [install hyperframes, ffmpeg, whisper and edge tts](./2026-12-29-b6906e22.md) | 3 | `b6906e22` |
 | 2026-12-29 | [push everything to github including conversations and skills](./2026-12-29-9cf00262.md) | 3 | `9cf00262` |
 | 2026-12-29 | [install](./2026-12-29-8017f60f.md) | 7 | `8017f60f` |
+| 2026-12-29 | [i would like to create a website hosting on netlify, on github too. th...](./2026-12-29-2e78dc1f.md) | 171 | `2e78dc1f` |
 | 2026-12-29 | [list all skills installed here please](./2026-12-29-1ac7ecbd.md) | 2 | `1ac7ecbd` |
 | 2026-12-28 | [Conversation d64b8f06](./2026-12-28-d64b8f06.md) | 0 | `d64b8f06` |
 | 2026-12-28 | [Conversation afa8c21b](./2026-12-28-afa8c21b.md) | 0 | `afa8c21b` |

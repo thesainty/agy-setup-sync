@@ -1,0 +1,493 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  library:
+    name: Icons, packages and site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Validate every icon
+        run: npm run validate
+      - name: Build the packages
+        run: npm run build
+      - name: Test
+        run: npm test
+      - name: Build the site
+        run: npm run build -w site
+      - name: Check package contents
+        run: |
+          for p in core react vue svelte solid react-native static style; do (cd packages/$p && npm pack --dry-run >/dev/null); done
+
+  sheets:
+    name: Contact sheets
+    runs-on: ubuntu-latest
+    steps:
+      # A pull request checks out its merge commit; its first parent is the base it was merged
+      # onto, so diffing against it shows only the pull request's own changes, even after the
+      # base branch moves on.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs.
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Render the icons changed in this pull request
+        if: github.event_name == 'pull_request'
+        run: |
+          names=$(git diff --name-only HEAD^1 -- icons badges | sed -n 's#^icons/\([a-z0-9-]*\)\.js$#\1*#p' | paste -sd, -)
+          if [ -n "$names" ]; then node tools/check.mjs --only "$names" --with folder,mail,download; else echo "No icon changed."; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: contact-sheets
+          path: check-out/
+          if-no-files-found: ignore
+
+  # Which of the skill's self-checks a change needs: the gallery (src/, scripts/, index.html),
+  # the two-tone style (styles/duotone/) or the line style. A pull request is compared with the
+  # base its merge commit was built on (the merge commit's first parent), a push to master with
+  # the commit it follows, so a merge doesn't rerun what its pull request already checked. A
+  # change to this workflow or to the dependencies runs everything, and so does a push whose
+  # previous commit can't be fetched.
+  #
+  # The line check takes about 25 minutes for the whole set, so it runs in shards, and only as far
+  # as needed: a change to the line engine (anything in styles/line/ but the icon sets, icons.mjs
+  # and set/, and the docs) checks every icon; a change to the icon sets checks the icons whose
+  # icons-line/*.json changed (tools/line-import.mjs keeps those in step, and npm test fails when
+  # they aren't).
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    outputs:
+      gallery: ${{ steps.diff.outputs.gallery }}
+      duotone: ${{ steps.diff.outputs.duotone }}
+      skill: ${{ steps.diff.outputs.skill }}
+      line: ${{ steps.diff.outputs.line }}
+      line_shards: ${{ steps.diff.outputs.line_shards }}
+      line_names: ${{ steps.diff.outputs.line_names }}
+      swift: ${{ steps.diff.outputs.swift }}
+      go: ${{ steps.diff.outputs.go }}
+      flutter: ${{ steps.diff.outputs.flutter }}
+      rust: ${{ steps.diff.outputs.rust }}
+      nsh: ${{ steps.diff.outputs.nsh }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHARDS: 6
+        run: |
+          out() { printf '%s\n' "$@" | tee -a "$GITHUB_OUTPUT"; }
+          everything() {
+            out gallery=true duotone=true skill=true swift=true go=true flutter=true rust=true nsh=true line=all line_names= \
+              "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
+            exit 0
+          }
+          if [ "$EVENT" = pull_request ]; then
+            base=HEAD^1
+          elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+            git fetch --depth=1 origin "$BEFORE" || everything
+            base=FETCH_HEAD
+          else
+            everything
+          fi
+          files=$(git diff --name-only "$base")
+          has() { if printf '%s\n' "$files" | grep -qE "$1"; then echo true; else echo false; fi; }
+          [ "$(has '^(\.github/workflows/ci\.yml|package\.json|package-lock\.json)$')" = true ] && everything
+          gallery=$(has '^(src/|scripts/|index\.html$)')
+          duotone=$(has '^styles/duotone/')
+          skill=false
+          [ "$gallery$duotone" != falsefalse ] && skill=true
+          # the line engine: styles/line/ apart from the icon sets and the Markdown docs
+          engine=$(printf '%s\n' "$files" | grep -E '^styles/line/' | grep -vE '^styles/line/(set/|icons\.mjs$|.*\.md$)' || true)
+          names=$(git diff --name-only --diff-filter=d "$base" -- icons-line | sed -n 's#^icons-line/\([a-z0-9-]*\)\.json$#\1#p' | paste -sd, -)
+          if [ -n "$engine" ]; then
+            out line=all line_names= "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
+          elif [ -n "$names" ]; then
+            out line=some "line_names=$names" 'line_shards=[0]'
+          else
+            out line=none line_names= 'line_shards=[]'
+          fi
+          out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
+          # the Swift package: its source, the two-tone icons and motion it draws, its tools
+          out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
+          # the Go packages: their generator and runtime, their source, and the icons they are generated from
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          # the Flutter package: its source and generator, and the icons and motion it draws
+          out "flutter=$(has '^(packages/flutter/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/(flutter.*|swift-reference|build|registry|chrome)\.mjs$)')"
+          # the Rust package: its source, the generators it shares with the Go and Flutter packages, and the icons and motion it draws
+          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-.*|swift-reference|registry|chrome)\.mjs$)')"
+          # the NSH package: its source, and all that the Rust package it draws is made of
+          out "nsh=$(has '^(packages/nsh/|packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-layered|nsh-release|registry|chrome)\.mjs$)')"
+
+  skill:
+    name: Skill self-check
+    needs: changes
+    if: needs.changes.outputs.skill == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Self-check every gallery icon
+        if: needs.changes.outputs.gallery == 'true'
+        run: node scripts/check.mjs
+      - name: Export every gallery icon as static SVG
+        if: needs.changes.outputs.gallery == 'true'
+        run: node scripts/export.mjs
+      - name: Self-check the two-tone solid examples
+        if: needs.changes.outputs.duotone == 'true'
+        run: node styles/duotone/check.mjs
+      - name: Export the two-tone solid examples as SVG
+        if: needs.changes.outputs.duotone == 'true'
+        run: node styles/duotone/export.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: skill-check-out
+          path: |
+            check-out/
+            styles/duotone/check-out/
+
+  # The line check at every checked stroke width, one shard of the icons per job: every icon is
+  # measured on its own, so the shards together find what one run over the whole set finds.
+  line:
+    name: Line self-check ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.line != 'none'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.changes.outputs.line_shards) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # The line style's check bundles its preview page with esbuild.
+      - run: npm ci
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Self-check this shard of the line icons
+        env:
+          MODE: ${{ needs.changes.outputs.line }}
+          NAMES: ${{ needs.changes.outputs.line_names }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          if [ "$MODE" = all ]; then
+            NAMES=$(node --input-type=module -e "
+              const { ALL } = await import('./styles/line/icons.mjs');
+              console.log(Object.keys(ALL).filter((_, i) => i % $SHARDS === $SHARD).join(','));")
+          fi
+          echo "Checking $(echo "$NAMES" | tr ',' '\n' | wc -l) icons"
+          node styles/line/check.mjs --only "$NAMES" --out "styles/line/check-out/shard-$SHARD"
+      - name: Export the line examples as SVG
+        if: matrix.shard == 0
+        run: node styles/line/export.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: line-check-out-${{ matrix.shard }}
+          path: styles/line/check-out/
+
+  # The Swift package (packages/swift): its tests, including every frame of every layered,
+  # two-tone and line icon's motion against the web runtime, and a build for iOS.
+  swift:
+    name: Swift package
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate the package's icon data and names
+        run: node tools/build.mjs --only swift
+      # Uses Chrome for the boxes of line parts that turn about their own centre.
+      - name: Record the web runtime's motion
+        run: node tools/swift-reference.mjs
+      - name: Test
+        working-directory: packages/swift
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ github.workspace }}/packages/swift/.build
+        run: swift test
+      # The tests cover macOS. tvOS, watchOS and visionOS need SDKs the runner may lack, so
+      # they are built locally before a release that changes the Swift sources.
+      - name: Build for iOS
+        working-directory: packages/swift
+        run: xcodebuild -scheme KubaiIcons -destination 'generic/platform=iOS' build -quiet
+
+  # The Go packages for MyGo and NSGo (packages/mygo, packages/nsgo). Their icon data is
+  # generated from the icons here by packages/go/generate.mjs; the copy in git is refreshed by
+  # each release's version pull request, so a pull request that changes icons need not commit
+  # it. This job generates it afresh and tests both packages on it, so an icon the generator
+  # cannot handle, such as text in a character the MyGo glyph table lacks, fails here. Each
+  # package runs in its own job, so the two generate and test side by side.
+  go:
+    name: Go package ${{ matrix.module }}
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [mygo, nsgo]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: packages/nsgo/go.mod
+          cache-dependency-path: packages/*/go.sum
+      - name: Generate the Go package from the icons
+        run: node packages/go/generate.mjs --target ${{ matrix.module }}
+      - name: Record Line and Duotone motion
+        run: node tools/swift-reference.mjs "$RUNNER_TEMP/go-motion" --skip-layered
+      - name: gofmt
+        run: test -z "$(gofmt -l packages/go packages/mygo packages/nsgo)" || (gofmt -l packages/go packages/mygo packages/nsgo && exit 1)
+      - name: Test the MyGo package
+        if: matrix.module == 'mygo'
+        working-directory: packages/mygo
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+      - name: The MyGo gallery builds for the browser
+        if: matrix.module == 'mygo'
+        working-directory: packages/mygo
+        run: GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -o /dev/null ./examples/gallery
+      - name: The glyph table is up to date
+        if: matrix.module == 'mygo'
+        working-directory: packages/mygo
+        run: go run ./gen/glyphs | diff -u ../go/glyphs.json -
+      - name: Test the NSGo package
+        if: matrix.module == 'nsgo'
+        working-directory: packages/nsgo
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+
+  # The Flutter package (packages/flutter), on the oldest Flutter it supports and on a recent one:
+  # its tests, including the frames of every icon's motion against the web runtime, and what
+  # pub.dev checks before it takes a package.
+  flutter:
+    name: Flutter package (${{ matrix.flutter }})
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ['3.32.0', '3.50.1']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch '${{ matrix.flutter }}' https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Generate the package's icons
+        run: node tools/build.mjs --only flutter
+      - name: Record the web runtime's motion
+        run: node tools/flutter-reference.mjs "$RUNNER_TEMP/motion"
+      - name: Test
+        working-directory: packages/flutter
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/motion
+        run: flutter test
+      - name: Analyze, and check what would be published
+        if: matrix.flutter != '3.32.0'
+        working-directory: packages/flutter
+        run: |
+          dart format --output none --set-exit-if-changed lib test
+          flutter analyze
+          flutter pub publish --dry-run
+      - name: The example builds for the web
+        if: matrix.flutter != '3.32.0'
+        working-directory: packages/flutter/example
+        run: |
+          flutter create --platforms=web .
+          flutter build web
+
+  # The Rust package (packages/rust): its tests, including the frames of every icon's motion against
+  # the web runtime, and what crates.io checks before it takes a crate. rustfmt and clippy are
+  # pinned, so a new Rust release cannot fail a change that did not cause it. The tests run on that
+  # release and on the oldest one Cargo.toml promises.
+  rust:
+    name: Rust package
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RUST_PINNED: 1.99.1
+      # Cargo.lock is not in git. This picks dependencies that the oldest release can build.
+      CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Rust
+        working-directory: packages/rust
+        run: |
+          oldest=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          test -n "$oldest"
+          echo "RUST_OLDEST=$oldest" >> "$GITHUB_ENV"
+          rustup toolchain install "$RUST_PINNED" --profile minimal --component rustfmt,clippy
+          rustup toolchain install "$oldest" --profile minimal
+      - name: Generate the icon data
+        run: |
+          mkdir "$RUNNER_TEMP/rust-motion"
+          node packages/rust/generate.mjs --numbers "$RUNNER_TEMP/rust-motion"
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Uses Chrome for the boxes of line parts that turn about their own centre.
+      - name: Record the web runtime's motion
+        run: |
+          node tools/flutter-reference.mjs "$RUNNER_TEMP/rust-motion"
+          echo "KUBAI_MOTION_REFERENCE=$RUNNER_TEMP/rust-motion" >> "$GITHUB_ENV"
+      - name: rustfmt and clippy
+        working-directory: packages/rust
+        run: |
+          cargo "+$RUST_PINNED" fmt --check
+          cargo "+$RUST_PINNED" clippy --all-targets -- -D warnings
+      - name: Test
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" test
+      # Another crate in an app can turn this on for all of them, and numbers then read differently.
+      - name: Test with serde_json's arbitrary_precision
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" test --features serde_json/arbitrary_precision
+      - name: Test on the oldest supported Rust
+        working-directory: packages/rust
+        run: cargo "+$RUST_OLDEST" test --locked
+      # The generated files are not in git, which cargo takes for uncommitted changes.
+      - name: Check what would be published
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" publish --dry-run --allow-dirty
+
+  # The NSH package (packages/nsh): its components in an app without a window, in Rust and TSX, and what
+  # it draws against the SVG of the same frame, for every icon. It builds with the version of NSH that
+  # Cargo.toml says it was tested with; nsh-release.yml tries newer ones.
+  nsh:
+    name: NSH package
+    needs: changes
+    if: needs.changes.outputs.nsh == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RUST_PINNED: 1.99.1
+      # Most of the time goes into compiling NSH and its bundler. The tests and the comparison share
+      # one build, which is fast enough for every icon and quick to make.
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate the icon data
+        run: |
+          node packages/rust/generate.mjs
+          node packages/nsh/generate.mjs
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_PINNED" --profile minimal --component rustfmt,clippy
+          rustup default "$RUST_PINNED"
+      - name: Check what would be in the crate
+        working-directory: packages/nsh
+        run: cargo package --list --allow-dirty | grep -q '^tsx/line.ts$'
+      - name: Take the tested version of NSH
+        run: node tools/nsh-release.mjs pin
+      - name: rustfmt and clippy
+        working-directory: packages/nsh
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+      - name: Test
+        working-directory: packages/nsh
+        run: cargo test --release
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare every icon with its SVG
+        run: node packages/nsh/compare.mjs --keep "$RUNNER_TEMP/nsh-pictures" --sheet
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: nsh-pictures
+          path: ${{ runner.temp }}/nsh-pictures/*.png
+          if-no-files-found: ignore
+
+  # The status check required by the branch rule. A job skipped after a failed dependency
+  # counts as passing, so this one always runs and reads the results itself. The skill, line,
+  # Swift, Go, Flutter, Rust and NSH jobs may be skipped only when the parts they check didn't change.
+  check:
+    name: check
+    needs: [library, changes, skill, line, swift, go, flutter, rust, nsh]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the library, skill, line, Swift, Go, Flutter, Rust and NSH jobs to pass
+        run: |
+          test "${{ needs.library.result }}" = success
+          test "${{ needs.changes.result }}" = success
+          if [ "${{ needs.changes.outputs.skill }}" = true ]; then test "${{ needs.skill.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.line }}" != none ]; then test "${{ needs.line.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.swift }}" = true ]; then test "${{ needs.swift.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.go }}" = true ]; then test "${{ needs.go.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.flutter }}" = true ]; then test "${{ needs.flutter.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.rust }}" = true ]; then test "${{ needs.rust.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.nsh }}" = true ]; then test "${{ needs.nsh.result }}" = success; fi

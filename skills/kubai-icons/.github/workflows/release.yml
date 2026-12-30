@@ -1,0 +1,105 @@
+name: Release
+
+# Versions and publishes the packages with Changesets. On master, it opens or updates a
+# "Version packages" pull request; merging that pull request publishes to npm.
+# Publishing uses npm trusted publishing (OIDC), configured once per package on npmjs.com.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+  actions: write # starts flutter-publish.yml and rust-publish.yml
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+      - run: npm test
+      # The release commit is authored by the maintainer rather than github-actions[bot].
+      # Merge the "Version packages" pull request with "Rebase and merge" so master keeps
+      # this author; a squash merge can credit the bot that opened the PR instead.
+      - name: Set the release commit author
+        run: |
+          git config user.name 'Kubai087'
+          git config user.email '68949228+kubai087@users.noreply.github.com'
+      - name: Version or publish
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          # Records the icons this release adds in icons/versions*.json, and regenerates the Go
+          # packages' icon data at the new version.
+          version-script: npm run version-packages
+          publish-script: npm run release
+          pr-title: "chore(release): version packages"
+          commit-message: "chore(release): version packages"
+          # Commits with the git user set above; the default GitHub API push credits the token's owner.
+          push-with-git-cli: true
+        env:
+          # The GitHub changelog generator reads this while versioning.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The Swift package lives in its own repository, tagged with the same version (see
+      # tools/swift-publish.mjs). npm run build above wrote its generated files.
+      - name: Publish the Swift package
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          SWIFT_DEPLOY_KEY: ${{ secrets.SWIFT_DEPLOY_KEY }}
+        run: node tools/swift-publish.mjs
+      # The Go modules (packages/mygo, packages/nsgo) are published by tags on this repository,
+      # packages/<name>/vX.Y.Z, at the version of the npm packages; the Go proxy fetches them from
+      # there. The version pull request regenerated their icon data, which is checked first.
+      - name: Tag the Go packages
+        if: steps.changesets.outputs.published == 'true'
+        run: |
+          node packages/go/generate.mjs --check
+          version=$(node -p "require('./packages/core/package.json').version")
+          for m in mygo nsgo; do
+            tag="packages/$m/v$version"
+            git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git tag "$tag"
+            git push origin "refs/tags/$tag"
+            curl -fsS "https://proxy.golang.org/github.com/kubai087/kubai-icons/packages/$m/@v/v$version.info" || true
+          done
+      # The Flutter package goes to pub.dev from a workflow of its own, which has to run on the
+      # version's tag. A tag pushed with this token starts no workflow, so it is started here.
+      - name: Publish the Flutter package
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! curl -fsS -o /dev/null https://pub.dev/api/packages/kubai_icons; then
+            echo "::notice::kubai_icons is not on pub.dev yet; its first version is published by hand (docs/releasing.md)."
+            exit 0
+          fi
+          tag="kubai_icons-v$(node -p "require('./packages/core/package.json').version")"
+          git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git tag "$tag"
+          git push origin "refs/tags/$tag"
+          gh workflow run flutter-publish.yml --ref "$tag"
+      # The Rust crate goes to crates.io from a workflow of its own too, so that it can be run again
+      # alone. It runs on the tag Changesets gives the npm release.
+      - name: Publish the Rust package
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! curl -fsS -o /dev/null https://index.crates.io/ku/ba/kubai-icons; then
+            echo "::notice::kubai-icons is not on crates.io yet; its first version is published by hand (docs/releasing.md)."
+            exit 0
+          fi
+          gh workflow run rust-publish.yml --ref "kubai-icons@$(node -p "require('./packages/core/package.json').version")"

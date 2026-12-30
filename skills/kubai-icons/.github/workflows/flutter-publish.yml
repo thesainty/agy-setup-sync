@@ -1,0 +1,38 @@
+name: Publish the Flutter package
+
+# Publishes packages/flutter to pub.dev as kubai_icons. release.yml starts it on the version's tag,
+# kubai_icons-vX.Y.Z; to publish again by hand, run it on that tag. pub.dev trusts this repository
+# through a token GitHub signs for the run (OIDC), set up once on the package's Admin page.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag against the package's version
+        run: |
+          version=$(sed -n 's/^version: //p' packages/flutter/pubspec.yaml)
+          test "$GITHUB_REF" = "refs/tags/kubai_icons-v$version" || { echo "::error::Run this on the tag kubai_icons-v$version."; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate the package's icons
+        run: node tools/build.mjs --only flutter
+      # Gives pub the token for pub.dev.
+      - uses: dart-lang/setup-dart@v1
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Publish
+        working-directory: packages/flutter
+        run: flutter pub publish --force
