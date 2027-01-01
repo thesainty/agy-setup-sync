@@ -1,0 +1,31 @@
+import "json"
+
+fn framed_header(magic : String, header : Bytes, payload : Bytes) -> Bytes {
+  let out = StringBuilder::with_capacity(8 + header.length() + payload.length())
+  out.write_string(magic)
+  write_u32_le(out, header.length())
+  out.write_bytes(header)
+  out.write_bytes(payload)
+  out.take_bytes()
+}
+
+fn header_fixture(world : World, name : String) -> Bytes {
+  match fs_read_bytes(world, "packages/k2d/testdata/skeleton/" + name) {
+    Ok(data) => data
+    Err(e) => panic(e)
+  }
+}
+
+test "shared headers enforce payload partition and reject mixed drivers" (world : World) {
+  let raw = header_fixture(world,"manifest.json").to_string()
+  let doc = json::parse(raw).unwrap_or(json::Json::null())
+  let rows = doc.get_array("header").unwrap_or([])
+  debug_assert(rows.length() == 3,"manifest")
+  for row in rows {
+    let h = header_fixture(world,row.get_str("path").unwrap_or(""))
+    let b = header_fixture(world,row.get_str("payload").unwrap_or(""))
+    let data = framed_header("K2D2",h,b)
+    debug_assert(parse_k2d_any_header(data).is_ok() == row.get_bool("ok").unwrap_or(false),"fixture")
+    debug_assert(parse_k2d_header(data).is_err(),"legacy reader")
+  }
+}

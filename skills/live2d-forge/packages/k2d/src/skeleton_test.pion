@@ -1,0 +1,30 @@
+import "json"
+
+test "horizontal bones remain valid while missing, cyclic or collapsed joints fail" (world : World) {
+  let raw = header_fixture(world,"header/paired.json").to_string()
+  let valid = fn(text : String) -> Bool {
+    let doc = json::parse(text).unwrap_or(json::Json::null())
+    check_skeleton(sk_get(doc,"skeleton")).is_ok()
+  }
+  debug_assert(valid(raw),"horizontal")
+  for id in ["unknown","knee","foot"] {
+    debug_assert(!valid(raw.replace("\"knee\",\"local\":[0.25,0,0],\"parent\":\"torso\"",
+      "\"knee\",\"local\":[0.25,0,0],\"parent\":\""+id+"\"")),"tree")
+  }
+  debug_assert(!valid(raw.replace("[0.75,0.5]","[0.5,0.5]")),"collapsed")
+}
+
+test "a missing digest never exempts weight bytes from validation" (world : World) {
+  let raw = header_fixture(world,"header/paired.json").to_string()
+  let block = header_fixture(world,"bytes/payload.bin")
+  let doc = json::parse(raw).unwrap_or(json::Json::null())
+  let bindings = sk_get(doc,"skeleton").get_array("bindings").unwrap_or([])
+  let weights = sk_get(bindings[0],"weights")
+  let key = weights.get_str("sha256").unwrap_or("")
+  let header = raw.replace("\"sha256\":\""+key+"\",","").to_bytes()
+  debug_assert(header.length() < raw.to_bytes().length(),"digest removed")
+  debug_assert(parse_k2d_any_header(framed_header("K2D2",header,block)).is_ok(),"optional")
+  let off = weights.get_i64("off").unwrap_or(0L).to_int()
+  block[off+4] = 0.to_byte()
+  debug_assert(parse_k2d_any_header(framed_header("K2D2",header,block)).is_err(),"sum")
+}

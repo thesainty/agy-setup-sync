@@ -1,0 +1,97 @@
+import "proc"
+
+fn stderr_tail(previous : String, chunk : Bytes) -> String {
+  let s = previous + chunk.to_string()
+  if s.length() <= 1024 { return s }
+  let mut start = s.length() - 1024
+  while start < s.length() && s.code_unit_at(start) >= 128 && s.code_unit_at(start) < 192 {
+    start = start + 1
+  }
+  s.slice(start, s.length())
+}
+
+fn communicate(world : World, child : proc::Child, input : Bytes, diagnostics : Bool) -> Result[Bytes, String] {
+  let mut sent = 0
+  while sent < input.length() {
+    let remaining = if sent == 0 { input } else { input.slice(sent, input.length()) }
+    match proc::child_write_stdin(world, child, remaining) {
+      Ok(n) => if n > 0 { sent = sent + n } else { return Err("closed stdin early") }
+      Err(e) => return Err(e.to_string())
+    }
+  }
+  proc::child_close_stdin(world, child)
+  let buf = StringBuilder::with_capacity(4096)
+  let mut stdout = true
+  let mut stderr = true
+  let mut tail = ""
+  while stdout || stderr {
+    if stdout {
+      match proc::child_read_stdout_timeout(world, child, 65536, 10) {
+        Ok(proc::ReadChunk::Data(b)) => buf.write_bytes(b)
+        Ok(proc::ReadChunk::Timeout) => ()
+        Ok(proc::ReadChunk::Eof) => stdout = false
+        Err(e) => return Err(e.to_string())
+      }
+    }
+    if stderr {
+      match proc::child_read_stderr_timeout(world, child, 65536, if stdout { 0 } else { 10 }) {
+        Ok(proc::ReadChunk::Eof) => stderr = false
+        Ok(proc::ReadChunk::Data(b)) => if diagnostics { tail = stderr_tail(tail, b) }
+        Ok(proc::ReadChunk::Timeout) => ()
+        Err(e) => return Err(e.to_string())
+      }
+    }
+  }
+  match proc::child_wait(world, child) {
+    Ok(proc::ExitStatus::Exited(0)) => Ok(buf.take_bytes())
+    Ok(proc::ExitStatus::Exited(n)) => Err("exit code " + n.to_string() + if tail.trim().length() > 0 { ": " + tail.trim() } else { "" })
+    Ok(proc::ExitStatus::Signaled(n)) => Err("signal " + n.to_string())
+    Err(e) => Err(e.to_string())
+  }
+}
+
+pub fn pipe(world : World, argv : Array[String], input : Bytes) -> Result[Bytes, String] {
+  let child = match proc::child_spawn(world, argv, proc::spawn_options()) {
+    Ok(v) => v
+    Err(e) => return Err(e.to_string())
+  }
+  let result = communicate(world, child, input, argv.length() > 0 && argv[0] == "curl")
+  match result {
+    Err(_) => {
+      match proc::child_try_wait(world, child) {
+        Ok(None) => {
+          let _ = proc::child_kill_tree(world, child)
+          let _ = proc::child_wait(world, child)
+        }
+        _ => ()
+      }
+    }
+    Ok(_) => ()
+  }
+  proc::child_close(world, child)
+  result
+}
+
+pub fn capture(world : World, argv : Array[String]) -> Result[String, String] {
+  match pipe(world, argv, Bytes::new(0)) {
+    Ok(b) => Ok(b.to_string())
+    Err(e) => Err(e)
+  }
+}
+
+pub fn curl(world : World, args : Array[String]) -> Result[String, String] {
+  let argv = ["curl"]
+  if windows() {
+    // Schannel ignores CURL_CA_BUNDLE unless the path is supplied explicitly.
+    let bundle = env_get(world, "CURL_CA_BUNDLE").unwrap_or("").trim()
+    if bundle.length() > 0 {
+      argv.push("--cacert")
+      argv.push(bundle)
+      if env_get(world, "FORGE_SSL_REVOKE_BEST_EFFORT").unwrap_or("") == "1" {
+        argv.push("--ssl-revoke-best-effort")
+      }
+    }
+  }
+  for i in 0..args.length() { argv.push(args[i]) }
+  capture(world, argv)
+}

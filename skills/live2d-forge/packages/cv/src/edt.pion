@@ -1,0 +1,274 @@
+// Exact O(W*H) Felzenszwalb-Huttenlocher 2D Euclidean Distance Transform
+// with row-major Pass 1, integer squared-distance storage, and tight ROI bounds.
+
+pub struct EdtResult {
+  pub width : Int
+  pub height : Int
+  pub dist : FixedArray[Float]
+  pub nn_x : FixedArray[Int]
+  pub nn_y : FixedArray[Int]
+}
+
+let EDT_INF_I : Int = 1000000000
+let EDT_INF_D : Double = 1.0e20
+
+fn envelope(
+  g : FixedArray[Int], row : Int, width : Int, origin : Int,
+  v : FixedArray[Int], z : FixedArray[Double],
+) -> Bool {
+  let mut k = -1
+  for q in 0..width {
+    let fq = g[row + q]
+    if fq >= EDT_INF_I { continue }
+    let x = origin + q
+    let mut split = -EDT_INF_D
+    while k >= 0 {
+      let p = v[k]
+      let px = origin + p
+      split = (fq - g[row + p]).to_double() / (2 * (q - p)).to_double() + (x + px).to_double() * 0.5
+      if split > z[k] { break }
+      k = k - 1
+    }
+    k = k + 1
+    v[k] = q
+    z[k] = split
+  }
+  z[k + 1] = EDT_INF_D
+  k >= 0
+}
+
+fn vertical_sites(
+  mask : Mask, zero : Bool, x0 : Int, y0 : Int, width : Int, height : Int, nearest : FixedArray[Int],
+) -> FixedArray[Int] {
+  let g = FixedArray::make(width * height, EDT_INF_I)
+  let track = nearest.length() > 0
+  let above = FixedArray::make(width, -1)
+  for y in 0..height {
+    let row = (y0 + y) * mask.width + x0
+    let off = y * width
+    for x in 0..width {
+      if (mask.data[row + x] == b'\x00') == zero { above[x] = y }
+      let site = above[x]
+      if site >= 0 {
+        let d = y - site
+        g[off + x] = d * d
+        if track { nearest[off + x] = y0 + site }
+      }
+    }
+  }
+  let below = FixedArray::make(width, -1)
+  let mut y = height - 1
+  while y >= 0 {
+    let off = y * width
+    for x in 0..width {
+      if g[off + x] == 0 {
+        below[x] = y
+      } else if below[x] >= 0 {
+        let d = below[x] - y
+        if d * d < g[off + x] {
+          g[off + x] = d * d
+          if track { nearest[off + x] = y0 + below[x] }
+        }
+      }
+    }
+    y = y - 1
+  }
+  g
+}
+
+pub fn edt_sq_roi(
+  mask : Mask, feature_val : Byte, rx0 : Int, ry0 : Int, rx1 : Int, ry1 : Int,
+) -> FixedArray[Int] {
+  if rx0 < 0 || ry0 < 0 || rx1 > mask.width || ry1 > mask.height || rx1 <= rx0 || ry1 <= ry0 {
+    return FixedArray::make(0, 0)
+  }
+  let zero = feature_val == b'\x00'
+  let (bx0, by0, bx1, by1) = match mask.bbox() {
+    None => return FixedArray::make((rx1 - rx0) * (ry1 - ry0), if zero { 0 } else { EDT_INF_I })
+    Some(b) => b
+  }
+  // A one-pixel ring contains the nearest exterior zero for every foreground pixel.
+  let x0 = rx0.min((bx0 - 1).max(0))
+  let y0 = ry0.min((by0 - 1).max(0))
+  let x1 = rx1.max((bx1 + 1).min(mask.width))
+  let y1 = ry1.max((by1 + 1).min(mask.height))
+  let width = x1 - x0
+  let g = vertical_sites(mask, zero, x0, y0, width, y1 - y0, FixedArray::make(0, 0))
+  let out = FixedArray::make((rx1 - rx0) * (ry1 - ry0), EDT_INF_I)
+  let v = FixedArray::make(width, 0)
+  let z = FixedArray::make(width + 1, 0.0)
+  for y in ry0..ry1 {
+    let row = (y - y0) * width
+    if envelope(g, row, width, x0, v, z) {
+      let mut ptr = 0
+      for x in rx0..rx1 {
+        while z[ptr + 1] < x.to_double() { ptr = ptr + 1 }
+        let dx = x - x0 - v[ptr]
+        out[(y - ry0) * (rx1 - rx0) + x - rx0] = dx * dx + g[row + v[ptr]]
+      }
+    }
+  }
+  out
+}
+
+pub fn edt_to_val(mask : Mask, feature_val : Byte) -> EdtResult {
+  let w = mask.width
+  let h = mask.height
+  let n = w * h
+  let want_zero = feature_val == b'\x00'
+
+  // Fast exact ROI path for `edt(mask)` (distance to nearest 0-pixel).
+  if want_zero {
+    let dist = FixedArray::make(n, 0.0f)
+    let nn_x = FixedArray::make(n, 0)
+    let nn_y = FixedArray::make(n, 0)
+    let (bx0, by0, bx1, by1) = match mask.bbox() {
+      None => {
+        for y in 0..h {
+          let row = y * w
+          for x in 0..w {
+            nn_x[row + x] = x
+            nn_y[row + x] = y
+          }
+        }
+        return EdtResult::{ width: w, height: h, dist: dist, nn_x: nn_x, nn_y: nn_y }
+      }
+      Some(b) => b
+    }
+    let rx0 = if bx0 > 0 { bx0 - 1 } else { 0 }
+    let ry0 = if by0 > 0 { by0 - 1 } else { 0 }
+    let rx1 = if bx1 < w { bx1 + 1 } else { w }
+    let ry1 = if by1 < h { by1 + 1 } else { h }
+    let rw = rx1 - rx0
+    let rh = ry1 - ry0
+    let rn = rw * rh
+    let col_nn_y = FixedArray::make(rn, 0)
+
+    // Outside the padded foreground, the nearest zero is always the pixel itself.
+    for cy in 0..h {
+      let left = if cy < ry0 || cy >= ry1 { w } else { rx0 }
+      for cx in 0..left {
+        nn_x[cy * w + cx] = cx
+        nn_y[cy * w + cx] = cy
+      }
+      if left < w {
+        for cx in rx1..w {
+          nn_x[cy * w + cx] = cx
+          nn_y[cy * w + cx] = cy
+        }
+      }
+    }
+    let g = vertical_sites(mask, true, rx0, ry0, rw, rh, col_nn_y)
+    let v = FixedArray::make(rw, 0)
+    let z = FixedArray::make(rw + 1, 0.0)
+    for y in 0..rh {
+      let gy = ry0 + y
+      let grow = y * rw
+      let drow = gy * w
+      if envelope(g, grow, rw, 0, v, z) {
+        let mut ptr = 0
+        for cx in 0..rw {
+          let gx = rx0 + cx
+          if mask.data[drow + gx] != b'\x00' {
+            let cxd = cx.to_double()
+            while z[ptr + 1] < cxd {
+              ptr = ptr + 1
+            }
+            let best_x = v[ptr]
+            let dx = cx - best_x
+            let d2 = dx * dx + g[grow + best_x]
+            dist[drow + gx] = d2.to_double().sqrt().to_float()
+            nn_x[drow + gx] = rx0 + best_x
+            nn_y[drow + gx] = col_nn_y[grow + best_x]
+          } else {
+            nn_x[drow + gx] = gx
+            nn_y[drow + gx] = gy
+          }
+        }
+      } else {
+        for x in 0..w {
+          dist[drow + x] = 1.0e10f
+          nn_x[drow + x] = x
+          nn_y[drow + x] = gy
+        }
+      }
+    }
+    return EdtResult::{ width: w, height: h, dist: dist, nn_x: nn_x, nn_y: nn_y }
+  }
+
+  nonzero_transform(mask, true)
+}
+
+fn nonzero_transform(mask : Mask, distances : Bool) -> EdtResult {
+  let w = mask.width
+  let h = mask.height
+  let n = w * h
+  // `edt_to_nonzero(mask)` (distance to nearest nonzero pixel).
+  let dist = FixedArray::make(if distances { n } else { 0 }, 0.0f)
+  let nn_x = FixedArray::make(n, 0)
+  let nn_y = FixedArray::make(n, 0)
+  let (bx0, _, bx1, _) = match mask.bbox() {
+    None => {
+      let inf_f = 1.0e10f
+      for y in 0..h {
+        let row = y * w
+        for x in 0..w {
+          if distances { dist[row + x] = inf_f }
+          nn_x[row + x] = x
+          nn_y[row + x] = y
+        }
+      }
+      return EdtResult::{ width: w, height: h, dist: dist, nn_x: nn_x, nn_y: nn_y }
+    }
+    Some(b) => b
+  }
+
+  // Columns outside [bx0..bx1) have zero feature pixels, so Pass 1 only touches [bx0..bx1) in row-major order.
+  let bw = bx1 - bx0
+  let col_nn_y = FixedArray::make(h * bw, 0)
+  let g = vertical_sites(mask, false, bx0, 0, bw, h, col_nn_y)
+  let v = FixedArray::make(bw, 0)
+  let z = FixedArray::make(bw + 1, 0.0)
+  for y2 in 0..h {
+    let grow = y2 * bw
+    let drow = y2 * w
+    if envelope(g, grow, bw, bx0, v, z) {
+      let mut ptr = 0
+      for cx in 0..w {
+        let cxd = cx.to_double()
+        while z[ptr + 1] < cxd {
+          ptr = ptr + 1
+        }
+        let best_q = v[ptr]
+        let best_x = bx0 + best_q
+        let dx = cx - best_x
+        let d2 = dx * dx + g[grow + best_q]
+        if distances && d2 > 0 { dist[drow + cx] = d2.to_double().sqrt().to_float() }
+        nn_x[drow + cx] = best_x
+        nn_y[drow + cx] = col_nn_y[grow + best_q]
+      }
+    } else {
+      let inf_f = 1.0e10f
+      for cx in 0..w {
+        if distances { dist[drow + cx] = inf_f }
+        nn_x[drow + cx] = cx
+        nn_y[drow + cx] = y2
+      }
+    }
+  }
+  EdtResult::{ width: w, height: h, dist: dist, nn_x: nn_x, nn_y: nn_y }
+}
+
+pub fn edt(mask : Mask) -> EdtResult {
+  edt_to_val(mask, b'\x00')
+}
+
+pub fn edt_to_nonzero(mask : Mask) -> EdtResult {
+  edt_to_val(mask, b'\x01')
+}
+
+// Exact nearest-nonzero-pixel coordinates without allocating `dist` or computing `sqrt`.
+pub fn edt_nn_to_nonzero(mask : Mask) -> (FixedArray[Int], FixedArray[Int]) {
+  let e = nonzero_transform(mask, false)
+  (e.nn_x, e.nn_y)
+}

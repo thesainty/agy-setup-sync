@@ -1,0 +1,23 @@
+{
+  "schema": "route_b_characters/1",
+  "defaults": {
+    "preset": "r1999",
+    "mouth_mode": "painted",
+    "preview_dir": "preview",
+    "psd_dir": "psd",
+    "build_dir": "build",
+    "stage_dir": "stage"
+  },
+  "characters": [
+    {
+      "id": "oc_celeste",
+      "label": "塞莱斯特",
+      "pipeline": "nb3",
+      "orig": "work/oc_celeste/nb3_work/stage0/orig_2k.png",
+      "zoom": 1.08,
+      "offsetY": 0,
+      "voiceZh": true,
+      "voiceEn": true
+    }
+  ]
+}

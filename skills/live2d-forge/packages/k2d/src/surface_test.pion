@@ -1,0 +1,142 @@
+import "codec"
+import "json"
+
+fn baked_fixture(img : codec::Image, name : String, hint : String) -> Bytes {
+  let raw = match codec::encode_webp_lossless(img,true) { Ok(v) => v; Err(e) => panic(e) }
+  let l = json::Json::obj([
+    ("name",json::Json::str(name)), ("w",json::Json::int(img.width.to_int64())),
+    ("h",json::Json::int(img.height.to_int64())), ("surface",json::Json::str(hint)),
+    ("off",json::Json::int(0L)), ("len",json::Json::int(raw.length().to_int64())),
+  ])
+  let m = json::Json::obj([("layers",json::Json::arr([l]))])
+  match build_k2d_bytes(m,[raw]) { Ok(v) => v; Err(e) => panic(e) }
+}
+
+test "baking keeps original image bytes and finish, with no repeated tail" {
+  let src = baked_fixture(codec::Image::new(13,9),"accessory_1","silver")
+  let (_,start) = match parse_k2d_header(src) { Ok(v) => v; Err(e) => panic(e) }
+  let baked = match bake_surface(src) { Ok(v) => v; Err(e) => panic(e) }
+  let (model,base) = match parse_k2d_header(baked) { Ok(v) => v; Err(e) => panic(e) }
+  debug_assert(model.get_i64("surfaceVersion") == Some(1L),"version")
+  let layer = model.get_array("layers").unwrap_or([])[0]
+  let s = layer.get("surface").unwrap_or(json::Json::null())
+  debug_assert(s.get_str("finish") == Some("silver") && s.get("strand").is_none(),"finish")
+  let form = s.get("form").unwrap_or(json::Json::null())
+  let off = form.get_i64("off").unwrap_or(0L).to_int()
+  debug_assert(off == src.length()-start,"offset")
+  for i in 0..off { debug_assert(src[start+i] == baked[base+i],"changed drawing") }
+  let im = match codec::decode_image(baked.slice(base+off,baked.length())) { Ok(v) => v; Err(e) => panic(e) }
+  debug_assert(im.width == 13 && im.height == 9,"full resolution metal form")
+  let twice = match bake_surface(baked) { Ok(v) => v; Err(e) => panic(e) }
+  debug_assert(twice.length() == baked.length(),"duplicate tail")
+  for i in 0..baked.length() { debug_assert(baked[i] == twice[i],"unstable bake") }
+  debug_assert(bake_surface(src.slice(0,src.length()-1)).is_err(),"truncated image")
+}
+
+test "accessory form keeps the exact shadow grid under the polished dome" {
+  let img = codec::Image::new(39,41)
+  for y in 0..41 {
+    for x in 0..39 {
+      if (x-19)*(x-19)+(y-20)*(y-20) <= 17*17 { img.set_rgba(x,y,96,96,96,255) }
+    }
+  }
+  let form = bake_form(img,"dielectric")
+  let volume = bake_volume(img,"dielectric")
+  debug_assert(form.width == 39 && form.height == 41,"small stone")
+  debug_assert(form.get_r(7,20) < 74 && form.get_r(31,20) > 181,"outward arc")
+  debug_assert(form.get_g(19,8) > 181 && form.get_g(19,32) < 74,"vertical arc")
+  debug_assert((form.get_r(19,20)-128).abs() < 4,"center slope")
+  for y in 0..volume.height {
+    for x in 0..volume.width {
+      debug_assert(form.get_b(x,y) == volume.get_b(x,y) && form.get_a(x,y) == 255,"shadow field drift")
+    }
+  }
+  for domain in ["hair","skin","fabric","eye"] {
+    let plain = bake_form(img,domain)
+    debug_assert(plain.width == 10 && plain.height == 11,"non-accessory resolution")
+  }
+  for side in [256,257,512,513] {
+    let panel = codec::Image::new(side,39)
+    let size = if side <= 256 { 1 } else if side <= 512 { 2 } else { 4 }
+    for domain in ["metal","dielectric"] {
+      let m = bake_form(panel,domain)
+      debug_assert(m.width == (side+size-1)/size && m.height == (39+size-1)/size,"accessory resolution")
+    }
+  }
+}
+
+test "vertical ink changes shift and visibility without embossing hair volume" {
+  let img = codec::Image::new(64,48)
+  let flat = codec::Image::new(64,48)
+  for y in 0..48 {
+    for x in 0..64 {
+      let v = if x%6 < 3 { 25 } else { 130 }
+      img.set_rgba(x,y,v,v,v,255)
+      flat.set_rgba(x,y,80,80,80,255)
+    }
+  }
+  let n = bake_form(img,"hair")
+  let ref = bake_form(flat,"hair")
+  for i in 0..n.data.length() { debug_assert(n.data[i] == ref.data[i],"brush in diffuse normal") }
+  let bytes = match bake_surface(baked_fixture(img,"前髪","")) { Ok(v) => v; Err(e) => panic(e) }
+  let (m,base) = match parse_k2d_header(bytes) { Ok(v) => v; Err(e) => panic(e) }
+  let s = m.get_array("layers").unwrap_or([])[0].get("surface").unwrap_or(json::Json::null())
+  let off = s.get("strand").unwrap_or(json::Json::null()).get_i64("off").unwrap_or(0L).to_int()
+  let map = match codec::decode_webp(bytes.slice(base+off,bytes.length())) { Ok(v) => v; Err(e) => panic(e) }
+  debug_assert(map.width == 64 && map.height == 48,"fiber resolution")
+  debug_assert(map.get_g(25,24) > 244 && map.get_g(28,24) > 244,"wrong flow")
+  debug_assert(map.get_b(25,24) < 128 && map.get_b(28,24) > 128,"signed shift")
+  debug_assert(map.get_a(25,24) < 32 && map.get_a(28,24) > 200,"gap")
+  for ch in 0..4 { debug_assert(map.data[(20*64+28)*4+ch] == map.data[(24*64+28)*4+ch],"strand discontinuity") }
+}
+
+test "offline domains agree with runtime IR before and after wrapping finishes" (world : World) {
+  let raw = fs_read(world,"packages/k2d/surface_cases.json").unwrap_or("")
+  let cases = json::parse(raw).unwrap_or(json::Json::null()).get_array("cases").unwrap_or([])
+  debug_assert(cases.length()>0,"missing domain fixtures")
+  for layer in cases {
+    let expected = layer.get_str("expect").unwrap_or("")
+    debug_assert(baked_domain(layer) == expected,"legacy domain mismatch")
+    let surface = json::Json::obj([("finish",json::Json::str(surface_finish(layer)))])
+    let wrapped = surface_field(layer,"surface",surface).unwrap_or(layer)
+    debug_assert(baked_domain(wrapped) == expected,"baked domain mismatch")
+  }
+}
+
+test "dark fabric pleats stay smooth without 4x luma-gradient amplification" {
+  let dark = codec::Image::new(96,96)
+  let flat = codec::Image::new(96,96)
+  let light = codec::Image::new(96,96)
+  for y in 0..96 {
+    for x in 0..96 {
+      let crease = x%24 >= 8 && x%24 < 16
+      let dv = if crease { 16 } else { 48 }
+      let lv = if crease { 148 } else { 208 }
+      dark.set_rgba(x,y,dv,dv,dv+8,255)
+      flat.set_rgba(x,y,36,36,44,255)
+      light.set_rgba(x,y,lv,lv,lv,255)
+    }
+  }
+  let fd = bake_volume(dark,"fabric")
+  let ff = bake_volume(flat,"fabric")
+  let fl = bake_volume(light,"fabric")
+  let mut dark_valley_max = 0
+  let mut light_valley_max = 0
+  let mut dark_relief_max = 0
+  let mut light_relief_max = 0
+  for y in 4..(fd.height-4) {
+    for x in 4..(fd.width-4) {
+      let dv = 255-fd.get_a(x,y)
+      let lv = 255-fl.get_a(x,y)
+      if dv > dark_valley_max { dark_valley_max = dv }
+      if lv > light_valley_max { light_valley_max = lv }
+      let dr = (fd.get_r(x,y)-ff.get_r(x,y)).abs()
+      let lr = (fl.get_r(x,y)-ff.get_r(x,y)).abs()
+      if dr > dark_relief_max { dark_relief_max = dr }
+      if lr > light_relief_max { light_relief_max = lr }
+    }
+  }
+  debug_assert(dark_valley_max > 0 && dark_valley_max <= 4,"dark fabric valley remains gentle and bounded")
+  debug_assert(dark_valley_max <= light_valley_max,"dark fabric valley is not artificially over-amplified")
+  debug_assert(dark_relief_max > 0 && dark_relief_max < light_relief_max && dark_relief_max <= 22,"dark fabric slope avoids 4x foil embossing")
+}

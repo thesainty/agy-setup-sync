@@ -1,0 +1,172 @@
+import "json"
+
+fn sk_object(value : json::Json, required : Array[String], optional : Array[String] = []) -> Result[json::JsonObject,String] {
+  let obj = match value.as_obj() { Some(v) => v; None => return Err("object") }
+  for k in obj.keys() {
+    if !required.contains(k) && !optional.contains(k) { return Err("unknown") }
+  }
+  for k in required { if !obj.contains_key(k) { return Err("missing") } }
+  Ok(obj)
+}
+
+fn sk_id(id : String) -> Result[String,String] {
+  if id == "" { return Err("id") }
+  for i in 0..id.length() {
+    let c = id.code_unit_at(i)
+    if c < 33 || c > 126 { return Err("id") }
+  }
+  Ok(id)
+}
+
+fn sk_int(row : json::Json, k : String, lo : Int64, hi : Int64) -> Result[Int64,String] {
+  match row.get(k) {
+    Some(json::Json::Int(n)) => {
+      if n < -9007199254740991L || n > 9007199254740991L || n < lo || n > hi { return Err("integer") }
+      Ok(n)
+    }
+    _ => Err("integer")
+  }
+}
+
+fn sk_vec(v : json::Json, size : Int) -> Result[Array[Double],String] {
+  let a = v.as_array().unwrap_or([])
+  if a.length() != size { return Err("vector") }
+  let nums : Array[Double] = []
+  for item in a {
+    match item.as_f64() { Some(x) => nums.push(x); None => return Err("number") }
+  }
+  Ok(nums)
+}
+
+fn sk_unit(v : json::Json) -> Result[(Double, Double), String] {
+  let a = sk_vec(v, 2)?
+  let scale = a[0].abs().max(a[1].abs())
+  if scale == 0.0 { return Err("direction") }
+  let x = a[0] / scale
+  let y = a[1] / scale
+  let length = scale * (x * x + y * y).sqrt()
+  if jflt(length).as_f64().is_none() { return Err("direction") }
+  Ok((a[0] / length, a[1] / length))
+}
+
+fn sk_get(v : json::Json, key : String) -> json::Json {
+  v.get(key).unwrap_or(json::Json::null())
+}
+
+fn sk_ids(v : json::Json) -> Result[Array[String],String] {
+  let a = match v.as_array() { Some(a) => a; None => return Err("array") }
+  let seen : Map[String,Bool] = Map::new()
+  let ids : Array[String] = []
+  for item in a {
+    let id = sk_id(item.as_str().unwrap_or(""))?
+    if seen.contains(id) { return Err("duplicate") }
+    ids.push(id)
+    seen.set(id,true)
+  }
+  Ok(ids)
+}
+
+fn sk_rows(doc : json::Json, k : String) -> Result[Array[json::Json],String] {
+  let rows = match doc.get_array(k) { Some(v) => v; None => return Err("array") }
+  let ids : Map[String,Bool] = Map::new()
+  for row in rows {
+    let id = sk_id(row.get_str("id").unwrap_or(""))?
+    if ids.contains(id) { return Err("duplicate") }
+    ids.set(id,true)
+  }
+  Ok(rows)
+}
+
+fn sk_tree(bones : Array[json::Json]) -> Result[Map[String,String],String] {
+  let parent : Map[String,String] = Map::new()
+  let mut roots = 0
+  for bone in bones {
+    let _ = sk_object(bone,["id","parent","rest","local"])?
+    let _ = sk_vec(sk_get(bone,"rest"),2)?
+    let _ = sk_vec(sk_get(bone,"local"),3)?
+    let p = sk_get(bone,"parent")
+    let id = bone.get_str("id").unwrap_or("")
+    if p.is_null() { roots = roots+1; parent.set(id,"") }
+    else { parent.set(id,sk_id(p.as_str().unwrap_or(""))?) }
+  }
+  if roots != 1 { return Err("root") }
+  let done : Map[String,Bool] = Map::new()
+  for id in parent.keys() {
+    let path : Array[String] = []
+    let mut at = id
+    while at != "" && !done.contains(at) {
+      done.set(at,false)
+      path.push(at)
+      at = match parent.get(at) { Some(v) => v; None => return Err("bone") }
+    }
+    if done.get(at) == Some(false) { return Err("cycle") }
+    for key in path { done.set(key,true) }
+  }
+  Ok(parent)
+}
+
+fn check_skeleton(s : json::Json) -> Result[Array[String],String] {
+  let _ = sk_object(s,["version","canvas","slices","drawOrder","bones","chains","contacts","bindings"],["reg","gravity","axes"])?
+  let _ = sk_int(s,"version",1L,1L)?
+  let canvas = sk_get(s,"canvas")
+  let _ = sk_object(canvas,["w","h"])?
+  for k in ["w","h"] { let _ = sk_int(canvas,k,1L,9007199254740991L)? }
+  let zero = jint(0L)
+  let one = jint(1L)
+  let reg = s.get("reg").unwrap_or(jarr([one,zero,zero,zero,one,zero]))
+  let gravity = s.get("gravity").unwrap_or(jarr([zero,zero]))
+  let _ = sk_vec(gravity,2)?
+  let m = sk_vec(reg,6)?
+  let det = m[0]*m[4]-m[1]*m[3]
+  if det == 0.0 || jflt(det).as_f64().is_none() { return Err("registration") }
+  match s.get("axes") {
+    Some(axes) => {
+      if sk_object(axes, ["u","s"]).is_err() { return Err("axes") }
+      let (ux, uy) = sk_unit(sk_get(axes, "u"))?
+      let (sx, sy) = sk_unit(sk_get(axes, "s"))?
+      if (ux * sy - uy * sx).abs() <= 1.0e-8 { return Err("axes") }
+    }
+    None => ()
+  }
+  let slices = sk_ids(sk_get(s,"slices"))?
+  let order = sk_ids(sk_get(s,"drawOrder"))?
+  slices.sort()
+  let sorted = order.copy()
+  sorted.sort()
+  if sorted != slices { return Err("draw_order") }
+  let bones = sk_rows(s,"bones")?
+  let parent = sk_tree(bones)?
+  let rest : Map[String,Array[Double]] = Map::new()
+  for bone in bones { rest.set(bone.get_str("id").unwrap_or(""),sk_vec(sk_get(bone,"rest"),2)?) }
+  for row in sk_rows(s,"chains")? {
+    let required = ["id","root","mid","end","sigma","foldPole"]
+    let _ = sk_object(row,required,["z0","s","zmin","rootZ","endZ"])?
+    let root = row.get_str("root").unwrap_or("")
+    let mid = row.get_str("mid").unwrap_or("")
+    let tip = row.get_str("end").unwrap_or("")
+    if !parent.contains(root) || parent.get(mid) != Some(root) || parent.get(tip) != Some(mid) { return Err("chain") }
+    if rest.get(root) == rest.get(mid) || rest.get(mid) == rest.get(tip) { return Err("zero length segment") }
+    if sk_int(row,"sigma",-1L,1L)? == 0L { return Err("sigma") }
+    let _ = sk_unit(sk_get(row,"foldPole"))?
+    for k in ["z0","s","zmin","rootZ","endZ"] {
+      if row.get(k).is_some() && row.get_f64(k).is_none() { return Err("number") }
+    }
+    if row.get_f64("zmin").unwrap_or(0.0) < 0.0 || row.get_f64("rootZ").unwrap_or(0.0) != row.get_f64("endZ").unwrap_or(0.0) { return Err("depth") }
+  }
+  let contacts = sk_rows(s,"contacts")?
+  for c in contacts {
+    let _ = sk_object(c,["id","link","local","state"],["target"])?
+    if !parent.contains(c.get_str("link").unwrap_or("")) { return Err("bone") }
+    let state = c.get_str("state").unwrap_or("")
+    if state != "anchored" && state != "free" { return Err("state") }
+    let _ = sk_vec(sk_get(c,"local"),2)?
+    match c.get("target") { Some(v) => { let _ = sk_vec(v,2)? }; None => () }
+  }
+  for row in sk_rows(s,"bindings")? {
+    let _ = sk_object(row,["id","slice","palette","grid","weights"],["mask"])?
+    let palette = sk_ids(sk_get(row,"palette"))?
+    if palette.length() < 1 || palette.length() > 256 { return Err("palette") }
+    for id in palette { if !parent.contains(id) { return Err("bone") } }
+  }
+  Ok(order)
+}

@@ -1,0 +1,173 @@
+// Matches OpenCV `getStructuringElement(MORPH_ELLIPSE, (kw, kh))` row span rounding.
+fn make_ellipse_row_spans(kw : Int, kh : Int, h : Int) -> (FixedArray[Int], FixedArray[Int]) {
+  let rx = kw.max(0) / 2
+  let ry = kh.max(0) / 2
+  let limit = ry.min((h - 1).max(0))
+  let nrows = limit * 2 + 1
+  let dys = FixedArray::make(nrows, 0)
+  let dx_lims = FixedArray::make(nrows, 0)
+  let inv_r2 = if ry > 0 { 1.0 / (ry.to_double() * ry.to_double()) } else { 0.0 }
+  let mut i = 0
+  let mut dy = -limit
+  while dy <= limit {
+    let dx_lim = if ry > 0 {
+      let t = 1.0 - (dy.to_double() * dy.to_double()) * inv_r2
+      let s = if t > 0.0 { t.sqrt() } else { 0.0 }
+      (rx.to_double() * s).round().to_int()
+    } else {
+      rx
+    }
+    dys[i] = dy
+    dx_lims[i] = dx_lim
+    i = i + 1
+    dy = dy + 1
+  }
+  (dys, dx_lims)
+}
+
+pub fn dilate_ellipse(mask : Mask, kw : Int, kh : Int) -> Mask {
+  if kw <= 1 && kh <= 1 {
+    return mask.clone()
+  }
+  let (bx0, by0, bx1, by1) = match mask.bbox() {
+    None => return Mask::new(mask.width, mask.height)
+    Some(b) => b
+  }
+  let w = mask.width
+  let h = mask.height
+  // Exact O(ROI) disk dilation via squared-EDT for large circular kernels.
+  if kw == kh && kw >= 13 {
+    let r = kw / 2
+    if r >= w + h { return Mask::{ width: w, height: h, data: FixedArray::make(w * h, b'\x01') } }
+    let r2 = r * r
+    let rx0 = if bx0 - r < 0 { 0 } else { bx0 - r }
+    let ry0 = if by0 - r < 0 { 0 } else { by0 - r }
+    let rx1 = if bx1 + r > w { w } else { bx1 + r }
+    let ry1 = if by1 + r > h { h } else { by1 + r }
+    let rw = rx1 - rx0
+    let rh = ry1 - ry0
+    let sq = edt_sq_roi(mask, b'\x01', rx0, ry0, rx1, ry1)
+    let out = FixedArray::make(w * h, b'\x00')
+    for dy in 0..rh {
+      let srow = dy * rw
+      let drow = (ry0 + dy) * w + rx0
+      for dx in 0..rw {
+        if sq[srow + dx] <= r2 {
+          out[drow + dx] = b'\x01'
+        }
+      }
+    }
+    return Mask::{ width: w, height: h, data: out }
+  }
+  // Run-span exact ellipse dilation restricted to [bx0..bx1) x [by0..by1).
+  let (dys, dx_lims) = make_ellipse_row_spans(kw, kh, h)
+  let nrows = dys.length()
+  let out = Mask::new(w, h)
+  for y in by0..by1 {
+    let row = y * w
+    let mut x = bx0
+    while x < bx1 {
+      while x < bx1 && mask.data[row + x] == b'\x00' {
+        x = x + 1
+      }
+      if x >= bx1 { break }
+      let rs = x
+      while x < bx1 && mask.data[row + x] != b'\x00' {
+        x = x + 1
+      }
+      let re = x - 1
+      for si in 0..nrows {
+        let ny = y + dys[si]
+        if ny >= 0 && ny < h {
+          let dxl = dx_lims[si]
+          let fx0 = if rs - dxl < 0 { 0 } else { rs - dxl }
+          let fx1 = if re + dxl >= w { w - 1 } else { re + dxl }
+          let drow = ny * w
+          let mut fx = fx0
+          while fx <= fx1 {
+            out.data[drow + fx] = b'\x01'
+            fx = fx + 1
+          }
+        }
+      }
+    }
+  }
+  out
+}
+
+pub fn erode_ellipse(mask : Mask, kw : Int, kh : Int) -> Mask {
+  dilate_ellipse(mask.invert(), kw, kh).invert()
+}
+
+pub fn dilate_rect(mask : Mask, kw : Int, kh : Int) -> Mask {
+  let w = mask.width
+  let h = mask.height
+  let (bx0, by0, bx1, by1) = match mask.bbox() {
+    None => return Mask::new(w, h)
+    Some(b) => b
+  }
+  let rx = kw.max(0) / 2
+  let ry = kh.max(0) / 2
+  let rx0 = if bx0 - rx < 0 { 0 } else { bx0 - rx }
+  let ry0 = if by0 - ry < 0 { 0 } else { by0 - ry }
+  let rx1 = if bx1 + rx > w { w } else { bx1 + rx }
+  let ry1 = if by1 + ry > h { h } else { by1 + ry }
+  let rw = rx1 - rx0
+  let bh = by1 - by0
+
+  // Compact horizontal dilation into `bh * rw` buffer (only rows [by0..by1) have 1s).
+  let tmp = FixedArray::make(bh * rw, b'\x00')
+  for y in by0..by1 {
+    let mrow = y * w
+    let trow = (y - by0) * rw
+    let mut sum = 0
+    let mut ix = if rx0 - rx < 0 { 0 } else { rx0 - rx }
+    let init_end = if rx0 + rx >= w { w - 1 } else { rx0 + rx }
+    while ix <= init_end {
+      if mask.data[mrow + ix] != b'\x00' { sum = sum + 1 }
+      ix = ix + 1
+    }
+    for x in rx0..rx1 {
+      if sum > 0 { tmp[trow + (x - rx0)] = b'\x01' }
+      let add_x = x + rx + 1
+      let rem_x = x - rx
+      if add_x < w && mask.data[mrow + add_x] != b'\x00' { sum = sum + 1 }
+      if rem_x >= 0 && mask.data[mrow + rem_x] != b'\x00' { sum = sum - 1 }
+    }
+  }
+
+  // Row-major vertical dilation using L1-resident `col_sum[rw]`.
+  let out = FixedArray::make(w * h, b'\x00')
+  let col_sum = FixedArray::make(rw, 0)
+  let mut init_y = if ry0 - ry < by0 { by0 } else { ry0 - ry }
+  let init_y_end = if ry0 + ry >= by1 { by1 - 1 } else { ry0 + ry }
+  while init_y <= init_y_end {
+    let trow = (init_y - by0) * rw
+    for dx in 0..rw {
+      if tmp[trow + dx] != b'\x00' { col_sum[dx] = col_sum[dx] + 1 }
+    }
+    init_y = init_y + 1
+  }
+  for y2 in ry0..ry1 {
+    let drow = y2 * w + rx0
+    let add_y = y2 + ry + 1
+    let rem_y = y2 - ry
+    let has_add = add_y >= by0 && add_y < by1
+    let has_rem = rem_y >= by0 && rem_y < by1
+    let arow = if has_add { (add_y - by0) * rw } else { 0 }
+    let rrow = if has_rem { (rem_y - by0) * rw } else { 0 }
+    for dx in 0..rw {
+      let cur = col_sum[dx]
+      if cur > 0 { out[drow + dx] = b'\x01' }
+      let mut nxt = cur
+      if has_add && tmp[arow + dx] != b'\x00' { nxt = nxt + 1 }
+      if has_rem && tmp[rrow + dx] != b'\x00' { nxt = nxt - 1 }
+      col_sum[dx] = nxt
+    }
+  }
+  Mask::{ width: w, height: h, data: out }
+}
+
+pub fn erode_rect(mask : Mask, kw : Int, kh : Int) -> Mask {
+  dilate_rect(mask.invert(), kw, kh).invert()
+}

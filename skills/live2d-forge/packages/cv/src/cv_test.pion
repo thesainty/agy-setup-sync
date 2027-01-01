@@ -1,0 +1,360 @@
+import "codec"
+
+fn cv_check(cond : Bool, msg : String) -> Unit {
+  if !cond {
+    panic(msg)
+  }
+}
+
+test "connected components preserve separate islands" {
+  let m = Mask::new(10, 10)
+  // Ring with a 2x2 hole inside.
+  let mut y = 1
+  while y <= 6 {
+    let mut x = 1
+    while x <= 6 {
+      let is_hole = x >= 3 && x <= 4 && y >= 3 && y <= 4
+      if !is_hole {
+        m.set(x, y, true)
+      }
+      x = x + 1
+    }
+    y = y + 1
+  }
+  // Separate 2x2 island.
+  m.set(8, 8, true)
+  m.set(9, 8, true)
+  m.set(8, 9, true)
+  m.set(9, 9, true)
+
+  let cc = connected_components(m)
+  cv_check(cc.comps.length() == 2,"islands")
+
+}
+
+test "exact 2D EDT distance and nearest pixel" {
+  let m = Mask::new(11, 11)
+  m.set(5, 5, true)
+  let e = edt_to_nonzero(m)
+  // Distance from (2, 1) to (5, 5) is sqrt(3^2 + 4^2) = 5.0
+  let d = e.dist[1 * 11 + 2].to_double()
+  cv_check((d - 5.0).abs() < 1.0e-5, "exact 3-4-5 EDT failed")
+  cv_check(e.nn_x[1 * 11 + 2] == 5, "nn_x")
+  cv_check(e.nn_y[1 * 11 + 2] == 5, "nn_y")
+}
+
+test "color Lab and median" {
+  let (l, a, b) = rgb_to_lab(255, 255, 255)
+  cv_check((l - 100.0).abs() < 0.1, "white L=100")
+  cv_check(a.abs() < 0.1 && b.abs() < 0.1, "white a,b=0")
+
+  let arr = [10.0, 2.0, 8.0, 4.0, 6.0]
+  cv_check((median_f64(arr) - 6.0).abs() < 1.0e-9, "median")
+}
+
+fn ref_gaussian_blur_f64(
+  src : FixedArray[Float],
+  w : Int,
+  h : Int,
+  sigma : Double,
+) -> FixedArray[Double] {
+  let mut rad = (sigma * 3.0).ceil().to_int()
+  if rad < 1 { rad = 1 }
+  let klen = rad * 2 + 1
+  let k = FixedArray::make(klen, 0.0)
+  let inv2s2 = 1.0 / (2.0 * sigma * sigma)
+  let mut ksum = 0.0
+  let mut j = 0
+  while j < klen {
+    let d = (j - rad).to_double()
+    let v = (-d * d * inv2s2).exp()
+    k[j] = v
+    ksum = ksum + v
+    j = j + 1
+  }
+  j = 0
+  while j < klen { k[j] = k[j] / ksum; j = j + 1 }
+  let tmp = FixedArray::make(w * h, 0.0)
+  let mut y = 0
+  while y < h {
+    let row = y * w
+    let mut x = 0
+    while x < w {
+      let mut acc = 0.0
+      j = 0
+      while j < klen {
+        let sx = clamp_i(x + j - rad, 0, w - 1)
+        acc = acc + src[row + sx].to_double() * k[j]
+        j = j + 1
+      }
+      tmp[row + x] = acc
+      x = x + 1
+    }
+    y = y + 1
+  }
+  let out = FixedArray::make(w * h, 0.0)
+  y = 0
+  while y < h {
+    let row = y * w
+    let mut x = 0
+    while x < w {
+      let mut acc = 0.0
+      j = 0
+      while j < klen {
+        let sy = clamp_i(y + j - rad, 0, h - 1)
+        acc = acc + tmp[sy * w + x] * k[j]
+        j = j + 1
+      }
+      out[row + x] = acc
+      x = x + 1
+    }
+    y = y + 1
+  }
+  out
+}
+
+test "gaussian_blur_f32 matches naive separable FIR across all regimes" {
+  let w = 96
+  let h = 96
+  let src = FixedArray::make(w * h, 0.0f)
+  let mut y = 24
+  while y < 72 {
+    let mut x = 28
+    while x < 68 {
+      let dx = (x - 48).to_double()
+      let dy = (y - 48).to_double()
+      if dx * dx + dy * dy <= 320.0 {
+        src[y * w + x] = 200.0f
+      } else if x >= 32 && x < 42 && y >= 28 && y < 64 {
+        src[y * w + x] = 120.0f
+      }
+      x = x + 1
+    }
+    y = y + 1
+  }
+  let cases : Array[(Double, Double, Double)] = [
+    (0.8, 1.0e-3, 1.0e-4),
+    (2.0, 2.0e-3, 2.0e-4),
+    (4.5, 4.5, 1.0),
+    (9.0, 3.0, 0.7),
+    (18.0, 3.5, 1.0),
+  ]
+  let mut ci = 0
+  while ci < cases.length() {
+    let (sig, max_tol, rmse_tol) = cases[ci]
+    let got = gaussian_blur_f32(src, w, h, sig)
+    let want = ref_gaussian_blur_f64(src, w, h, sig)
+    let mut max_err = 0.0
+    let mut sq_sum = 0.0
+    let mut i = 0
+    while i < w * h {
+      let e = (got[i].to_double() - want[i]).abs()
+      if e > max_err { max_err = e }
+      sq_sum = sq_sum + e * e
+      i = i + 1
+    }
+    let rmse = (sq_sum / (w * h).to_double()).sqrt()
+    cv_check(max_err <= max_tol, "gaussian max_err too high at sigma=" + sig.to_string() + ": " + max_err.to_string())
+    cv_check(rmse <= rmse_tol, "gaussian rmse too high at sigma=" + sig.to_string() + ": " + rmse.to_string())
+    ci = ci + 1
+  }
+}
+
+fn ref_resize_lanczos(img : codec::Image, dst_w : Int, dst_h : Int) -> codec::Image {
+  let sw = img.width
+  let sh = img.height
+  let a = 3.0
+  let sx = sw.to_double() / dst_w.to_double()
+  let sy = sh.to_double() / dst_h.to_double()
+  let fx = if sx > 1.0 { sx } else { 1.0 }
+  let fy = if sy > 1.0 { sy } else { 1.0 }
+  let tmp = FixedArray::make(sh * dst_w * 4, 0.0)
+  let mut y = 0
+  while y < sh {
+    let mut dx = 0
+    while dx < dst_w {
+      let c = (dx.to_double() + 0.5) * sx - 0.5
+      let l = clamp_i((c - a * fx).floor().to_int(), 0, sw - 1)
+      let r = clamp_i((c + a * fx).ceil().to_int(), 0, sw - 1)
+      let mut ws = 0.0
+      let mut cr = 0.0; let mut cg = 0.0; let mut cb = 0.0; let mut ca = 0.0
+      let mut k = l
+      while k <= r {
+        let wv = lanczos_weight((c - k.to_double()) / fx, a)
+        ws = ws + wv
+        let sp = (y * sw + k) * 4
+        let al = img.data[sp + 3].to_int().to_double()
+        let pm = al / 255.0
+        cr = cr + img.data[sp].to_int().to_double() * pm * wv
+        cg = cg + img.data[sp + 1].to_int().to_double() * pm * wv
+        cb = cb + img.data[sp + 2].to_int().to_double() * pm * wv
+        ca = ca + al * wv
+        k = k + 1
+      }
+      let inv = if ws != 0.0 { 1.0 / ws } else { 1.0 }
+      let dp = (y * dst_w + dx) * 4
+      tmp[dp] = cr * inv; tmp[dp + 1] = cg * inv; tmp[dp + 2] = cb * inv; tmp[dp + 3] = ca * inv
+      dx = dx + 1
+    }
+    y = y + 1
+  }
+  let out = codec::Image::new(dst_w, dst_h)
+  let mut dy = 0
+  while dy < dst_h {
+    let c = (dy.to_double() + 0.5) * sy - 0.5
+    let t = clamp_i((c - a * fy).floor().to_int(), 0, sh - 1)
+    let b = clamp_i((c + a * fy).ceil().to_int(), 0, sh - 1)
+    let mut dx = 0
+    while dx < dst_w {
+      let mut ws = 0.0
+      let mut cr = 0.0; let mut cg = 0.0; let mut cb = 0.0; let mut ca = 0.0
+      let mut k = t
+      while k <= b {
+        let wv = lanczos_weight((c - k.to_double()) / fy, a)
+        ws = ws + wv
+        let sp = (k * dst_w + dx) * 4
+        cr = cr + tmp[sp] * wv
+        cg = cg + tmp[sp + 1] * wv
+        cb = cb + tmp[sp + 2] * wv
+        ca = ca + tmp[sp + 3] * wv
+        k = k + 1
+      }
+      let inv = if ws != 0.0 { 1.0 / ws } else { 1.0 }
+      let al = ca * inv
+      if al > 0.5 {
+        let wa = if al > 255.0 { 255.0 } else { al }
+        let ia = 255.0 / wa
+        let dp = (dy * dst_w + dx) * 4
+        out.data[dp] = codec::clamp_u8((cr * inv * ia + 0.5).to_int())
+        out.data[dp + 1] = codec::clamp_u8((cg * inv * ia + 0.5).to_int())
+        out.data[dp + 2] = codec::clamp_u8((cb * inv * ia + 0.5).to_int())
+        out.data[dp + 3] = codec::clamp_u8((wa + 0.5).to_int())
+      }
+      dx = dx + 1
+    }
+    dy = dy + 1
+  }
+  out
+}
+
+test "resize_lanczos 2x up, 2x down, and streaming general match reference" {
+  let img = codec::Image::new(24, 24)
+  let mut y = 4
+  while y < 20 {
+    let mut x = 5
+    while x < 19 {
+      let a = if x == 5 || y == 4 { 128 } else { 255 }
+      img.set_rgba(x, y, (x * 11) & 255, (y * 12) & 255, ((x + y) * 7) & 255, a)
+      x = x + 1
+    }
+    y = y + 1
+  }
+  let dims : Array[(Int, Int)] = [(48, 48), (12, 12), (36, 30), (15, 18)]
+  let mut di = 0
+  while di < dims.length() {
+    let (dw, dh) = dims[di]
+    let got = resize_lanczos(img, dw, dh)
+    let want = ref_resize_lanczos(img, dw, dh)
+    let mut i = 0
+    while i < got.data.length() {
+      let diff = (got.data[i].to_int() - want.data[i].to_int()).abs()
+      cv_check(diff <= 2, "lanczos mismatch at " + dw.to_string() + "x" + dh.to_string() + " idx=" + i.to_string() + " diff=" + diff.to_string())
+      i = i + 1
+    }
+    di = di + 1
+  }
+}
+
+test "nearest sites and ellipse duality" {
+  let m = Mask::new(48, 48)
+  let mut y = 14
+  while y < 34 {
+    let mut x = 12
+    while x < 36 {
+      let dx = x - 24
+      let dy = y - 24
+      if dx * dx + dy * dy <= 100 { m.set(x, y, true) }
+      x = x + 1
+    }
+    y = y + 1
+  }
+  let e = edt_to_nonzero(m)
+  let (nx, ny) = edt_nn_to_nonzero(m)
+  let mut i = 0
+  while i < 48 * 48 {
+    cv_check(nx[i] == e.nn_x[i] && ny[i] == e.nn_y[i], "edt_nn_to_nonzero mismatch at " + i.to_string())
+    i = i + 1
+  }
+  // De Morgan duality: erode(M, 15, 15) == !dilate(!M, 15, 15)
+  let er = erode_ellipse(m, 15, 15)
+  let dl_inv = dilate_ellipse(m.invert(), 15, 15)
+  i = 0
+  while i < 48 * 48 {
+    let a = er.data[i] != b'\x00'
+    let b = dl_inv.data[i] == b'\x00'
+    cv_check(a == b, "De Morgan ellipse mismatch at " + i.to_string())
+    i = i + 1
+  }
+
+}
+
+test "EDT distances and nearest sites match exhaustive binary masks" {
+  for bits in 0..64 {
+    let m = Mask::new(3, 2)
+    for i in 0..6 { m.set(i % 3, i / 3, (bits & (1 << i)) != 0) }
+    for feature in 0..2 {
+      let e = edt_to_val(m, feature.to_byte())
+      for i in 0..6 {
+        let mut best = 100
+        for j in 0..6 {
+          if m.get(j % 3, j / 3) == (feature == 1) {
+            let dx = i % 3 - j % 3
+            let dy = i / 3 - j / 3
+            best = best.min(dx * dx + dy * dy)
+          }
+        }
+        if best == 100 { cv_check(e.dist[i] > 1.0e8f, "absent site"); continue }
+        let dx = e.nn_x[i] - i % 3
+        let dy = e.nn_y[i] - i / 3
+        cv_check(dx * dx + dy * dy == best && m.get(e.nn_x[i], e.nn_y[i]) == (feature == 1), "nearest")
+        cv_check((e.dist[i].to_double() - best.to_double().sqrt()).abs() < 0.00001, "distance")
+      }
+    }
+  }
+}
+
+test "EDT identity outside sparse bounds and empty ROI" {
+  let m = Mask::new(11, 7)
+  m.set(5, 3, true)
+  let e = edt(m)
+  cv_check(e.nn_x[76] == 10 && e.nn_y[76] == 6, "outside foreground")
+  cv_check(edt_sq_roi(m, b'\x00', 3, 0, 2, 1).length() == 0, "reversed ROI")
+}
+
+test "EDT compact crops include sites beyond all four edges" {
+  for bits in 0..64 {
+    let m = Mask::new(3, 2)
+    for i in 0..6 { m.set(i % 3, i / 3, (bits & (1 << i)) != 0) }
+    for f in 0..2 {
+      let full = edt_sq_roi(m, f.to_byte(), 0, 0, 3, 2)
+      for i in 0..6 {
+        let crop = edt_sq_roi(m, f.to_byte(), i % 3, i / 3, i % 3 + 1, i / 3 + 1)
+        cv_check(crop[0] == full[i], "site lost")
+      }
+    }
+  }
+}
+
+test "huge ellipse spans clip to the image before allocation" {
+  let m = Mask::new(3, 3)
+  m.set(1, 1, true)
+  let full = dilate_ellipse(m, 131073, 131073)
+  cv_check(full.count() == 9 && erode_ellipse(full, 131073, 131073).count() == 9, "disk overflow")
+  cv_check(dilate_ellipse(m, 1, 2147483647).count() == 3, "vertical")
+  cv_check(erode_ellipse(m, 2147483647, 1).count() == 0, "horizontal")
+}
+
+test "empty resize produces transparent pixels without source reads" {
+  let a = codec::Image::new(0, 0)
+  cv_check(resize_lanczos(a, 3, 1).get_a(2, 0) == 0, "empty Lanczos")
+}

@@ -1,0 +1,22 @@
+import "jpeg"
+
+pub fn decode_jpeg(data : Bytes) -> Result[Image, String] {
+  let info = match jpeg::read_info(data) { Ok(v) => v; Err(_) => return Err("invalid JPEG header") }
+  if info.components != 1 && info.components != 3 { return Err("unsupported JPEG component count") }
+  let decoded = match jpeg::decode_with_recovery_status(data, jpeg::Params::default(), jpeg::Limits::default()) {
+    Ok(v) => v
+    Err(_) => return Err("invalid JPEG image")
+  }
+  let (im, recovered) = decoded
+  if recovered { return Err("incomplete JPEG image") }
+  let out = Image::new(im.width, im.height)
+  for i in 0..im.width * im.height {
+    let s = i * im.components
+    let d = i * 4
+    out.data[d] = im.data[s]
+    out.data[d+1] = im.data[if im.components == 1 { s } else { s+1 }]
+    out.data[d+2] = im.data[s+im.components-1]
+    out.data[d+3] = 255.to_byte()
+  }
+  Ok(out)
+}

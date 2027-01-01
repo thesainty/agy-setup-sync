@@ -1,0 +1,46 @@
+[package]
+name = "live2d_forge"
+version = "0.1.0"
+
+[workspace]
+members = [
+  "packages/codec",
+  "packages/host",
+  "tools/architecture",
+  "packages/cv",
+  "packages/k2d",
+  "packages/qa",
+]
+
+[workspace.dependencies]
+fs = { git = "https://github.com/AFK-surf/pion.git", rev = "075b10fa86721fb678843f6823f3f08596abb56f", subdir = "std/fs" }
+json = { git = "https://github.com/AFK-surf/pion-packages.git", rev = "c805894ae6841892e23969a03f6fa413df89697c", subdir = "packages/json" }
+png = { git = "https://github.com/AFK-surf/pion-packages.git", rev = "c805894ae6841892e23969a03f6fa413df89697c", subdir = "packages/png" }
+jpeg = { git = "https://github.com/AFK-surf/pion-packages.git", rev = "c805894ae6841892e23969a03f6fa413df89697c", subdir = "packages/jpeg" }
+webp = { git = "https://github.com/AFK-surf/pion-packages.git", rev = "c805894ae6841892e23969a03f6fa413df89697c", subdir = "packages/webp" }
+crypto = { git = "https://github.com/AFK-surf/pion-packages.git", rev = "c805894ae6841892e23969a03f6fa413df89697c", subdir = "packages/crypto" }
+base64 = { git = "https://github.com/AFK-surf/pion-packages.git", rev = "c805894ae6841892e23969a03f6fa413df89697c", subdir = "packages/base64" }
+
+[dependencies]
+fetch = { git = "https://github.com/AFK-surf/pion.git", rev = "075b10fa86721fb678843f6823f3f08596abb56f", subdir = "std/fetch" }
+http = { git = "https://github.com/AFK-surf/pion.git", rev = "075b10fa86721fb678843f6823f3f08596abb56f", subdir = "std/http" }
+proc = { git = "https://github.com/AFK-surf/pion.git", rev = "075b10fa86721fb678843f6823f3f08596abb56f", subdir = "std/proc" }
+fs = { workspace = true }
+host = { path = "packages/host" }
+codec = { path = "packages/codec" }
+cv = { path = "packages/cv" }
+k2d = { path = "packages/k2d" }
+qa = { path = "packages/qa" }
+json = { workspace = true }
+crypto = { workspace = true }
+base64 = { workspace = true }
+
+[targets]
+"src/digest_apple.pion" = ["macos"]
+"src/digest.pion" = ["windows", "linux"]
+
+[dev-dependencies]
+cmdtest = { git = "https://github.com/AFK-surf/pion.git", rev = "075b10fa86721fb678843f6823f3f08596abb56f", subdir = "std/cmdtest" }
+
+[test]
+build_bin = true

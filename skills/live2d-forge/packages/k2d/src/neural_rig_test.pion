@@ -1,0 +1,160 @@
+import "base64"
+import "json"
+
+fn nr_make_grid_b64(slices : Int, g : Int, fold_dx : Int) -> String {
+  let stride = g*g
+  let raw = Bytes::new(slices*2*stride*2)
+  if fold_dx != 0 {
+    let u = if fold_dx < 0 { fold_dx+65536 } else { fold_dx }
+    let idx = 1
+    raw[idx*2] = (u & 0xFF).to_byte()
+    raw[idx*2+1] = ((u >> 8) & 0xFF).to_byte()
+  }
+  base64::encode(raw)
+}
+
+fn nr_fixture(g : Int, fold_dx : Int) -> json::Json {
+  let g25 = nr_make_grid_b64(25,g,fold_dx)
+  let g25_ok = nr_make_grid_b64(25,g,0)
+  let g9 = nr_make_grid_b64(9,g,0)
+  jobj([
+    ("version",jint(1L)),("grid",jint(g.to_int64())),
+    ("framing",jobj([("S",jflt(0.5)),("TX",jflt(-250.0)),("TY",jflt(45.0))])),
+    ("qScale",jflt(0.03125)),("waistFade",ir_numbers([720.0,910.0])),
+    ("axisScale",jobj([
+      ("yawDeg",jflt(28.0)),("pitchDeg",jflt(22.0)),("rollDeg",jflt(20.0)),
+      ("bodyYawDeg",jflt(16.0)),("bodyLeanDeg",jflt(10.0)),
+    ])),
+    ("headBaseB64",jstr(g25)),("headFgB64",jstr(g25_ok)),
+    ("rollBaseB64",jstr(g9)),("rollFgB64",jstr(g9)),("bodyB64",jstr(g25_ok)),
+  ])
+}
+
+test "neuralRig validates schema, B64 sizes, waistFade, forbidden keys, and minDetJ >= 0.20" {
+  let ok_rig = nr_fixture(4,0)
+  let rep = match validate_neural_rig(ok_rig) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert(rep.grid == 4 && (rep.min_det_j-1.0).abs() < 1.0e-6,"identity grid has minDetJ=1")
+  let mild = nr_fixture(4,-2048)
+  let rep_mild = match validate_neural_rig(mild) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert((rep_mild.min_det_j-0.5).abs() < 1.0e-6,"mild compression detJ=0.5 passes")
+  let folded = nr_fixture(4,-3584)
+  let p_fold = match parse_neural_rig(folded) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert(p_fold.min_det_j < 0.20 && p_fold.min_det_j > 0.10,"measures low detJ")
+  debug_assert(validate_neural_rig(folded).is_err(),"rejects detJ < 0.20")
+  let flipped = nr_fixture(4,-5000)
+  debug_assert(validate_neural_rig(flipped).is_err(),"rejects inverted triangle")
+  let bad_wf = surface_field(ok_rig,"waistFade",ir_numbers([910.0,720.0])).unwrap_or(ok_rig)
+  debug_assert(validate_neural_rig(bad_wf).is_err(),"rejects inverted waistFade")
+  let bad_len = surface_field(ok_rig,"rollBaseB64",jstr("AAAA")).unwrap_or(ok_rig)
+  debug_assert(validate_neural_rig(bad_len).is_err(),"rejects wrong B64 byte length")
+  let bad_key = surface_field(ok_rig,"off",jint(0L)).unwrap_or(ok_rig)
+  debug_assert(validate_neural_rig(bad_key).is_err(),"rejects forbidden off key")
+  let bad_s = surface_field(ok_rig,"framing",jobj([("S",jflt(0.0)),("TX",jflt(0.0)),("TY",jflt(0.0))])).unwrap_or(ok_rig)
+  debug_assert(validate_neural_rig(bad_s).is_err(),"rejects non-positive framing.S")
+}
+
+test "inject_neural_rig injects stage.neuralRig into K2D2 without altering payload bytes" {
+  let raw_k1 = "{'size':[64,96],'curves':{'face':{'cx':32,'y0':3,'R':[2,3,2]}},'waistY':64,"+
+  "'layers':[{'id':0,'name':'cloth','x':0,'y':0,'w':32,'h':48,'off':0,'len':4,'ir':{'domain':'fabric','attach':{'frame':'body','mode':'fitted'}}}]}"
+  let k1 = build_k2d_bytes(json::parse(raw_k1.replace("'","\"")).unwrap_or(json::Json::null()),["abcd".to_bytes()]).unwrap_or(Bytes::new(0))
+  let k2 = match build_k2d2_from_k2d1(k1) { Ok(b) => b; Err(e) => panic(e) }
+  let (_,base0) = match parse_k2d_any_header(k2) { Ok(v) => v; Err(e) => panic(e) }
+  let rig = nr_fixture(4,0)
+  let out = match inject_neural_rig(k2,rig) { Ok(b) => b; Err(e) => panic(e) }
+  let (doc,base1) = match parse_k2d_any_header(out) { Ok(v) => v; Err(e) => panic(e) }
+  let pay0 = k2.slice(base0,k2.length())
+  let pay1 = out.slice(base1,out.length())
+  debug_assert(pay0.length() == pay1.length(),"payload length preserved")
+  for i in 0..pay0.length() { debug_assert(pay0[i] == pay1[i],"payload byte identical") }
+  let nr = sk_get(sk_get(doc,"stage"),"neuralRig")
+  debug_assert(validate_neural_rig(nr).is_ok(),"injected neuralRig valid")
+  debug_assert(inject_neural_rig(k1,rig).is_err(),"rejects K2D1 input")
+  debug_assert(inject_neural_rig(k2,nr_fixture(4,-5000)).is_err(),"rejects folded rig on inject")
+}
+
+test "neuralRig supports optional headBox scaling and paired headBackB64/rollBackB64 planes" {
+  let base_rig = nr_fixture(4,-1792)
+  let rep_full = match validate_neural_rig(base_rig) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert((rep_full.head_box_side-512.0).abs() < 1.0e-6 && rep_full.head_back_min_det.is_none(),"default full-viewport headBox and omitted back planes")
+  debug_assert((rep_full.min_det_j-0.5625).abs() < 1.0e-4,"passes at full h=128")
+  let tight_fail = surface_field(base_rig,"headBox",ir_numbers([128.0,32.0,256.0])).unwrap_or(base_rig)
+  let p_tight = match parse_neural_rig(tight_fail) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert((p_tight.head_box_side-256.0).abs() < 1.0e-6 && (p_tight.min_det_j-0.125).abs() < 1.0e-4,"uses h=headBox[2]/G for head planes")
+  debug_assert(validate_neural_rig(tight_fail).is_err(),"rejects detJ < 0.20 under local headBox spacing")
+  let g25_back_ok = nr_make_grid_b64(25,4,-1792)
+  let g9_back_ok = nr_make_grid_b64(9,4,0)
+  let mut tri = surface_field(nr_fixture(4,0),"headBox",ir_numbers([128.0,32.0,256.0])).unwrap_or(base_rig)
+  tri = surface_field(tri,"headBackB64",jstr(g25_back_ok)).unwrap_or(tri)
+  debug_assert(validate_neural_rig(tri).is_err(),"rejects unpaired headBackB64 without rollBackB64")
+  let only_rb = surface_field(nr_fixture(4,0),"rollBackB64",jstr(g9_back_ok)).unwrap_or(base_rig)
+  debug_assert(validate_neural_rig(only_rb).is_err(),"rejects unpaired rollBackB64 without headBackB64")
+  tri = surface_field(tri,"rollBackB64",jstr(g9_back_ok)).unwrap_or(tri)
+  let rep_tri = match validate_neural_rig(tri) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert((rep_tri.head_box_side-256.0).abs() < 1.0e-6,"records headBox side")
+  debug_assert((rep_tri.head_back_min_det.unwrap_or(0.0)-0.5625).abs() < 1.0e-4 && (rep_tri.roll_back_min_det.unwrap_or(0.0)-1.0).abs() < 1.0e-6,"back planes use full 512/G spacing")
+  let folded_back = surface_field(tri,"headBackB64",jstr(nr_make_grid_b64(25,4,-3584))).unwrap_or(tri)
+  debug_assert(validate_neural_rig(folded_back).is_err(),"rejects folded headBackB64")
+  for bad_box in [ir_numbers([0.0,0.0,0.0]),ir_numbers([0.0,0.0,513.0]),ir_numbers([-1.0,0.0,256.0]),ir_numbers([300.0,0.0,256.0]),ir_numbers([0.0,300.0,256.0]),ir_numbers([0.0,0.0])] {
+    let b = surface_field(nr_fixture(4,0),"headBox",bad_box).unwrap_or(base_rig)
+    debug_assert(validate_neural_rig(b).is_err(),"rejects invalid headBox")
+  }
+  let raw_k1 = "{'size':[64,96],'curves':{'face':{'cx':32,'y0':3,'R':[2,3,2]}},'waistY':64,"+
+  "'layers':[{'id':0,'name':'cloth','x':0,'y':0,'w':32,'h':48,'off':0,'len':4,'ir':{'domain':'fabric','attach':{'frame':'body','mode':'fitted'}}}]}"
+  let k1 = build_k2d_bytes(json::parse(raw_k1.replace("'","\"")).unwrap_or(json::Json::null()),["abcd".to_bytes()]).unwrap_or(Bytes::new(0))
+  let k2 = match build_k2d2_from_k2d1(k1) { Ok(b) => b; Err(e) => panic(e) }
+  let out = match inject_neural_rig(k2,tri) { Ok(b) => b; Err(e) => panic(e) }
+  let (doc,_) = match parse_k2d_any_header(out) { Ok(v) => v; Err(e) => panic(e) }
+  let nr = sk_get(sk_get(doc,"stage"),"neuralRig")
+  debug_assert(nr.get("headBox").is_some() && nr.get("headBackB64").is_some() && nr.get("rollBackB64").is_some(),"inject preserves optional headBox and back planes")
+}
+
+test "neuralRig validates optional poseLimits bounds, defaults cornerPower, and supports 0s patch" {
+  let base_rig = nr_fixture(4,0)
+  let rep0 = match validate_neural_rig(base_rig) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert(rep0.pose_limits.is_none(),"omitted poseLimits stays compatible")
+  let pl_no_cp = jobj([
+    ("yawMin",jflt(-16.0)),("yawMax",jflt(26.0)),
+    ("pitchMin",jflt(-15.5)),("pitchMax",jflt(20.0)),
+    ("rollMin",jflt(-9.0)),("rollMax",jflt(9.0)),
+  ])
+  let with_pl = surface_field(base_rig,"poseLimits",pl_no_cp).unwrap_or(base_rig)
+  let rep1 = match validate_neural_rig(with_pl) { Ok(r) => r; Err(e) => panic(e) }
+  let norm = rep1.pose_limits.unwrap_or(json::Json::null())
+  debug_assert(norm.get_f64("yawMin") == Some(-16.0) && norm.get_f64("yawMax") == Some(26.0) && norm.get_f64("cornerPower") == Some(2.0),"normalizes default cornerPower")
+  let with_cp = surface_field(pl_no_cp,"cornerPower",jflt(4.5)).unwrap_or(pl_no_cp)
+  let rep_cp = match validate_neural_rig(surface_field(base_rig,"poseLimits",with_cp).unwrap_or(base_rig)) { Ok(r) => r; Err(e) => panic(e) }
+  debug_assert(rep_cp.pose_limits.unwrap_or(json::Json::null()).get_f64("cornerPower") == Some(4.5),"accepts cornerPower in [2,8]")
+  let bad_cases = [
+    surface_field(pl_no_cp,"yawMin",jflt(-29.0)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"yawMax",jflt(28.5)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"pitchMin",jflt(-23.0)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"rollMax",jflt(21.0)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"yawMin",jflt(1.0)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"yawMax",jflt(-1.0)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"pitchMax",jflt(-0.5)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"rollMin",jflt(0.5)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"cornerPower",jflt(1.9)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"cornerPower",jflt(8.1)).unwrap_or(pl_no_cp),
+    surface_field(pl_no_cp,"extra",jflt(1.0)).unwrap_or(pl_no_cp),
+    jobj([("yawMin",jflt(-10.0)),("yawMax",jflt(10.0))]),
+  ]
+  for bad in bad_cases {
+    let r = surface_field(base_rig,"poseLimits",bad).unwrap_or(base_rig)
+    debug_assert(validate_neural_rig(r).is_err(),"rejects invalid poseLimits")
+  }
+  let raw_k1 = "{'size':[64,96],'curves':{'face':{'cx':32,'y0':3,'R':[2,3,2]}},'waistY':64,"+
+  "'layers':[{'id':0,'name':'cloth','x':0,'y':0,'w':32,'h':48,'off':0,'len':4,'ir':{'domain':'fabric','attach':{'frame':'body','mode':'fitted'}}}]}"
+  let k1 = build_k2d_bytes(json::parse(raw_k1.replace("'","\"")).unwrap_or(json::Json::null()),["abcd".to_bytes()]).unwrap_or(Bytes::new(0))
+  let k2 = match build_k2d2_from_k2d1(k1) { Ok(b) => b; Err(e) => panic(e) }
+  debug_assert(patch_neural_rig(k2,None,Some(pl_no_cp)).is_err(),"rejects 0s poseLimits patch without neuralRig")
+  let with_nr = match inject_neural_rig(k2,base_rig) { Ok(b) => b; Err(e) => panic(e) }
+  let (_,base0) = match parse_k2d_any_header(with_nr) { Ok(v) => v; Err(e) => panic(e) }
+  let patched = match patch_neural_rig(with_nr,None,Some(jobj([("poseLimits",with_cp)]))) { Ok(b) => b; Err(e) => panic(e) }
+  let (doc,base1) = match parse_k2d_any_header(patched) { Ok(v) => v; Err(e) => panic(e) }
+  let pay0 = with_nr.slice(base0,with_nr.length())
+  let pay1 = patched.slice(base1,patched.length())
+  debug_assert(pay0.length() == pay1.length(),"0s patch preserves payload length")
+  for i in 0..pay0.length() { debug_assert(pay0[i] == pay1[i],"0s patch preserves payload bytes") }
+  let patched_pl = sk_get(sk_get(sk_get(doc,"stage"),"neuralRig"),"poseLimits")
+  debug_assert(patched_pl.get_f64("yawMin") == Some(-16.0) && patched_pl.get_f64("cornerPower") == Some(4.5),"0s patch wrote wrapped poseLimits")
+}

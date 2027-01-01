@@ -1,0 +1,96 @@
+import "host"
+import "fs"
+import "toml"
+
+test "native allowances bind both names and require a call" {
+  let allow = ["example.pion wrap c_wrap"]
+  let decl = "extern \"C\" fn wrap() -> Int = \"c_wrap\""
+  let caller = "\nfn main() -> Int { wrap() }"
+  debug_assert(native_declarations("example.pion",decl+caller,allow,[]).is_ok(),"approved")
+  debug_assert(native_declarations("example.pion",decl,allow,[]).is_err(),"zombie")
+  debug_assert(native_declarations("example.pion",decl.replace("c_wrap","other")+caller,allow,[]).is_err(),"different native symbol")
+  debug_assert(native_declarations("other.pion",decl+caller,allow,[]).is_err(),"different file")
+  debug_assert(native_declarations("other.pion","// "+decl+"\nlet s = \"extern\"",[],[]).is_ok(),"comments and strings")
+}
+
+test "inline stage accounting includes multiple and single-line script bodies" {
+  let html = "<script src='x'></script>\n<SCRIPT type='module'>\r\none\r\ntwo\r\n</SCRIPT>\n<script>three</script>"
+  debug_assert(inline_lines(html).unwrap_or(-1) == 3,"physical JS lines")
+}
+
+test "manifest dependency paths resolve against their declaring package and stay in the checkout" (world : World) {
+  let dir = match host::new_temp_dir(world,"manifest_test") { Ok(v) => v; Err(e) => panic(e) }
+  let root = match fs::canonicalize(world,dir+"/.") { Ok(v) => v.replace("\\","/"); Err(e) => panic(e.to_string()) }
+  let _ = fs_mkdir_p(world,dir+"/a")
+  let _ = fs_mkdir_p(world,dir+"/b")
+  let check = fn(path : String) -> Bool {
+    let doc = match toml::parse("[dependencies.b]\npath = '"+path+"'") { Ok(v) => v; Err(e) => panic(e.message) }
+    manifest_paths(world,root,dir+"/a",doc,[]).is_ok()
+  }
+  debug_assert(check("../b") && !check("../.."),"allow siblings and reject escape")
+  debug_assert(host::remove_tree(world,dir),"cleanup")
+}
+
+test "new modules share the source ceiling and large files can only shrink" {
+  debug_assert(line_count("") == 0 && line_count("a\nb") == 2 && line_count("a\nb\n") == 2,"line endings")
+  for file in ["new.mjs","a.js","b.pion","c.css"] {
+    debug_assert(source_file(file) && check_size(file,1000,0).is_ok(),"allowed")
+    debug_assert(check_size(file,1001,0).is_err(),"new oversized file")
+    debug_assert(check_size(file,1100,1100).is_ok() && check_size(file,1099,1100).is_ok(),"ratchet")
+    debug_assert(check_size(file,1101,1100).is_err(),"one more line")
+  }
+}
+
+test "stage graph resolves relative imports and rejects back edges" {
+  let a = "stage/sub/a.js"; let b = "stage/b.mjs"
+  let deps : Map[String,Array[String]] = Map::new()
+  deps.set(a,stage_imports(a,"import { x }\n from '.././b.mjs';"))
+  let fake = "/* import a from './sub/a.js' */\n// import './sub/a.js'\nconst s = \"import './sub/a.js'\"; import('./sub/a.js')"
+  deps.set(b,stage_imports(b,fake))
+  debug_assert(deps.get(b).unwrap_or([]).length() == 0 && visit(a,deps,Map::new()).is_ok(),"no static back edge")
+  deps.set(b,stage_imports(b,"import a from './sub/a.js';"))
+  debug_assert(visit(a,deps,Map::new()).is_err(),"cycle")
+}
+
+test "tracked text rejects local paths and credential patterns" {
+  for s in ["/"+"Users/"+"user/file","C:"+"\\Users\\"+"user","still"+"fail","still"+".fail","hisen"+"xpress","gh"+"p_"+"01234567890123456789"] {
+    debug_assert(private_text(s),"privacy")
+  }
+  debug_assert(!private_text("mask-image") && !text_file("asset.PNG") && text_file("config.json"),"ordinary content")
+}
+
+test "import maps contribute no executable lines" {
+  let html = "<script type=\"importmap\">\n{\"imports\":{}}\n</script><script type=\"module\" src=\"./main.js\"></script>"
+  debug_assert(inline_lines(html).unwrap_or(-1) == 0,"import map")
+  debug_assert(inline_lines("<script data-type=\"importmap\">run()</script>").unwrap_or(-1) == 1,"executable")
+}
+
+test "production token ratchet enforces explicit budget, filters scope, and ignores comments and whitespace" {
+  for p in ["src/a.pion","packages/k2d/src/b.pion","packages/qa/src/c.pion","packages/cv/src/d.pion","stage/e.js","stage/f.mjs","stage/g.css"] {
+    debug_assert(is_prod_source(p),"prod: "+p)
+  }
+  for p in ["src/a_test.pion","packages/k2d/src/b_test.pion","packages/k2d/testdata/x.pion","stage/testdata/y.js","scripts/s.mjs","tools/architecture/src/check.pion","README.md","stage/manifest.json"] {
+    debug_assert(!is_prod_source(p),"non-prod: "+p)
+  }
+  debug_assert(token_bucket("src/a.pion") == "src" && token_bucket("packages/qa/src/a.pion") == "qa","src/qa")
+  debug_assert(token_bucket("packages/k2d/src/a.pion") == "k2d" && token_bucket("stage/a.js") == "stage" && token_bucket("packages/cv/src/a.pion") == "other","buckets")
+  debug_assert(is_test_source("src/a_test.pion") && is_test_source("scripts/stage.test.mjs") && !is_test_source("src/a.pion"),"tests")
+  let base = "fn f(x : Int) -> Int { x + 1 }"
+  let commented = "// note\nfn f(\n  x : Int,\n) -> Int {\n  // inner\n  x + 1\n}\n"
+  let n_base = token_count("src/a.pion",base)
+  debug_assert(token_count("src/a.pion","// note\nfn f(\n  x : Int\n) -> Int {\n  x + 1\n}\n") == n_base,"pion comments/newlines")
+  debug_assert(token_count("stage/a.js","const x = 1;") == token_count("stage/a.js","/* block */\nconst   x = 1; // tail\n"),"js comments/newlines")
+  debug_assert(token_count("src/a.pion",commented) == n_base+1,"extra token counted")
+  debug_assert(parse_budget("347062\n").unwrap_or(-1) == 347062 && parse_budget("100").unwrap_or(-1) == 100,"valid budget")
+  for bad in [""," \n","0\n","-5\n","+10\n","10a\n","100\n200\n"] {
+    debug_assert(parse_budget(bad).is_err(),"invalid budget: "+bad)
+  }
+  debug_assert(check_prod_tokens(100,100,100).is_ok() && check_prod_tokens(99,100,100).is_ok() && check_prod_tokens(105,100,105).is_ok(),"within budget")
+  let over = check_prod_tokens(101,100,100)
+  debug_assert(over.is_err(),"reject over budget")
+  match over {
+    Err(msg) => debug_assert(msg.contains("101") && msg.contains("100") && msg.contains("+1"),"error details")
+    Ok(_) => debug_assert(false,"unreachable")
+  }
+  debug_assert(check_prod_tokens(100,100,0).is_err() && check_prod_tokens(100,100,-1).is_err(),"reject non-positive budget")
+}

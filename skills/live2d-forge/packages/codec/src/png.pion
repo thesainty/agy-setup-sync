@@ -1,0 +1,29 @@
+import "png"
+
+pub fn decode_png(data : Bytes) -> Result[Image, String] {
+  match png::decode(data) {
+    Ok(image) => Image::from_bytes(image.width, image.height, image.rgba)
+    Err(e) => Err(e.to_string())
+  }
+}
+
+fn rgba_png(w : Int, h : Int, pixels : Bytes, level : Int, filter : png::FilterStrategy) -> Result[Bytes, String] {
+  if !valid_rgba_size(w, h) || w * 4 >= 2147483647 / h { return Err("invalid PNG rows") }
+  let options = png::EncodeOptions::{ compression_level: level, filter: filter }
+  match png::encode_rgba_with_options(w, h, pixels, options) {
+    Ok(b) => Ok(b)
+    Err(e) => Err(e.to_string())
+  }
+}
+
+pub fn encode_png(img : Image) -> Result[Bytes, String] {
+  rgba_png(img.width, img.height, img.to_bytes(), 6, png::FilterStrategy::Paeth)
+}
+
+pub fn encode_png_fast(img : Image) -> Result[Bytes, String] {
+  rgba_png(img.width, img.height, img.to_bytes(), 0, png::FilterStrategy::NoneFilter)
+}
+
+pub fn encode_png_rows(w : Int, h : Int, pixels : ImmBytes) -> Result[Bytes, String] {
+  rgba_png(w, h, pixels.to_bytes(), 0, png::FilterStrategy::NoneFilter)
+}

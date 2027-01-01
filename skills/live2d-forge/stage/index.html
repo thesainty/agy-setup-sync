@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live2D Forge · 实时 WebGPU 互动舞台</title>
+<meta name="description" content="Real-time WebGPU Live2D stage with single-pass Clean WebGPU optics, 7 styles, and 2.5D PBR relighting, interactive lantern, hair/ribbon physics, and voice lip-sync in the browser.">
+<link rel="canonical" href="https://live2d-forge.pages.dev/stage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Live2D Forge">
+<meta property="og:url" content="https://live2d-forge.pages.dev/stage/">
+<meta property="og:title" content="Live2D Forge · Real-Time WebGPU Interactive Stage">
+<meta property="og:description" content="Try dragging the 3D lantern and moods live in WebGPU — 49-layer, 21-bone K2D2 bundle generated from a single illustration.">
+<meta property="og:image" content="https://live2d-forge.pages.dev/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Live2D Forge · Real-Time WebGPU Interactive Stage">
+<meta name="twitter:description" content="Try dragging the 3D lantern and moods live in WebGPU — 49-layer, 21-bone K2D2 bundle generated from a single illustration.">
+<meta name="twitter:image" content="https://live2d-forge.pages.dev/assets/og.jpg">
+<meta name="theme-color" content="#0d0e13">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./stage.css">
+</head>
+<body>
+<div id="app">
+  <div class="atmosphere"></div>
+  <header class="topbar">
+    <div class="tb-left">
+      <a class="btn-back-wf" id="btn-back-wf" href="../" title="返回工作流介绍页"><span class="bk-arrow" aria-hidden="true">←</span><span class="bk-mark">LIVE2D FORGE</span></a>
+      <nav id="char-tabs"></nav>
+    </div>
+    <div class="tb-right">
+      <button class="btn" id="btn-lang" title="Switch language">EN</button>
+    </div>
+  </header>
+
+  <div id="stage-wrap">
+    <canvas id="stage"></canvas>
+    <canvas id="motes"></canvas>
+    <div id="stage-loader" role="status" aria-live="polite">
+      <div class="loader-card">
+        <div class="loader-cap">LIVE2D FORGE · WEBGPU STAGE</div>
+        <div class="loader-title" id="loader-title">正在唤醒 Live2D 角色…</div>
+        <div class="loader-meter">
+          <div class="loader-bar indet" id="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+          <span class="loader-pct" id="loader-pct">··</span>
+        </div>
+        <div class="loader-sub" id="loader-sub">准备 WebGPU 与物理引擎</div>
+      </div>
+    </div>
+    <div id="error" role="alert"></div>
+    <div id="drop-hint" hidden>
+      <div class="drop-card">
+        <div class="drop-title" id="drop-title">松开载入本地 .k2d 模型</div>
+        <div class="drop-sub" id="drop-sub">纯浏览器本地解码，不会上传</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dock">
+    <div id="subtitle"><div class="sub-speaker"></div><div class="sub-line"></div></div>
+    <div id="live-drawer">
+      <div class="live-head">
+        <div class="live-title"><span class="live-dot" id="live-dot"></span><span class="live-cap">LIVE</span><span id="live-title-txt">实时语音对话 · 共振峰口型桥</span></div>
+        <button class="btn btn-quiet" id="btn-live-close">收起</button>
+      </div>
+      <div class="live-row" id="live-provider-row">
+        <label id="lbl-live-provider" for="live-provider">通道</label>
+        <select class="sel live-inp" id="live-provider">
+          <option value="gemini">Google Gemini Live · WebSocket</option>
+          <option value="openai">OpenAI GPT Realtime · WebRTC</option>
+          <option value="mic">本地麦克风直驱 · 免 Key</option>
+        </select>
+      </div>
+      <div class="live-row" id="live-model-row">
+        <label id="lbl-live-model" for="live-model">模型</label>
+        <input class="live-inp" id="live-model" value="models/gemini-4-live" spellcheck="false">
+      </div>
+      <div class="live-row" id="live-voice-row">
+        <label id="lbl-live-voice" for="live-voice">声线</label>
+        <select class="sel live-inp" id="live-voice">
+          <option value="shimmer">shimmer (柔和女声)</option>
+          <option value="coral">coral (温暖灵动)</option>
+          <option value="sage">sage (沉静知性)</option>
+          <option value="alloy">alloy (中性清澈)</option>
+        </select>
+      </div>
+      <div class="live-row" id="live-key-row">
+        <label for="live-key">API Key</label>
+        <input class="live-inp" id="live-key" type="password" placeholder="AIza... 或 sk-... (仅存本机浏览器会话)" autocomplete="off">
+      </div>
+      <div class="live-row live-mic">
+        <label class="ctrl"><input id="chk-live-mic" type="checkbox" checked> <span id="lbl-live-mic">开启麦克风对讲</span></label>
+      </div>
+      <div class="live-row live-actions">
+        <button class="btn btn-live btn-solid" id="btn-live-connect">连接实时对话</button>
+        <button class="btn" id="btn-live-demo" title="无需麦克风与 API Key，直接合成 A-I-U-E-O 共振峰音频驱动实时口型">试听共振峰</button>
+      </div>
+      <div class="live-row" id="live-text-row">
+        <input class="live-inp" id="live-text-inp" placeholder="连接后也可打字发送，角色实时语音回答…">
+        <button class="btn" id="btn-live-send">发送</button>
+      </div>
+      <div class="live-meters" id="live-meters">
+        <div class="v-bar-col"><div class="v-bar-track"><div class="v-bar-fill" id="vb-A"></div></div><span>A</span></div>
+        <div class="v-bar-col"><div class="v-bar-track"><div class="v-bar-fill" id="vb-I"></div></div><span>I</span></div>
+        <div class="v-bar-col"><div class="v-bar-track"><div class="v-bar-fill" id="vb-U"></div></div><span>U</span></div>
+        <div class="v-bar-col"><div class="v-bar-track"><div class="v-bar-fill" id="vb-E"></div></div><span>E</span></div>
+        <div class="v-bar-col"><div class="v-bar-track"><div class="v-bar-fill" id="vb-O"></div></div><span>O</span></div>
+      </div>
+      <div class="live-note" id="live-state-note">就绪：可点「试听共振峰」或选「本地麦克风」免 Key 体验；填 Key 即可与当前角色全双工语音对话。</div>
+    </div>
+    <div id="more-drawer">
+      <div class="more-row">
+        <span class="more-lbl" id="lbl-rt">实时</span>
+        <div class="more-ctl">
+          <button class="btn btn-live btn-dot" id="btn-live-toggle" aria-expanded="false" title="打开 Live 实时语音对话面板">语音对话</button>
+          <button class="btn btn-dot" id="btn-face" title="摄像头让她看着你：跟随你的位置、转头、眨眼和张嘴。首次约 13MB 模型，点了才下载，视频只在本机处理">面部捕捉</button>
+          <button class="btn btn-dot" id="btn-gyro" hidden title="手机倾斜时角色跟着看向你，像隔着一扇窗">陀螺仪</button>
+        </div>
+      </div>
+      <div class="more-row">
+        <span class="more-lbl" id="lbl-act">交互</span>
+        <div class="more-ctl">
+          <button class="btn" id="btn-reset">重置视角</button>
+          <button class="btn" id="btn-nod">点头</button>
+          <button class="btn" id="btn-tilt">歪头</button>
+          <button class="btn" id="btn-blink">眨眼</button>
+        </div>
+      </div>
+      <div class="more-row">
+        <span class="more-lbl" id="lbl-layer">分层</span>
+        <div class="more-ctl" id="layer-ctl"></div>
+      </div>
+      <div class="more-row">
+        <span class="more-lbl" id="lbl-debug">调试</span>
+        <div class="more-ctl">
+          <button class="btn" id="btn-debug-rig" title="显示 21 骨骨架、4 节发丝行波链、3D 球颅枢轴、双杯钢圈与饰品支点">骨骼线</button>
+          <button class="btn" id="btn-advanced" aria-expanded="false" title="展开高级调试与直播控制台（表情、光学、物理、姿态、本地 .k2d 与 OBS）">高级控制台</button>
+          <label class="ctrl"><input id="chk-adv" type="checkbox" checked> <span id="lbl-adv">物理</span></label>
+          <label class="ctrl ctrl-range"><span id="lbl-mouth">口型</span> <input id="mouth" type="range" min="0" max="1" step="0.01" value="0"></label>
+        </div>
+      </div>
+      <div class="more-row">
+        <span class="more-lbl" id="lbl-export">导出</span>
+        <div class="more-ctl">
+          <a class="btn btn-link" id="model-dl" href="#" download>下载 .k2d 模型</a>
+          <span id="status">载入中…</span>
+        </div>
+      </div>
+    </div>
+    <div class="dock-bar">
+      <div class="dock-grp">
+        <button class="btn btn-relight" id="btn-relight" aria-expanded="false" title="挑选环境、画风与氛围">场景</button>
+      </div>
+      <div class="dock-grp" id="grp-voice">
+        <span class="dock-lbl" id="lbl-voice">配音</span>
+        <button class="btn" id="btn-voice" title="播放中文配音台词">中文</button>
+        <button class="btn" id="btn-voice-en" title="播放英文配音台词">英文</button>
+      </div>
+      <div class="dock-grp">
+        <button class="btn btn-chev" id="btn-more-toggle" aria-expanded="false">更多</button>
+      </div>
+    </div>
+    <div class="dock-foot">
+      <div id="char-credit"></div>
+    </div>
+  </footer>
+</div>
+
+<div id="face-pip"><video playsinline muted></video><span id="face-pip-st">面捕启动中…</span></div>
+<script type="module" src="./modules/stage_app.js"></script>
+</body>
+</html>

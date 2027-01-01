@@ -1,21 +1,39 @@
 # Synced Conversations Index
 
-Updated: 2026-12-30 10:44 (122 conversations across PCs)
+Updated: 2027-01-01 18:13 (140 conversations across PCs)
 
 | Last Updated | Topic | Turns | ID |
 | :--- | :--- | :---: | :--- |
+| 2027-01-01 | [help me create an app, i would like do have a dashboard on all my work...](./2027-01-01-8f02fa09.md) | 61 | `8f02fa09` |
+| 2026-12-31 | [Conversation d729ef43](./2026-12-31-d729ef43.md) | 0 | `d729ef43` |
+| 2026-12-31 | [Conversation 8d12fbf6](./2026-12-31-8d12fbf6.md) | 0 | `8d12fbf6` |
+| 2026-12-31 | [Conversation 773260ba](./2026-12-31-773260ba.md) | 0 | `773260ba` |
+| 2026-12-31 | [i would like to create a website hosting on netlify, on github too. th...](./2026-12-31-2e78dc1f.md) | 184 | `2e78dc1f` |
+| 2026-12-30 | [Conversation fe0c2d19](./2026-12-30-fe0c2d19.md) | 0 | `fe0c2d19` |
 | 2026-12-30 | [Conversation f7d61a92](./2026-12-30-f7d61a92.md) | 0 | `f7d61a92` |
 | 2026-12-30 | [Conversation f474a1ef](./2026-12-30-f474a1ef.md) | 0 | `f474a1ef` |
-| 2026-12-30 | [Tell us about the project's reach and impact: e.g. download numbers, G...](./2026-12-30-ecd37f53.md) | 20 | `ecd37f53` |
+| 2026-12-30 | [Conversation f3359892](./2026-12-30-f3359892.md) | 0 | `f3359892` |
+| 2026-12-30 | [Tell us about the project's reach and impact: e.g. download numbers, G...](./2026-12-30-ecd37f53.md) | 21 | `ecd37f53` |
+| 2026-12-30 | [Conversation e8305a54](./2026-12-30-e8305a54.md) | 0 | `e8305a54` |
+| 2026-12-30 | [Conversation de548c22](./2026-12-30-de548c22.md) | 0 | `de548c22` |
+| 2026-12-30 | [Conversation d49a38f0](./2026-12-30-d49a38f0.md) | 0 | `d49a38f0` |
 | 2026-12-30 | [Conversation d1b2c94e](./2026-12-30-d1b2c94e.md) | 0 | `d1b2c94e` |
 | 2026-12-30 | [can you check this and fix](./2026-12-30-b818c6c3.md) | 1 | `b818c6c3` |
 | 2026-12-30 | [Conversation b722613b](./2026-12-30-b722613b.md) | 0 | `b722613b` |
 | 2026-12-30 | [Conversation a06c9006](./2026-12-30-a06c9006.md) | 0 | `a06c9006` |
+| 2026-12-30 | [set up OmniRoute](./2026-12-30-99a5b6f2.md) | 1 | `99a5b6f2` |
 | 2026-12-30 | [Conversation 91000df1](./2026-12-30-91000df1.md) | 0 | `91000df1` |
+| 2026-12-30 | [Conversation 7a81129b](./2026-12-30-7a81129b.md) | 0 | `7a81129b` |
 | 2026-12-30 | [Conversation 6592f6a4](./2026-12-30-6592f6a4.md) | 0 | `6592f6a4` |
+| 2026-12-30 | [Conversation 624cd351](./2026-12-30-624cd351.md) | 0 | `624cd351` |
+| 2026-12-30 | [Conversation 5b0191c0](./2026-12-30-5b0191c0.md) | 0 | `5b0191c0` |
 | 2026-12-30 | [Conversation 59706bf2](./2026-12-30-59706bf2.md) | 0 | `59706bf2` |
+| 2026-12-30 | [Conversation 400593d4](./2026-12-30-400593d4.md) | 0 | `400593d4` |
 | 2026-12-30 | [Conversation 3d51950a](./2026-12-30-3d51950a.md) | 0 | `3d51950a` |
 | 2026-12-30 | [Conversation 180eaf51](./2026-12-30-180eaf51.md) | 0 | `180eaf51` |
+| 2026-12-30 | [Hey Agy, read handy-play/PROJECT_HANDOFF.md and let's continue working...](./2026-12-30-0be3599a.md) | 24 | `0be3599a` |
+| 2026-12-30 | [Conversation 08ddc02f](./2026-12-30-08ddc02f.md) | 0 | `08ddc02f` |
+| 2026-12-30 | [Conversation 088402f2](./2026-12-30-088402f2.md) | 0 | `088402f2` |
 | 2026-12-29 | [install threejs-skills](./2026-12-29-d44c5e30.md) | 12 | `d44c5e30` |
 | 2026-12-29 | [install hyperframes, ffmpeg, whisper and edge tts](./2026-12-29-b6906e22.md) | 3 | `b6906e22` |
 | 2026-12-29 | [push everything to github including conversations and skills](./2026-12-29-9cf00262.md) | 3 | `9cf00262` |

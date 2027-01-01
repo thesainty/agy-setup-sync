@@ -1,0 +1,288 @@
+import "crypto"
+import "json"
+
+fn write_u32_le(sb : StringBuilder, v : Int) -> Unit {
+  sb.write_byte((v & 0xFF).to_byte())
+  sb.write_byte(((v >> 8) & 0xFF).to_byte())
+  sb.write_byte(((v >> 16) & 0xFF).to_byte())
+  sb.write_byte(((v >> 24) & 0xFF).to_byte())
+}
+
+fn read_u32_le(b : Bytes, off : Int) -> Int {
+  b[off].to_int() |
+  (b[off + 1].to_int() << 8) |
+  (b[off + 2].to_int() << 16) |
+  (b[off + 3].to_int() << 24)
+}
+
+pub fn build_k2d_bytes(
+  model : json::Json,
+  layer_chunks : Array[Bytes],
+) -> Result[Bytes, String] {
+  if model.get("skeleton").is_some() || model.get_str("magic") == Some("K2D2") {
+    return Err("cannot write K2D2 metadata as K2D1")
+  }
+  encode_bundle("K2D1", model, layer_chunks)
+}
+
+fn encode_bundle(magic : String, model : json::Json, layer_chunks : Array[Bytes]) -> Result[Bytes, String] {
+  let json_str = match json::stringify(model) {
+    Ok(v) => v
+    Err(e) => return Err("json stringify failed: " + e.message)
+  }
+  let json_bytes = json_str.to_bytes()
+  let mut total_chunks = 0
+  for i in 0..layer_chunks.length() {
+    if layer_chunks[i].length() > 2147483647 - 8 - json_bytes.length() - total_chunks {
+      return Err("K2D payload too large")
+    }
+    total_chunks = total_chunks + layer_chunks[i].length()
+  }
+  let out = StringBuilder::with_capacity(8 + json_bytes.length() + total_chunks)
+  out.write_string(magic)
+  write_u32_le(out, json_bytes.length())
+  out.write_bytes(json_bytes)
+  for j in 0..layer_chunks.length() {
+    out.write_bytes(layer_chunks[j])
+  }
+  Ok(out.take_bytes())
+}
+
+pub fn skeleton_slice_alias(index : Int) -> String {
+  "s" + index.to_string()
+}
+
+fn header_keys_ok(value : json::Json) -> Bool {
+  match value {
+    json::Json::Object(obj) => {
+      if obj.len() > 10000 { return false }
+      for entry in obj.entries() {
+        let (_, child) = entry
+        if !header_keys_ok(child) { return false }
+      }
+    }
+    json::Json::Array(items) => {
+      for child in items { if !header_keys_ok(child) { return false } }
+    }
+    _ => ()
+  }
+  true
+}
+
+fn parse_header_json(raw : Bytes) -> Result[json::Json, String] {
+  let limits = json::JsonLimits::{
+    max_bytes: 4194304, max_depth: 64, max_string_bytes: 1048576,
+    max_elements: 200000, duplicate_keys: json::DuplicateKeyPolicy::Reject,
+  }
+  match json::parse_bytes_with_limits(raw, limits) {
+    Err(_) => Err("invalid header JSON")
+    Ok(doc) => if header_keys_ok(doc) { Ok(doc) } else { Err("too many header object keys") }
+  }
+}
+
+fn check_metadata(value : json::Json, stage : Bool) -> Result[Unit, String] {
+  match value {
+    json::Json::Object(obj) => {
+      if stage && obj.contains_key("len") && obj.contains_key("sha256") { return Err("stage") }
+      for entry in obj.entries() {
+        let (key, child) = entry
+        if stage && ["lowerRig","limbs","heldGrip","lower_sha256","bodyProfile","off"].contains(key) { return Err("stage") }
+        check_metadata(child, stage)?
+      }
+    }
+    json::Json::Array(items) => { for child in items { check_metadata(child, stage)? } }
+    json::Json::BigNum(_) => if value.as_f64().is_none() { return Err("number") }
+    json::Json::Float(_) => if value.as_f64().is_none() { return Err("number") }
+    _ => ()
+  }
+  Ok(())
+}
+
+fn layer_images(
+  row : json::Json, surface : Bool, images : Array[json::Json], rows : Map[String, json::Json],
+) -> Result[Unit, String] {
+  let fields = sk_object(row, ["slice","id","name","x","y","w","h","mime","off","len"],
+    ["sha256","path","opacity","blend","clip","hidden","ir","surface","bustTarget","dressHem"])?
+  let key = sk_id(row.get_str("slice").unwrap_or(""))?
+  if rows.contains(key) { return Err("slice") }
+  let max = 9007199254740991L
+  let _ = sk_int(row, "id", 0L, max)?
+  for k in ["x","y"] { let _ = sk_int(row, k, -max, max)? }
+  for k in ["w","h"] { let _ = sk_int(row, k, 1L, max)? }
+  for k in ["name","path","mime","blend"] {
+    if fields.contains_key(k) && row.get_str(k).is_none() { return Err("string") }
+  }
+  for k in ["clip","hidden","bustTarget","dressHem"] {
+    if fields.contains_key(k) && row.get_bool(k).is_none() { return Err("boolean") }
+  }
+  let opacity = match row.get("opacity").unwrap_or(jint(1L)).as_f64() {
+    Some(v) => v
+    None => return Err("number")
+  }
+  if opacity < 0.0 || opacity > 1.0 || row.get_str("mime") == Some("") { return Err("layer") }
+  images.push(row)
+  let ir = sk_get(row, "ir")
+  if fields.contains_key("ir") && ir.as_obj().is_none() { return Err("object") }
+  if fields.contains_key("surface") != surface { return Err("surface") }
+  if surface {
+    if !fields.contains_key("ir") { return Err("object") }
+    let domain = ir.get_str("domain").unwrap_or("")
+    let maps = sk_get(row, "surface")
+    let keys = sk_object(maps, ["form"], ["strand","finish"])?
+    if domain == "" || keys.contains_key("strand") != (domain == "hair") { return Err("domain") }
+    if keys.contains_key("finish") && maps.get_str("finish").is_none() { return Err("finish") }
+    for k in ["form","strand"] {
+      match maps.get(k) {
+        Some(block) => {
+          let _ = sk_object(block, ["off","len"],["sha256"])?
+          images.push(block)
+        }
+        None => ()
+      }
+    }
+  }
+  rows.set(key, row)
+  Ok(())
+}
+
+fn sk_weights(data : Bytes, palette : Array[String]) -> Result[Unit,String] {
+  for i in 0..(data.length()/8) {
+    let mut total = 0
+    let mut prev = 256
+    let mut last = ""
+    for j in 0..4 {
+      let index = data[8*i+j].to_int()
+      let w = data[8*i+j+4].to_int()
+      if w == 0 && index != 0 { return Err("padding") }
+      if index >= palette.length() { return Err("index") }
+      if w > prev || (w > 0 && w == prev && palette[index] <= last) { return Err("weight_order") }
+      if w > 0 {
+        for k in 0..j { if data[8*i+k] == data[8*i+j] { return Err("weight_duplicate") } }
+      }
+      prev = w
+      last = palette[index]
+      total = total+w
+    }
+    if total != 255 { return Err("weight_sum") }
+  }
+  Ok(())
+}
+
+fn validate_blocks(doc : json::Json, payload : Bytes, images : Array[json::Json], v2 : Bool) -> Result[Unit,String] {
+  let size = payload.length().to_int64()
+  if v2 || doc.get("payloadSize").is_some() {
+    let _ = sk_int(doc,"payloadSize",size,size)?
+  }
+  let ids : Map[String,Bool] = Map::new()
+  let named = images.length()
+  let taken : Map[String,Bool] = Map::new()
+  let rig = sk_get(doc,"skeleton")
+  if v2 {
+    if doc.get("surface").is_some() && doc.get_array("surface").is_none() { return Err("surface") }
+    images.extend(doc.get_array("surface").unwrap_or([]))
+    let slots = sk_ids(sk_get(rig,"slices"))?
+    for row in rig.get_array("bindings").unwrap_or([]) {
+      let key = row.get_str("slice").unwrap_or("")
+      if taken.contains(key) || !slots.contains(key) { return Err("slice") }
+      taken.set(key,true)
+      let grid = sk_get(row,"grid")
+      let _ = sk_object(grid,["nx","ny"])?
+      let n = (sk_int(grid,"nx",1L,65535L)?+1L)*(sk_int(grid,"ny",1L,65535L)?+1L)
+      if n > 65536L { return Err("grid") }
+      let weights = sk_get(row,"weights")
+      if weights.get_i64("len") != Some(8L*n) { return Err("length") }
+      images.push(weights)
+      match row.get("mask") { Some(v) => images.push(v); None => () }
+    }
+  }
+  let starts : Array[Int] = []
+  let ranges : Map[Int,Int] = Map::new()
+  for i in 0..images.length() {
+    let entry = images[i]
+    if i >= named {
+      let _ = sk_object(entry,["id","off","len"],["sha256"])?
+      let id = sk_id(entry.get_str("id").unwrap_or(""))?
+      if ids.contains(id) { return Err("duplicate") }
+      ids.set(id,true)
+    }
+    let len = sk_int(entry,"len",1L,size)?
+    let off = sk_int(entry,"off",0L,size-len)?.to_int()
+    if ranges.contains(off) { return Err("range") }
+    ranges.set(off,off+len.to_int())
+    starts.push(off)
+  }
+  starts.sort()
+  let mut end = 0
+  for off in starts {
+    if off < end || (v2 && off != end) { return Err("range") }
+    end = ranges.get(off).unwrap_or(off)
+  }
+  if v2 && end != payload.length() { return Err("range") }
+  let bytes = fn(row : json::Json) -> Bytes {
+    let off = row.get_i64("off").unwrap_or(0L).to_int()
+    payload.slice(off,ranges.get(off).unwrap_or(off))
+  }
+  for row in images {
+    if row.get("sha256").is_some() && row.get_str("sha256") != Some(crypto::sha256_hex(bytes(row))) { return Err("digest") }
+  }
+  for row in rig.get_array("bindings").unwrap_or([]) {
+    sk_weights(bytes(sk_get(row,"weights")),sk_ids(sk_get(row,"palette"))?)?
+  }
+  Ok(())
+}
+
+pub fn parse_k2d_any_header(data : Bytes) -> Result[(json::Json,Int),String] {
+  if data.length() < 8 { return Err("truncated header") }
+  let magic = data.slice(0,4).to_string()
+  let v2 = magic == "K2D2"
+  if !v2 && magic != "K2D1" { return Err("magic") }
+  let len = read_u32_le(data,4)
+  if len <= 0 || len > data.length()-8 { return Err("header length") }
+  let base = 8+len
+  let doc = parse_header_json(data.slice(8,base))?
+  if doc.as_obj().is_none() || (doc.get("magic").is_some() && doc.get_str("magic") != Some(magic)) { return Err("magic") }
+  check_metadata(doc,false)?
+  let images : Array[json::Json] = []
+  let surface = doc.get("surfaceVersion").is_some()
+  if surface { let _ = sk_int(doc,"surfaceVersion",1L,1L)? }
+  if v2 {
+    let _ = sk_object(doc,["magic","payloadSize","skeleton"],["stage","layers","receipts","surfaceVersion","surface"])?
+    let order = check_skeleton(sk_get(doc,"skeleton"))?
+    if doc.get("stage").is_some() {
+      let stage = sk_get(doc,"stage")
+      if stage.as_obj().is_none() || stage.get("axes").is_some() { return Err("stage") }
+      check_metadata(stage,true)?
+    }
+    if doc.get("layers").is_some() {
+      if doc.get("surface").is_some() { return Err("surface") }
+      let rows : Map[String,json::Json] = Map::new()
+      let ids : Map[Int64,Bool] = Map::new()
+      for row in match doc.get_array("layers") { Some(v) => v; None => return Err("layers") } {
+        layer_images(row,surface,images,rows)?
+        let id = row.get_i64("id").unwrap_or(-1L)
+        if ids.contains(id) { return Err("duplicate layer") }
+        ids.set(id,true)
+      }
+      if rows.length() != order.length() { return Err("slice") }
+      for id in order { if !rows.contains(id) { return Err("slice") } }
+    } else if surface { return Err("surface") }
+  } else {
+    if doc.get("skeleton").is_some() { return Err("K2D1 cannot carry a skeleton") }
+    let layers = match doc.get_array("layers") { Some(v) => v; None => return Err("layers") }
+    for row in layers {
+      images.push(row)
+      if surface {
+        let maps = sk_get(row,"surface")
+        images.push(sk_get(maps,"form"))
+        match maps.get("strand") { Some(v) => images.push(v); None => () }
+      }
+    }
+  }
+  validate_blocks(doc,data.slice(base,data.length()),images,v2)?
+  Ok((doc,base))
+}
+
+pub fn parse_k2d_header(data : Bytes) -> Result[(json::Json,Int),String] {
+  if data.length() < 8 || data.slice(0,4).to_string() != "K2D1" { return Err("invalid K2D1 magic") }
+  parse_k2d_any_header(data)
+}

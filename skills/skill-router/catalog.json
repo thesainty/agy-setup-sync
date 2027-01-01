@@ -1,6 +1,6 @@
 {
-    "count":  1083,
-    "built_at":  "2026-12-30T10:31:44.3792389+08:00",
+    "count":  1126,
+    "built_at":  "2027-01-01T13:02:57.0743102+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -733,6 +733,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\ci-pipeline-synthesizer\\SKILL.md"
                    },
                    {
+                       "name":  "cinematic-blender-shots",
+                       "description":  "Use when someone wants a photoreal Blender shot built with code; a drone clip, film shot or still recreated in 3D; a camera matched from footage (matchmove); an aerial city, landscape, harbour or building shot; \"Marvel level\" detail in 4K or 8K; or a long Cycles render run safely on their own computer. Not for motion graphics, screen recordings or one small object.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\cinematic-city-blender\\SKILL.md"
+                   },
+                   {
                        "name":  "cinematic-film",
                        "description":  "Makes narrated cinematic films entirely from code, on any subject. One continuous camera glides over one designed world of photos, documents, cards, maps with routes and big numbers, with every stamp, highlight and number landing on the narrator\u0027s word, then sound effects, an optional score and burned-in captions. For documentaries and history, product launches, brand and founder stories, science and tech explainers, biographies and true crime. Covers the script, voiceover from any TTS split into timed lines, images (archives with their licences, your own photos, AI stills), a beat table, the scene, self-review stills and a memory-safe parallel render. Use for \"make a cinematic video about\", \"documentary about\", \"explainer video\", \"launch film\", \"Vox-style video\", \"evidence board animation\", or turning a story into a video for X, YouTube or TikTok.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\cinematic-film\\SKILL.md"
@@ -746,6 +751,11 @@
                        "name":  "cartoon-3d-short",
                        "description":  "Make a ~55-70 s vertical cartoon story short in the \"2D characters in a colourful 3D world\" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on \"The Bridge That Fell for a Song\" (2026-10-31). Use when the user asks for another video \"like the bridge video\", \"like the soldiers/bridge short\", \"in that cartoon 3D style\", a history/science story short with cartoon characters in 3D, or says \"use the cartoon short skill\".",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\claude-animated-shorts\\SKILL.md"
+                   },
+                   {
+                       "name":  "claymation",
+                       "description":  "Make 3D scenes, loops, web pages and small games that look like stop-motion claymation, with plasticine models that show finger marks and tool dents, frames that \"boil\", movement on twos, and a tabletop set under soft studio light seen through a shallow macro lens. Built on three.js. Runs in the browser, or renders headless to PNG, MP4, WebP and GIF. Also turns a picture the user sends (a photo of a cat, a child\u0027s drawing) into a clay version of what is in it. Use when the user asks for clay, claymation, plasticine, modelling clay, stop motion, a handmade or tactile 3D look, a clay character or diorama, or a clay-style hero section, landing page, game, loop or animation.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\claymation\\SKILL.md"
                    },
                    {
                        "name":  "clips",
@@ -1191,6 +1201,56 @@
                        "name":  "effect-recipe-read",
                        "description":  "Reverse-engineer a video effect into a reusable JSON recipe: a local Qwen3-VL 8B reads START/MIDDLE/END frames of a reference clip and writes the end-frame and motion prompts, then an open LTX-2 + Qwen edit graph applies the recipe to the user\u0027s photo (forkfield). Use for \"make this effect with my photo\" from a reference clip.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\effect-recipe-read\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm",
+                       "description":  "Start or resume EGM from the user\u0027s task, project context, and available tools. Use when the user asks to use EGM or invokes /egm, including action arguments such as review or draft. Adapt guidance to stated preferences and observed familiarity.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-bootstrap",
+                       "description":  "Bootstrap directory README.md files across a repository subtree.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-bootstrap\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-brainstorm",
+                       "description":  "Interactive ideation and brainstorming skill for the Elephant \u0026 Goldfish Model (EGM). Helps turn half-baked concepts into structured hypotheses via clarifying questions, review, and iterative refinement. Produces an RFC summary for human review or more detailed design with egm-draft.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-brainstorm\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-draft",
+                       "description":  "Drafts a design document section-by-section using the concepts brief from egm-brainstorm (or user notes). This is the second step in the Elephant-Goldfish (EGM) feature flow. Use when you are ready to write a design doc after aligning on requirements + solution.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-draft\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-drift-report",
+                       "description":  "Runs drift detection on all design documents to check for document and code consistency. Produces an actionable report with differences. Use when the user asks to detect drift or check for consistency across all design documents or READMEs in a directory.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-drift-report\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-in-chat",
+                       "description":  "Use for a lightweight, document-first EGM brainstorm, plan, or proposal review in ChatGPT on web or desktop, especially when the user is not doing software engineering. Requires no shell or independent reviewers.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-in-chat\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-lite",
+                       "description":  "Executes a lightweight 5-step EGM (Elephant-Goldfish-Model) protocol for small, rapid iterations, specification revisions, code refactors, and bug fixes. Use when the user invokes /egm-lite, issues a phase command (checklist, exec, review, goldfish), or resolves a subagent review response. Don\u0027t use for large multi-component features requiring a formal design doc (use egm-brainstorm).",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-lite\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-resolve",
+                       "description":  "The Elephant resolution skill. Ingests flat deficiency reports from concurrent Goldfish reviewers, applies automated fixes for PROPOSE FIX items via UI multiple-choice gates, and presents interactive negotiation/re-sync checkpoints.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-resolve\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-review",
+                       "description":  "Orchestrates the EGM Goldfish Review Protocol. Used as part of the EGM process to perform design document reviews. Executes five review phases: Initial Zoom Out Review, Comprehension Review, Design Critique, Intermediate Zoom Out Review, and Implementation Readiness.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-review\\SKILL.md"
+                   },
+                   {
+                       "name":  "egm-review-loop",
+                       "description":  "Executes the Antagonistic-Review process from the Elephant-Goldfish Model (EGM) via an automated multi-agent review loop to audit documents against qualitative standards and structural templates, and automatically apply approved fixes. Use when reviewing design docs, READMEs, feature specifications, implementation plans, or verifying document completeness and tone.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\egm-review-loop\\SKILL.md"
                    },
                    {
                        "name":  "elevenlabs",
@@ -1818,6 +1878,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\hyperframes-registry\\SKILL.md"
                    },
                    {
+                       "name":  "icon-design",
+                       "description":  "Work with existing icon systems or create and deliver a custom family. Use for requests like “add a custom icon matching Lucide,” “fix misaligned toolbar icons,” “audit inconsistent SVGs,” “pick a better icon for sharing,” or “trace this screenshot or logo into SVG.”",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\icon-design\\SKILL.md"
+                   },
+                   {
                        "name":  "ig-audit",
                        "description":  "Post-mortem on what the user has already posted - which reels actually worked, why, and what to stop making. Use when the user pastes their Instagram insights or past posts and asks \"what\u0027s working\", \"why did this flop\", \"read my analytics\", \"audit my content\", or wants to know what to do more of.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\ig-audit\\SKILL.md"
@@ -2058,6 +2123,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\lip-sync\\SKILL.md"
                    },
                    {
+                       "name":  "live2d-forge",
+                       "description":  "Turn a single character illustration into a playable K2D2 WebGPU Live2D bundle using agent-driven decomposition and six deterministic CLI commands.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\live2d-forge\\SKILL.md"
+                   },
+                   {
                        "name":  "loadline",
                        "description":  "Running and analyzing LoadLine 1 and 2 benchmarks on Android using Crossbench. Use when you need to measure page loading performance, evaluate performance-related changes in Chrome, or collect Perfetto traces with realistic Chrome workload.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\loadline\\SKILL.md"
@@ -2241,6 +2311,26 @@
                        "name":  "motion2code",
                        "description":  "Rebuilds an AI-generated (or any) flat motion design video as clean, editable code: inline SVG shapes animated by one GSAP timeline, seekable frame by frame, looping seamlessly, checked side by side against the source; and optionally turns an interface recording into a real interactive website (GSAP ScrollTrigger, real clicks). Ships scripts to study the video (frames, cuts, contact sheet, exact palette), render the code to mp4/GIF through anim.seek, compare it with the source frame by frame and check the loop seam and page contract. Use when the user wants a video, GIF, Lottie-like clip, motion design shot, animated logo, UI screen recording or AI video \"recreated in code\", \"converted to SVG/GSAP\", \"made into an HTML animation\" or \"made into a real site\". Not for photographic footage, 3D rendering or video editing.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\motion2code\\SKILL.md"
+                   },
+                   {
+                       "name":  "3d-website-builder",
+                       "description":  "Build a 3D website, a real page with a live, interactive 3D scene (three.js / WebGL) that visitors can turn, scroll through or play with, for a product, brand, shop, clinic, portfolio or event. Starts from eight finished open-source 3D sites and their full build prompts. Use this whenever the user wants a 3D website, 3D landing page, 3D product page or 3D hero, asks for three.js, WebGL, Spline-style or \"Awwwards-style\" 3D, wants a product that spins or comes apart on scroll, glass, liquid or particle effects, a 3D carousel, or a playable scene on a page, even if they only say \"make it 3D\" or \"make it interactive like those award sites\".",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\motionsites-3d-website-builder\\SKILL.md"
+                   },
+                   {
+                       "name":  "cinematic-scroll-websites",
+                       "description":  "Build a cinematic scroll website (a \"scroll story\"), where scrolling plays a film or an animation that tells the story of a product, place or business. Starts from ten finished MotionSites designs and their full build prompts. Use whenever the user wants a scroll-driven, scrollytelling, cinematic or animated landing page.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\motionsites-cinematic-scroll-websites\\SKILL.md"
+                   },
+                   {
+                       "name":  "walk-in",
+                       "description":  "Build a \"walk-in website\": a site whose first screen walks the visitor into a real place (a shop, cafe, gym, salon, hotel, showroom, gallery, building) by scrolling or dragging, instead of showing them a photo. Starts from seven finished open-source walk-in sites and their full build prompts. Use this whenever the user wants a website for a physical place or local business and wants it to feel immersive, cinematic, 3D, like a tour, a walkthrough or a fly-through, or asks for a scroll-driven video hero, \"walk into my shop\", \"virtual tour landing page\", or anything similar, even if they never say \"walk-in\".",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\motionsites-walk-in\\SKILL.md"
+                   },
+                   {
+                       "name":  "motionsites-web-builder",
+                       "description":  "Build cinematic, award-level websites, landing pages and hero sections (or detailed prompts for Lovable, Bolt, v0 and other builders) from real MotionSites designs and media, then screenshot the result and fix it. Use whenever the user asks for a website, landing page, hero, portfolio or redesign.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\motionsites-web-builder\\SKILL.md"
                    },
                    {
                        "name":  "mp-available",
@@ -2463,6 +2553,21 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\n8n-workflow-patterns\\SKILL.md"
                    },
                    {
+                       "name":  "nb3-pixel-paperdoll-craft",
+                       "description":  "Paper doll for 2D pixel-art games: one blank 64x64 body in 56 cells (walking in 8 directions, sitting, sipping, reading, crouching, reaching, carrying) and clothes as separate layers that fit every other garment, every step and every pose. Use it whenever somebody wants dress-up, a wardrobe, a character creator, a new garment, hair or hat for an existing figure, NPCs that share one skeleton, or an everyday action (drink tea, read, type, water plants) for all characters at once. Writes the cards and texts for Nano Banana 3 (NB3), cuts the clothes off the painted sheet, checks every row, puts layers together and plays them. Works without any image model too: body and eight sample layers are made by code. Also how people fit furniture: seat heights, sitting on chairs and sofas, what is drawn in front, a check for floating. 纸娃娃、换装、衣服图层、捏人、衣柜、发型、帽子、NPC 换衣服、坐下、喝茶、看书、人物动作、人和家具适配。 Not for one complete character with its own drawing: use nb3-pixel-character-craft.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\nb3-pixel-paperdoll-craft\\SKILL.md"
+                   },
+                   {
+                       "name":  "nb3-pixel-prop-craft",
+                       "description":  "Makes single pieces of 2:1 isometric pixel art for a game: a prop, a piece of furniture, a stall, a vehicle or a plant (built in Blender, or painted by Nano Banana 3 and brought back to the pixel grid), a small animal, a pet with all its poses or another loop as clean frames, and the checks for all of them. Use it whenever somebody wants a new object, furniture, plant, animal or sprite animation in the look of an existing pixel game, wants a painted sheet cut into clean sprites, wants an old prop repainted without changing its outline, or asks why a sprite is blurred, has pink rims, trembles or has the wrong size, even if they only say \"draw me a chair for the game\". 新物件、家具、摆件、道具、植物、小动物、可爱的宠物、循环动画、抠图、去粉边、对齐像素格、精致一点。 Not for a whole place or map, not for people and their clothes.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\nb3-pixel-prop-craft\\SKILL.md"
+                   },
+                   {
+                       "name":  "nb3-pixel-scene-craft",
+                       "description":  "Makes whole 2:1 isometric pixel-art places for a game. Road 1, living scene: a 3D model built in code becomes a finished place with morning, sunset and night really relit, moving water, smoke, birds and lamps, plants in the wind, ground to walk on, things to walk behind, seats. Road 2, painted master: Nano Banana 3 paints one flat picture in overlapping tiles over a greybox (Blender, Three.js, SketchUp) or a flat layout, and repairs or exchanges single things in a finished map. Road 3, painted windows: a rich place that looks hand-painted from far and near, ground painted window by window, every chair, stair and tree a thing of its own, walkable. Use it whenever somebody wants a new scene, map, street, room, harbour or level background, wants an existing one to come alive, get other times of day, become walkable or lose seams and blur, or has a grey model that shall become pixel art, even if they only say \"make me a new place\". 新场景、像素场景、地图、灰模转像素、早中晚灯光、让场景动起来、可行走地面、修接缝、近看也精致、空间感。 Not for a single prop, plant or animal, nor for a character.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\nb3-pixel-scene-craft\\SKILL.md"
+                   },
+                   {
                        "name":  "nestjs-expert",
                        "description":  "Creates and configures NestJS modules, controllers, services, DTOs, guards, and interceptors for enterprise-grade TypeScript backend applications. Use when building NestJS REST APIs or GraphQL services, implementing dependency injection, scaffolding modular architecture, adding JWT/Passport authentication, integrating TypeORM or Prisma, or working with .module.ts, .controller.ts, and .service.ts files. Invoke for guards, interceptors, pipes, validation, Swagger documentation, and unit/E2E testing in NestJS projects.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\nestjs-expert\\SKILL.md"
@@ -2501,6 +2606,81 @@
                        "name":  "omnicad-skill",
                        "description":  "Generate, revise and verify editable 2D CAD engineering drawings from reviewed dimensions. Use for DXF drafting, architectural and civil 2D geometry, mechanical shaft and flange drawings, bounded CAD revisions, dimension and layer checks, and Windows AutoCAD DWG/PDF publication and evidence audits.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omnicad-skill\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-chat",
+                       "description":  "Send chat completions, stream responses, and start an interactive REPL session from the CLI. Supports all OmniRoute providers, combo routing, and system prompt configuration.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-chat\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-compression",
+                       "description":  "Configure and test prompt compression from the CLI. Manage RTK filters, Caveman rules, stacked compression modes, and preview compression output with real prompts.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-compression\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-cost-usage",
+                       "description":  "View cost breakdowns, token usage, and call logs from the CLI. Filter by provider, model, or date range. Export usage reports and inspect per-connection spending.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-cost-usage\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-health",
+                       "description":  "Check server health, component status, and live metrics from the CLI. Run `health`, `health components`, and `health watch` for a real-time dashboard of circuit breakers and provider status.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-health\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-keys",
+                       "description":  "Create, list, rotate, and revoke OmniRoute API keys from the CLI. Manage OAuth flows for provider authentication and inspect key scopes and expiration.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-keys\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-mcp",
+                       "description":  "Inspect the MCP server status, list registered tools and scopes, run tool invocations, and manage MCP audit logs from the CLI.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-mcp\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-models",
+                       "description":  "Query available AI models, list model aliases, and browse the full model catalog from the CLI. Filter by provider, search by capability, and resolve model name variants.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-models\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-providers",
+                       "description":  "Manage provider connections from the CLI: list available/configured providers, add, test, test-all, validate, rotate API keys, and view per-provider metrics.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-providers\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-routing",
+                       "description":  "Create, list, update, and delete routing combos from the CLI. Test routing strategies, inspect combo metrics, and configure fallback chains interactively.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-routing\\SKILL.md"
+                   },
+                   {
+                       "name":  "cli-setup",
+                       "description":  "Run initial setup, configure global CLI settings, manage environment variables, check for updates, and configure autostart via the CLI setup and config commands.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-cli-setup\\SKILL.md"
+                   },
+                   {
+                       "name":  "omni-api-keys",
+                       "description":  "Create, list, rotate, and revoke OmniRoute API keys. Control per-key scopes, spending limits, and expiration. Keys gate access to all proxy and management endpoints.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-omni-api-keys\\SKILL.md"
+                   },
+                   {
+                       "name":  "omni-cache",
+                       "description":  "Manage the LLM response cache. View cache statistics, list and clear entries, and inspect or clear the reasoning replay cache.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-omni-cache\\SKILL.md"
+                   },
+                   {
+                       "name":  "omni-combos-routing",
+                       "description":  "Create and manage routing combos with every strategy (priority, weighted, round-robin, Auto-combo, and more). Configure fallback chains, test routing outcomes, and retrieve combo metrics. Use when you need to create or tune a routing combo, a fallback chain or a routing strategy.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-omni-combos-routing\\SKILL.md"
+                   },
+                   {
+                       "name":  "omni-compression",
+                       "description":  "Configure RTK (command output), Caveman (prose), and stacked compression modes. Manage language packs, custom rules, and test prompt compression reducing tokens by 60–90%.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-omni-compression\\SKILL.md"
+                   },
+                   {
+                       "name":  "omni-mcp",
+                       "description":  "Connect to the OmniRoute MCP server (3 transports: SSE/stdio/HTTP). Covers routing, cache, compression, memory, skills, providers, and audit tools across its permission scopes.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\omniroute-omni-mcp\\SKILL.md"
                    },
                    {
                        "name":  "on-screen-text-writer",
@@ -2548,6 +2728,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\papercraft\\SKILL.md"
                    },
                    {
+                       "name":  "paywall-expert",
+                       "description":  "Decides what to do with an app\u0027s paywall, price or offer: SHIP, HOLD, ROLL BACK or FIX FIRST, with the money at stake. Reads A/B and before/after tests, checks price rises against break-even and CPI, finds the weakest funnel step, audits paywall screenshots, flags App Review rejection risks, writes replacement copy, builds new paywalls and remembers past decisions. Use for \"did this test win\", \"should I raise the price\", \"is my conversion good\", \"what should I test next\", \"roast my paywall\", \"will Apple reject this\", trials, weekly vs annual, hard vs soft paywalls, discounts, second offers, subscription benchmarks.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\paywall-expert\\SKILL.md"
+                   },
+                   {
                        "name":  "paywalls",
                        "description":  "When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask free users to pay (after they\u0027ve seen value): upgrade screens, upsell modals, feature gates, limit-reached and trial-expired screens, mobile subscription paywalls. For public pricing pages, see cro. For pricing decisions, see pricing.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\paywalls\\SKILL.md"
@@ -2556,6 +2741,11 @@
                        "name":  "pc-maintenance",
                        "description":  "Safety-first Windows PC maintenance, disk space audit, rebuildable cache cleanup, startup app check, and Microsoft Defender antivirus health/scan workflow. Use when Yeto asks for a PC checkup, disk cleanup, freeing C: drive space, checking what\u0027s eating storage, checking startup apps, or running a Defender scan.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\pc-maintenance\\SKILL.md"
+                   },
+                   {
+                       "name":  "pdd-kit-dev",
+                       "description":  "Develop PDD Kit itself, using PDD Kit to plan, prove and check the change. Use for any work in the githubnext/pdd-kit repository: a bug fix, a feature, a proof backend, an agent integration, a skill, a tool pin, the installer, CI, docs, a changelog entry, a release, or opening or reviewing a pull request. Use it also for questions about how this repository works or which checks to run, even when the request doesn\u0027t name PDD Kit. To verify code in another project, use pdd-kit-manual instead.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\pdd-kit-dev\\SKILL.md"
                    },
                    {
                        "name":  "pdf",
@@ -2581,6 +2771,11 @@
                        "name":  "pika-h3-flex",
                        "description":  "Generate 3-15 second video with native synchronized audio using Pika H3 Flex through the Pika API (`pika_video`). Use for text-to-video, first/last-frame conditioning, and reference-guided generation from up to 9 images, 3 videos and 3 audio clips, with 480p/768p native output and 1080p/2k/4k upscale. Covers the prompt structure the model responds to, when to turn prompt rewriting off, reference rules, pricing and billing behavior, and resume after a polling timeout.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\pika-h3-flex\\SKILL.md"
+                   },
+                   {
+                       "name":  "pixel",
+                       "description":  "Use Wet Pixels to draw, inspect, animate and export pixel art for any game engine. Handles PNG sheets, ZIP packs, Aseprite timing, pivots, foot contact and engine-free layouts. In Godot 4.8, light 2D sprites on 3D surfaces and control shadows, reflections, weather and time of day.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\pixel\\SKILL.md"
                    },
                    {
                        "name":  "pixel-bible-carousel",
@@ -3638,6 +3833,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\viral-hooks\\SKILL.md"
                    },
                    {
+                       "name":  "viral-topic-distill",
+                       "description":  "爆款选题蒸馏。用 Monid 免费的 YouTube、TikTok、Reddit 接口拆一个赛道的爆款，蒸馏一个对标频道的选题公式，读评论区和 Reddit 找观众需求，最后合成 10 个带依据的选题，并生成一个可视化工作台。当用户说「找选题」「拆爆款」「对标账号」「蒸馏频道」「评论区在问什么」「爆款选题蒸馏」时使用。",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\viral-topic-distill\\SKILL.md"
+                   },
+                   {
                        "name":  "virality",
                        "description":  "Plan, script and review short-form videos (Instagram Reels, TikTok, YouTube Shorts) so they actually get watched, with hooks that do something extraordinary in the first 3 seconds. Use when the user wants a reel idea, a hook, a script, a storyboard, or wants to know why a post flopped. Built from the real winners and losers of 262 posts and 3.5M views on @jayantcreates.ai.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\virality\\SKILL.md"
@@ -4578,6 +4778,16 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\firebase\\skills\\xcode_project_setup\\SKILL.md"
                    },
                    {
+                       "name":  "gdocs",
+                       "description":  "Read, create, edit, and manage Google Docs. Use when the user shares a docs.google.com URL, asks to summarize or extract content from a doc, wants a doc drafted, edited, formatted, or commented on, wants tables, images, or smart chips inserted, wants markdown imported or synchronized with a doc, or wants a doc exported. Requires a known document ID — to find documents, use the gdrive skill from the Google Drive plugin; if it isn\u0027t installed, ask the user for the doc link. Don\u0027t use for Google Sheets, Slides, or Drive file management.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gdocs\\skills\\gdocs\\SKILL.md"
+                   },
+                   {
+                       "name":  "gdrive",
+                       "description":  "Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, or wants sharing and permissions checked or changed. Don\u0027t use for editing the contents of a Doc, Sheet, or Slides deck.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gdrive\\skills\\gdrive\\SKILL.md"
+                   },
+                   {
                        "name":  "gemini-api-cli",
                        "description":  "Call the Gemini API from the shell with gemini-api. Use for media generation (images, TTS, music, video), file and YouTube analysis, audio/video transcription, Deep Research, and sandboxed agents.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gemini-api\\skills\\gemini-api-cli\\SKILL.md"
@@ -4681,6 +4891,11 @@
                        "name":  "unibind-database",
                        "description":  "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don\u0027t use to query specific intervals, locations, genes, motif models or expression data.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\genomics\\skills\\unibind_database\\SKILL.md"
+                   },
+                   {
+                       "name":  "gmail",
+                       "description":  "Read, search, send, and manage Gmail messages, drafts, labels, and emoji reactions using a Go CLI. Use when reading emails, searching inbox, sending messages, reacting to messages with emoji, managing drafts, forwarding, checking vacation responder, managing labels, downloading attachments, or decoding `mail.google.com` Web UI URLs. Don\u0027t use for Google Chat messages or Calendar invites.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\gmail\\skills\\gmail\\SKILL.md"
                    },
                    {
                        "name":  "higgsfield-to-invideo",

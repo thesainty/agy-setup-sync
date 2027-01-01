@@ -1,0 +1,215 @@
+import "codec"
+import "cv"
+import "host"
+import "json"
+
+fn prep_fit(w : Int, h : Int) -> Result[(Double,Double,Double),String] {
+  if w <= 0 || h <= 0 { return Err("empty lower canvas") }
+  let s = 2048.0/w.max(h).to_double()
+  Ok((s,(2047.0-(w-1).to_double()*s)*0.5,(2047.0-(h-1).to_double()*s)*0.5))
+}
+
+fn fit_square_rgba(im : codec::Image, size : Int) -> codec::Image {
+  if im.width == size && im.height == size { return im.clone() }
+  let w = im.width; let h = im.height
+  let scale = (size.to_double()/w.to_double()).min(size.to_double()/h.to_double())
+  let nw = (w.to_double()*scale).round().to_int().max(1); let nh = (h.to_double()*scale).round().to_int().max(1)
+  let mins : Array[Double] = []
+  for pt in [(0,0),(w-1,0),(0,h-1),(w-1,h-1)] {
+    mins.push(im.get_r(pt.0,pt.1).min(im.get_g(pt.0,pt.1)).min(im.get_b(pt.0,pt.1)).to_double())
+  }
+  let mut min_a = 255
+  for p in 0..(w*h) { min_a = min_a.min(im.data[p*4+3].to_int()) }
+  let blank = codec::Image::new(size,size)
+  let canvas = if cv::median_doubles(mins) >= 235.0 && min_a > 245 { pt_on_bg(blank,255,255,255) } else { blank }
+  canvas.blit_at(cv::resize_lanczos(im,nw,nh),(size-nw)/2,size-nh)
+  canvas
+}
+
+fn cutout_and_punch_white(rgba : codec::Image) -> (codec::Image,Int,Int,Int) {
+  let w = rgba.width; let h = rgba.height; let n = w*h; let out = rgba.clone()
+  let mut low_a = 0; let is_white = cv::Mask::new(w,h)
+  let minc = FixedArray::make(n,0); let sat = FixedArray::make(n,0)
+  for p in 0..n {
+    let sp = p*4
+    if out.data[sp+3].to_int() < 20 { low_a = low_a+1 }
+    let r = out.data[sp].to_int(); let g = out.data[sp+1].to_int(); let b = out.data[sp+2].to_int()
+    let mx = r.max(g).max(b); let mn = r.min(g).min(b); minc[p] = mn; sat[p] = mx-mn
+    if mn >= 238 && mx-mn <= 12 { is_white.data[p] = b'\x01' }
+  }
+  if low_a > 5000 { return (out,1,0,0) }
+  let bg = cv::flood_fill_border(is_white); let enc = cv::Mask::new(w,h); let mut ec_cnt = 0
+  for p in 0..n {
+    if is_white.data[p] != b'\x00' && bg.data[p] == b'\x00' && minc[p] >= 242 && sat[p] <= 10 { enc.data[p] = b'\x01'; ec_cnt = ec_cnt+1 }
+  }
+  let mut holes = 0; let mut punched = 0
+  if ec_cnt > 0 {
+    let cc = cv::connected_components(enc)
+    for c in cc.comps {
+      if c.area < 18 || c.area > 45000 { continue }
+      let mut max_mc = 0; let mut sat_sum = 0.0; let mut pure = 0; let cm = cv::Mask::new(w,h)
+      for cy in c.y0..c.y1 {
+        for cx in c.x0..c.x1 {
+          let idx = cy*w+cx
+          if cc.labels[idx] == c.label {
+            cm.data[idx] = b'\x01'; max_mc = max_mc.max(minc[idx]); sat_sum = sat_sum+sat[idx].to_double()
+            if minc[idx] >= 252 && sat[idx] <= 5 { pure = pure+1 }
+          }
+        }
+      }
+      if max_mc < 252 || sat_sum/c.area.to_double() > 8.2 { continue }
+      let d_in = cv::dilate_ellipse(cm,5,5)
+      let mut ring = cv::dilate_ellipse(cm,15,15).sub_mask(d_in).sub_mask(bg)
+      if ring.count() == 0 { ring = d_in.sub_mask(cm) }
+      if ring.count() == 0 { continue }
+      let mut rc = 0; let mut rls = 0.0; let mut rd = 0; let mut rcf = 0; let mut rss = 0.0
+      for y in (c.y0-10).max(0)..(c.y1+10).min(h) {
+        for x in (c.x0-10).max(0)..(c.x1+10).min(w) {
+          let idx = y*w+x
+          if ring.data[idx] == b'\x00' { continue }
+          let lum = mo_mean_rgb(out,idx*4); let st = sat[idx].to_double()
+          rc = rc+1; rls = rls+lum; rss = rss+st
+          if lum < 185.0 { rd = rd+1 }
+          if lum >= 205.0 && st <= 20.0 { rcf = rcf+1 }
+        }
+      }
+      if rc == 0 { continue }
+      let r_lum = rls/rc.to_double(); let r_sat = rss/rc.to_double(); let r_df = rd.to_double()/rc.to_double()
+      let r_cf = rcf.to_double()/rc.to_double(); let pf = pure.to_double()/c.area.to_double()
+      if r_cf < 0.25 && ((r_lum < 178.0 && r_df >= 0.48 && pf >= 0.35) || (pf >= 0.45 && (r_sat >= 22.0 || r_lum < 188.0))) {
+        for cy in c.y0..c.y1 { for cx in c.x0..c.x1 { if cc.labels[cy*w+cx] == c.label { bg.data[cy*w+cx] = b'\x01' } } }
+        holes = holes+1; punched = punched+c.area
+      }
+    }
+  }
+  let dist_bg = cv::edt(bg.invert())
+  for p in 0..n {
+    let sp = p*4
+    let na = if bg.data[p] != b'\x00' { 0.0 } else {
+      let d = dist_bg.dist[p].to_double()
+      if d >= 2.2 { 1.0 } else { (d/2.2).max(((255.0-minc[p].to_double())/51.0).min(1.0)) }
+    }
+    let a8 = (na*255.0).to_int()
+    if a8 < 8 { for c in 0..4 { out.data[sp+c] = b'\x00' } } else { out.data[sp+3] = codec::clamp_u8(a8) }
+  }
+  (cv::clean_fringe_bleed(out,8,230),0,holes,punched)
+}
+
+fn cutout_from_matte(rgba : codec::Image, matte_a : FixedArray[Byte], bgr : Double, bgg : Double, bgb : Double) -> (codec::Image,Int,Int) {
+  let w = rgba.width; let h = rgba.height; let n = w*h
+  let a = FixedArray::make(n,0.0f)
+  for p in 0..n { let v = matte_a[p].to_int().to_double()/255.0; a[p] = (if v < 0.02 { 0.0 } else { v }).to_float() }
+  let mut guarded = 0
+  if bgr.min(bgg).min(bgb) >= 200.0 {
+    let op = rgba.clone(); for p in 0..n { op.data[p*4+3] = b'\xff' }
+    let (rule,_,_,_) = cutout_and_punch_white(op)
+    let solid = cv::gaussian_blur_f32(cv::mask_to_f32(cv::erode_ellipse(cv::Mask::from_alpha_gt(rule,249),7,7)),w,h,2.0)
+    let light0 = FixedArray::make(n,0.0f)
+    for p in 0..n {
+      let sp = p*4; let mn = rgba.data[sp].to_int().min(rgba.data[sp+1].to_int()).min(rgba.data[sp+2].to_int())
+      light0[p] = rf_clamp((mn.to_double()-130.0)/60.0,0.0,1.0).to_float()
+    }
+    let light = cv::gaussian_blur_f32(light0,w,h,2.0)
+    for p in 0..n {
+      let kp = solid[p].to_double()*light[p].to_double()
+      if kp > 0.5 && a[p].to_double() < 0.98 { guarded = guarded+1 }
+      if kp > a[p].to_double() { a[p] = kp.to_float() }
+    }
+  }
+  let safe = cv::Mask::new(w,h); let bgv = [bgr,bgg,bgb]
+  let fg = [FixedArray::make(n,b'\x00'),FixedArray::make(n,b'\x00'),FixedArray::make(n,b'\x00')]
+  let mut safe_cnt = 0
+  for p in 0..n {
+    let av = a[p].to_double()
+    if av >= 0.15 {
+      safe.data[p] = b'\x01'; safe_cnt = safe_cnt+1; let den = av.max(1.0e-3)
+      for c in 0..3 { fg[c][p] = codec::clamp_u8(((rgba.data[p*4+c].to_int().to_double()-(1.0-av)*bgv[c])/den).to_int()) }
+    }
+  }
+  if safe_cnt > 0 && safe_cnt < n {
+    let nn = cv::edt_to_nonzero(safe)
+    for p in 0..n { if safe.data[p] == b'\x00' { let ni = nn.nn_y[p]*w+nn.nn_x[p]; for c in 0..3 { fg[c][p] = fg[c][ni] } } }
+  }
+  let out = codec::Image::new(w,h); let mut semi = 0
+  for p in 0..n {
+    let av = a[p].to_double(); if av > 0.02 && av < 0.98 { semi = semi+1 }
+    let a8 = (av*255.0).to_int()
+    if a8 > 0 { for c in 0..3 { out.data[p*4+c] = fg[c][p] }; out.data[p*4+3] = codec::clamp_u8(a8) }
+  }
+  (out,semi,guarded)
+}
+
+fn prep_full_body(world : World, src : codec::Image, matte_p : String, out : String) -> Result[(codec::Image,json::Json),String] {
+  let w = src.width; let h = src.height; let (sc,tx,ty) = prep_fit(w,h)?
+  let mut alpha = false; for i in 0..(w*h) { if src.data[4*i+3].to_int() < 255 { alpha = true; break } }
+  let native = if matte_p != "" {
+    let mat = codec::read_image(world,matte_p)?
+    if mat.width != w || mat.height != h { return Err("matte dimensions do not match input") }
+    let img = src.clone(); for i in 0..(w*h) { img.data[4*i+3] = mat.data[4*i] }; img
+  } else if alpha { src } else { cutout_and_punch_white(src).0 }
+  let (l,t,r,b) = match native.bbox_alpha(0) { Some(v) => v; None => return Err("empty full-body matte") }
+  let clean = cv::warp_affine_premul(native,sc,0.0,tx,0.0,sc,ty,2048,2048)
+  if clean.bbox_alpha(0).is_none() { return Err("empty registered full-body matte") }
+  let _ = fs_mkdir_p(world,host::parent(out)); let path = out+".native.png"; codec::write_png(world,path,native)?
+  let hash = file_digest(world,path); if hash.is_null() { return Err("cannot bind native full-body source") }
+  let ji = fn(v : Int) -> json::Json { json::Json::int(v.to_int64()) }
+  let frame = json::Json::obj([
+    ("width",ji(w)),("height",ji(h)),("source_bounds",json::Json::arr([ji(l),ji(t),ji(r),ji(b)])),
+    ("scale",json::Json::float(sc)),("tx",json::Json::float(tx)),("ty",json::Json::float(ty)),
+    ("native_sha256",hash),("rgba_sha256",json::Json::str(canvas_digest(clean.to_bytes()))),
+  ])
+  ir_save(world,out+".frame.json",frame)?; Ok((clean,frame))
+}
+
+fn prep_run(world : World, args : Array[String]) -> Result[Int,String] {
+  let mut input_p = ""; let mut out_rgba = ""; let mut prev_p = ""; let mut full_body = false
+  let mut out_json = ""; let mut matte_p = ""; let mut size_opt = 0; let mut i = 2
+  while i < args.length() {
+    let a = args[i]; let has_n = i+1 < args.length()
+    if (a == "--input" || a == "-i") && has_n { input_p = args[i+1]; i = i+2 }
+    else if (a == "-o" || a == "--out" || a == "--out-rgba") && has_n { out_rgba = args[i+1]; i = i+2 }
+    else if a == "--full-body" { full_body = true; i = i+1 }
+    else if a == "--size" && has_n { size_opt = args[i+1].to_int().unwrap_or(-1); i = i+2 }
+    else if a == "--preview-dark" && has_n { prev_p = args[i+1]; i = i+2 }
+    else if a == "--out-json" && has_n { out_json = args[i+1]; i = i+2 }
+    else if a == "--matte" && has_n { matte_p = args[i+1]; i = i+2 }
+    else if !a.starts_with("-") && input_p == "" { input_p = a; i = i+1 }
+    else { return Err("invalid prep option: "+a) }
+  }
+  if input_p == "" || out_rgba == "" { return Err("usage: live2d-forge prep <input_img> -o <out_rgba.png> [--full-body] [--matte <png>] [--size <px>] [--preview-dark <png>] [--out-json <path>]") }
+  let src = codec::read_image(world,input_p)?
+  let target = if size_opt > 0 { size_opt } else if size_opt < 0 { return Err("invalid --size") } else if src.width.max(src.height) > 1024 { 2048 } else { 1024 }
+  let ji = fn(v : Int) -> json::Json { json::Json::int(v.to_int64()) }
+  let (clean,stats_j) = if full_body { prep_full_body(world,src,matte_p,out_rgba)? } else if matte_p != "" {
+    let mat = codec::read_image(world,matte_p)?
+    if mat.width != src.width || mat.height != src.height { return Err("prep-rgba: matte dimensions do not match input") }
+    let w = src.width; let h = src.height; let flat = pt_on_bg(src,255,255,255); let bpts : Array[Int] = []
+    for y in 0..h {
+      for x in 0..w {
+        let sp = (y*w+x)*4; let ml = mat.data[sp].to_int(); flat.data[sp+3] = codec::clamp_u8(ml)
+        if (y < 8 || y >= h-8 || x < 8 || x >= w-8) && ml < 10 { bpts.push(sp) }
+      }
+    }
+    let (bgr,bgg,bgb) = if bpts.length() > 0 { rf_median_pts(flat,bpts) } else { (255.0,255.0,255.0) }
+    let fitted = fit_square_rgba(flat,target); let mat1k = FixedArray::make(target*target,b'\x00')
+    for p in 0..(target*target) {
+      let sp = p*4; mat1k[p] = fitted.data[sp+3]
+      if fitted.data[sp+3] == b'\x00' { fitted.data[sp] = codec::clamp_u8(bgr.to_int()); fitted.data[sp+1] = codec::clamp_u8(bgg.to_int()); fitted.data[sp+2] = codec::clamp_u8(bgb.to_int()) }
+    }
+    let (cl,semi,grd) = cutout_from_matte(fitted,mat1k,bgr,bgg,bgb)
+    (cl,json::Json::obj([("matte",ji(1)),("semi_px",ji(semi)),("light_guarded_px",ji(grd)),("bg_rgb",json::Json::arr([ji(bgr.to_int()),ji(bgg.to_int()),ji(bgb.to_int())]))]))
+  } else {
+    let (cl,ex,ph,ppx) = cutout_and_punch_white(fit_square_rgba(src,target))
+    (cl,json::Json::obj([("existing_alpha",ji(ex)),("punched_holes",ji(ph)),("punched_px",ji(ppx))]))
+  }
+  let _ = fs_mkdir_p(world,host::parent(out_rgba)); codec::write_png(world,out_rgba,clean)?
+  if prev_p == "" { prev_p = host::temp_root(world)+"/prep_rgba_"+host::stem(out_rgba)+"_dark.png" }
+  codec::write_png(world,prev_p,pt_on_bg(clean,24,21,24))?
+  let txt = json::stringify_pretty(json::Json::obj([("out_rgba",json::Json::str(out_rgba)),("preview_dark",json::Json::str(prev_p)),("cutout",stats_j)]),2).unwrap_or("{}")
+  if out_json != "" { let _ = fs_mkdir_p(world,host::parent(out_json)); let _ = fs_write(world,out_json,txt+"\n") }
+  io_println(world,txt); Ok(0)
+}
+
+pub fn cmd_prep(world : World, args : Array[String]) -> Int {
+  match prep_run(world,args) { Ok(c) => c; Err(e) => { io_eprintln(world,e); 1 } }
+}

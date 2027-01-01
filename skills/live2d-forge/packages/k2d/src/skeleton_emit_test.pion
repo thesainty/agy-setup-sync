@@ -1,0 +1,457 @@
+import "crypto"
+import "json"
+
+fn emit_fixture(legs : Int = 2) -> String {
+  let left = "{'frame':'leg_l','hip':[0.4,0.5],'knee':[0.4,0.7],'ankle':[0.4,0.9],'heel':[0.3,0.95],'toe':[0.5,0.95],'stance':'planted'}"
+  let right = "{'frame':'leg_r','hip':[0.6,0.5],'knee':[0.6,0.7],'ankle':[0.6,0.9],'stance':'lifted'}"
+  let rows = if legs == 0 { "" } else if legs == 1 { left } else { left+","+right }
+  "{'size':[128,256],'waistY':96,'curves':{'face':{'cx':64,'y0':10,'R':[1,2,1]}}," +
+  "'lowerRig':{'legs':["+rows+"]}," +
+  "'limbs':{'arms':[{'side':-1,'sh':[40,60],'el':[23,90],'wr':[25,120],'tip':[27,140]}]}," +
+  "'layers':[{'id':7,'name':'裾','x':0,'y':0,'w':128,'h':256,'off':0,'len':1,'src':'old'," +
+  "'ir':{'attach':{'frame':'leg_l','mode':'fitted'}}}]}"
+}
+
+fn emit_fixture_bytes(raw : String) -> Result[Bytes,String] {
+  build_k2d2_from_k2d1(framed_header("K2D1",raw.replace("'","\"").to_bytes(),"abc".to_bytes()))
+}
+
+fn emitted(raw : String) -> (json::Json,Bytes) {
+  let data = match emit_fixture_bytes(raw) { Ok(b) => b; Err(e) => panic(e) }
+  let base = 8+read_u32_le(data,4)
+  let doc = match json::parse_bytes(data.slice(8,base)) { Ok(v) => v; Err(e) => panic(e.message) }
+  (doc,data.slice(base,data.length()))
+}
+
+fn emitted_binding(raw : String) -> json::Json {
+  let (doc,_) = emitted(raw)
+  sk_get(doc,"skeleton").get_array("bindings").unwrap_or([])[0]
+}
+
+test "leg identity and binding references are checked before export" {
+  let raw = emit_fixture()
+  for name in ["leg_l","other"] {
+    debug_assert(emit_fixture_bytes(raw.replace("leg_r",name)) == Err("invalid leg"),name)
+  }
+  debug_assert(emit_fixture_bytes(raw.replace("'legs':[","'legs':[{}, ")) == Err("too many legs"),"extra leg")
+  debug_assert(emit_fixture_bytes(emit_fixture(1).replace("'leg_l','mode'","'leg_r','mode'")) == Err("missing leg for leg_r"),"missing leg")
+  let data = match emit_fixture_bytes(raw) { Ok(v) => v; Err(e) => panic(e) }
+  debug_assert(emit_fixture_bytes(raw) == Ok(data),"non-deterministic")
+  debug_assert(build_k2d2_from_k2d1(data).is_err(),"wrapped twice")
+}
+
+test "a cropped torso is anchored and a lifted single leg stays free" {
+  for count in [0,1] {
+    let raw = emit_fixture(count).replace("planted","lifted").replace("fitted","free").replace("'leg_l','mode'","'body','mode'")
+    let (doc,_) = emitted(raw)
+    let s = sk_get(doc,"skeleton")
+    let c = s.get_array("contacts").unwrap_or([])
+    debug_assert(s.get_array("bones").unwrap_or([]).length() == 9+count*4,"bone count")
+    if count == 0 {
+      debug_assert(c.length() == 1 && c[0].get_str("id") == Some("anchor_pelvis_0") && c[0].get_str("link") == Some("pelvis"),"root")
+    } else { debug_assert(c.length() == 0,"false floor") }
+    let v = skin_samples(raw,"body")
+    debug_assert(v[16*9+3].get("knee_L").is_some() == (count == 1),"sparse cloth")
+  }
+}
+
+test "non-square FK uses the long side and omits the missing arm" {
+  let (doc,_) = emitted(emit_fixture())
+  let s = sk_get(doc,"skeleton")
+  let bones = s.get_array("bones").unwrap_or([])
+  debug_assert(bones.length() == 17 && s.get_array("chains").unwrap_or([]).length() == 3,"chains")
+  debug_assert(sk_vec(sk_get(bones[0],"rest"),2).unwrap_or([]) == [0.5,0.5],"pelvis")
+  debug_assert(sk_vec(sk_get(bones[0],"local"),3).unwrap_or([]) == [0.25,0.5,0.0],"local units")
+  debug_assert(s.get("axes").is_some() && sk_get(doc,"stage").get("axes").is_none(),"axes")
+  debug_assert(emit_fixture_bytes(emit_fixture().replace("'leg_l','mode'","'arm_r','mode'")).is_err(),"dangling arm")
+}
+
+test "only planted feet pin the ankle and distinct sole points at rest" {
+  for coincident in [true,false] {
+    let raw = if coincident { emit_fixture().replace("[0.3,0.95]","[0.4,0.9]") } else { emit_fixture() }
+    let (doc,_) = emitted(raw)
+    let c = sk_get(doc,"skeleton").get_array("contacts").unwrap_or([])
+    debug_assert(c.length() == (if coincident { 2 } else { 3 }),"contact count")
+    debug_assert(c[0].get_str("link") == Some("foot_L") && c[1].get_str("link") == Some("sole_L"),"pivot")
+    for row in c { debug_assert(row.get("target").is_none(),"rounded target") }
+  }
+}
+
+test "emission fails closed on singular chains and invalid dimensions or ranges" {
+  for replacement in ["[40,60]","[25,120]"] {
+    debug_assert(emit_fixture_bytes(emit_fixture().replace("[23,90]",replacement)).is_err(),"collapsed segment")
+  }
+  for size in ["[0,1]","[1,16385]","[2.0,4]","[1]"] {
+    debug_assert(emit_fixture_bytes(emit_fixture().replace("[128,256]",size)).is_err(),size)
+  }
+  for n in ["-1","3","1.0","9007199254740991"] {
+    debug_assert(emit_fixture_bytes(emit_fixture().replace("'off':0","'off':"+n)).is_err(),n)
+  }
+}
+
+test "surface maps are repacked with exact bytes and no source-only fields" {
+  let maps = "'surface':{'form':{'off':2,'len':1},'strand':{'off':1,'len':1}},"
+  let raw = emit_fixture().replace("'layers'","'surfaceVersion':1,'layers'").replace("'ir':{",maps+"'ir':{'domain':'hair',")
+  let (doc,payload) = emitted(raw)
+  let row = doc.get_array("layers").unwrap_or([])[0]
+  debug_assert(row.get_str("name") == Some("裾") && row.get_str("slice") == Some("s0") && row.get("src").is_none(),"whitelist")
+  debug_assert(payload.slice(0,3).to_string() == "acb" && row.get_str("mime") == Some("image/webp"),"maps")
+  for bad in [raw.replace("hair","skin"),raw.replace("'off':2","'off':3"),raw.replace("Version':1","Version':2")] {
+    debug_assert(emit_fixture_bytes(bad).is_err(),"invalid surface")
+  }
+}
+
+test "legacy axes and drivers are removed and only valid receipts survive" {
+  let h = crypto::sha256_hex("proof".to_bytes())
+  let raw = emit_fixture().replace("'layers'","'axes':{},'heldGrip':{},'receipts':{'ok':'"+h+"','flag':false},"+
+    "'admission':{'psd':'"+h+"','receipt':'"+"A"+h.slice(1,64)+"'},'layers'")
+  let (doc,_) = emitted(raw)
+  let receipts = sk_get(doc,"receipts")
+  debug_assert(receipts.get_str("ok") == Some(h) && receipts.get_str("admission_psd") == Some(h),"digest")
+  debug_assert(receipts.get("flag").is_none() && receipts.get("admission_receipt").is_none(),"invalid receipt")
+  for k in ["axes","limbs","lowerRig","heldGrip","receipts","admission"] {
+    debug_assert(sk_get(doc,"stage").get(k).is_none(),k)
+  }
+  debug_assert(emit_fixture_bytes(raw.replace("'axes':{}","'nested':[{'off':1}]")).is_err(),"hidden legacy block")
+}
+
+test "material basis follows attachment semantics even when the first bone has no influence" {
+  for pair in [("body","chest"),("arm_l","chest"),("neck","chest"),("leg_r","knee_R"),("leg_l","knee_L")] {
+    let (frame,basis) = pair
+    let raw = emit_fixture().replace("'leg_l','mode'","'"+frame+"','mode'")
+    let palette = emitted_binding(raw).get_array("palette").unwrap_or([])
+    debug_assert(palette[0].as_str() == Some(basis),frame)
+    if frame == "leg_r" { debug_assert(palette.length() == 2,"lifted sole") }
+    if frame == "body" {
+      let free = emitted_binding(raw.replace("fitted","free"))
+      debug_assert(free.get_array("palette").unwrap_or([])[0].as_str() == Some("pelvis"),"free")
+    }
+  }
+}
+
+fn skin_samples(raw : String, frame : String) -> Array[Map[String,Int]] {
+  let (doc,data) = emitted(raw.replace("'leg_l','mode'","'"+frame+"','mode'"))
+  let binding = sk_get(doc,"skeleton").get_array("bindings").unwrap_or([])[0]
+  let palette = binding.get_array("palette").unwrap_or([])
+  let block = sk_get(binding,"weights")
+  let start = block.get_i64("off").unwrap_or(-1L).to_int()
+  let vertices : Array[Map[String,Int]] = []
+  for i in 0..(block.get_i64("len").unwrap_or(0L).to_int()/8) {
+    let weights : Map[String,Int] = Map::new()
+    let mut sum = 0
+    for j in 0..4 {
+      let pos = start+i*8+j
+      let w = data[pos+4].to_int()
+      if w > 0 { weights.set(palette[data[pos].to_int()].as_str().unwrap_or(""),w) }
+      sum = sum+w
+    }
+    debug_assert(sum == 255 && weights.length() <= 4,"invalid skin weights")
+    vertices.push(weights)
+  }
+  vertices
+}
+
+test "neck shares fields across modes while arm rigid and hinged pin to wrist" {
+  let neck = skin_samples(emit_fixture(),"neck")
+  for mode in ["rigid","hinged"] {
+    let other = skin_samples(emit_fixture().replace("fitted",mode).replace("'attach'","'role':2,'attach'"),"neck")
+    for i in 0..neck.length() {
+      for key in neck[i].keys() { debug_assert(other[i].get(key) == neck[i].get(key),"neck") }
+    }
+  }
+  debug_assert(neck[4].get("neck") == Some(255),"neck pin")
+  let arm_raw = emit_fixture().replace("'y':0","'y':96")
+  let fitted = skin_samples(arm_raw,"arm_l")
+  debug_assert(fitted[1].get("elbow_L") == Some(255),"elbow pin")
+  for mode in ["rigid","hinged"] {
+    let pinned = skin_samples(arm_raw.replace("fitted",mode).replace("'attach'","'role':2,'attach'"),"arm_l")
+    for w in pinned {
+      debug_assert(w.get("wrist_L") == Some(255) && !w.contains("chest") && !w.contains("elbow_L"),mode)
+    }
+  }
+}
+
+test "short trunks interpolate along the chest waist and hip pins" {
+  for waist in [96,112] {
+    let raw = emit_fixture().replace("'waistY':96","'waistY':"+waist.to_string())
+    let v = skin_samples(raw,"body")
+    debug_assert(v[waist/16*9+4].get("spine") == Some(255),"waist")
+    debug_assert(v[(2*waist-128)/16*9+4].get("chest") == Some(255),"chest")
+    debug_assert(v[8*9+4].get("pelvis") == Some(255),"hip")
+  }
+}
+
+test "cloth across the full width only borrows knee weight below the hips" {
+  let raw = emit_fixture().replace("fitted","free").replace("'w':128","'w':512").replace("'x':0","'x':-192")
+  let v = skin_samples(raw,"body")
+  for i in 0..(9*33) {
+    debug_assert(!v[i].contains("knee_L") && !v[i].contains("knee_R"),"knee spill")
+  }
+  let below = skin_samples(raw.replace("'y':0","'y':1"),"body")
+  for x in 0..33 {
+    let edge = below[8*33+x]
+    debug_assert(!edge.contains("knee_L") && !edge.contains("knee_R"),"discontinuous hip seam")
+  }
+  for side in [(15,"knee_L"),(17,"knee_R")] {
+    let (x,bone) = side
+    debug_assert(v[12*33+x].get(bone).unwrap_or(0) > 0,bone)
+  }
+}
+
+test "all four corners of ankle and sole contact cells agree on a large grid" {
+  let raw = emit_fixture().replace("128,256","1024,1024").replace("'w':128,'h':256","'w':1024,'h':1024")
+  let vertices = skin_samples(raw,"leg_l")
+  for cell in [(25,57,"foot_L"),(19,60,"sole_L"),(32,60,"sole_L")] {
+    let (x,y,bone) = cell
+    for offset in [0,1,65,66] { debug_assert(vertices[y*65+x+offset].get(bone) == Some(255),bone) }
+  }
+}
+
+test "planted sole takes over below the ankle without pulling the shin" {
+  let v = skin_samples(emit_fixture(),"leg_l")
+  for x in 0..9 {
+    debug_assert(v[14*9+x].get("foot_L") == Some(255),"ankle")
+    debug_assert(v[16*9+x].get("sole_L") == Some(255),"sole")
+  }
+}
+
+test "grids stay inside the 16 bit vertex budget" {
+  let binding = emitted_binding(emit_fixture().replace("'w':128,'h':256","'w':8192,'h':8192"))
+  let grid = sk_get(binding,"grid")
+  debug_assert(grid.get_i64("nx") == Some(255L) && grid.get_i64("ny") == Some(255L),"grid")
+}
+
+test "harmonic interpolation stays linear between parallel pins on a rectangular grid" {
+  let g = SkinGrid::{ x:0.0,y:0.0,nx:8,ny:4,cw:2.0,ch:1.0,cache:Map::new() }
+  let a = SkinSegment::{ a:[0.0,0.0],b:[0.0,4.0] }
+  let b = SkinSegment::{ a:[16.0,0.0],b:[16.0,4.0] }
+  let field = solve_harmonic(g,[[a],[b]])
+  for y in [0.0,1.5,4.0] {
+    let w = skin_sample(g,field,5.0,y)
+    debug_assert((w[1]-0.25).abs() < 1.0/255.0 && (w[0]+w[1]-1.0).abs() < 1.0e-12,"linear solution")
+  }
+}
+
+test "quantization selects four influences by weight then name and normalizes before rounding" {
+  let ids = ["z","b","a","c","d"]
+  let v = skin_quantize(ids,[1.0,1.0,1.0,1.0,2.0])
+  debug_assert(v == [0,51,51,51,102],"fifth influence")
+  debug_assert(skin_quantize(ids,Array::make(5,0.0)) == [255,0,0,0,0],"empty support")
+}
+
+test "crossed lifted legs and inverted segments do not require a ground contact" {
+  let raw = emit_fixture().replace("planted","lifted").replace("[0.4,0.5]","[0.8,0.5]")
+  .replace("[0.4,0.7]","[0.7,0.2]").replace("[0.4,0.9]","[0.2,0.1]")
+  let (doc,_) = emitted(raw)
+  let s = sk_get(doc,"skeleton")
+  debug_assert(s.get_array("contacts").unwrap_or([]).length() == 0,"lifted")
+  debug_assert(s.get_array("chains").unwrap_or([]).length() == 3,"two legs and one arm")
+}
+
+test "layer aliases take precedence over names and legacy parent references" {
+  for pair in [("s0","s0"),("s1","s1"),("face_complete","s0"),("source","s0"),("unknown","unknown")] {
+    let (key,expected) = pair
+    let raw = "[{'name':'顔','ir':{'id':'source'}},{'name':'s0','ir':{'attach':{'parent':'"+key+"'}}}]"
+    let rows = json::parse(raw.replace("'","\"")).unwrap_or(json::Json::null()).as_array().unwrap_or([])
+    let out = match normalized_layers(rows,Map::new()) { Ok(r) => r; Err(e) => panic(e) }
+    debug_assert(sk_get(sk_get(out[1],"ir"),"attach").get_str("parent") == Some(expected),"slice")
+  }
+  let mk_r = fn(s : String) -> Array[json::Json] { json::parse(s.replace("'","\"")).unwrap_or(json::Json::null()).as_array().unwrap_or([]) }
+  debug_assert(normalized_layers(mk_r("[{'name':'a','ir':{'id':'x'}},{'name':'b','ir':{'id':'x'}}]"),Map::new(),false).is_err(),"dup id")
+  debug_assert(normalized_layers(mk_r("[{'name':'a'},{'name':'b','ir':{'attach':{'parent':'missing'}}}]"),Map::new(),true).is_err(),"strict unknown")
+  debug_assert(normalized_layers(mk_r("[{'name':'x'},{'name':'b','ir':{'id':'x'}},{'name':'c','ir':{'attach':{'parent':'x'}}}]"),Map::new(),true).is_err(),"strict ambiguous")
+}
+
+test "a fully folded two-segment limb uses the joint as its pole" {
+  let (doc,_) = emitted(emit_fixture().replace("[25,120]","[40,60]"))
+  let chains = sk_get(doc,"skeleton").get_array("chains").unwrap_or([])
+  for chain in chains {
+    if chain.get_str("root") != Some("shoulder_L") { continue }
+    let pole = sk_vec(sk_get(chain,"foldPole"),2).unwrap_or([])
+    let radius = chain.get_f64("s").unwrap_or(0.0)*256.0
+    debug_assert((pole[0]*radius+17.0).abs() < 1.0e-10 && (pole[1]*radius-30.0).abs() < 1.0e-10,"joint")
+    return
+  }
+  panic("missing arm")
+}
+
+fn binding_samples(doc : json::Json, data : Bytes, index : Int) -> Array[Map[String,Int]] {
+  let binding = sk_get(doc,"skeleton").get_array("bindings").unwrap_or([])[index]
+  let palette = binding.get_array("palette").unwrap_or([])
+  let block = sk_get(binding,"weights")
+  let start = block.get_i64("off").unwrap_or(-1L).to_int()
+  let out : Array[Map[String,Int]] = []
+  for i in 0..(block.get_i64("len").unwrap_or(0L).to_int()/8) {
+    let weights : Map[String,Int] = Map::new()
+    let mut sum = 0
+    for j in 0..4 {
+      let pos = start+i*8+j
+      let w = data[pos+4].to_int()
+      if w > 0 { weights.set(palette[data[pos].to_int()].as_str().unwrap_or(""),w) }
+      sum = sum+w
+    }
+    debug_assert(sum == 255 && weights.length() <= 4,"invalid skin weights")
+    out.push(weights)
+  }
+  out
+}
+
+fn emitted_multi(raw : String) -> (json::Json,Bytes) {
+  let data = match build_k2d2_from_k2d1(framed_header("K2D1",raw.replace("'","\"").to_bytes(),"0123456789".to_bytes())) {
+    Ok(b) => b
+    Err(e) => panic(e)
+  }
+  let base = 8+read_u32_le(data,4)
+  let doc = match json::parse_bytes(data.slice(8,base)) { Ok(v) => v; Err(e) => panic(e.message) }
+  (doc,data.slice(base,data.length()))
+}
+
+test "arm rigid, hinged, and attached-free sub-layers bind 100% to wrist without chest leak" {
+  let layers = "[" +
+  "{'id':1,'name':'prop','x':10,'y':40,'w':60,'h':90,'off':0,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'rigid'}}}," +
+  "{'id':2,'name':'bag_body','x':10,'y':110,'w':40,'h':50,'off':1,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'hinged','parent':'s0','anchor':[0.2,0.47]}}}," +
+  "{'id':3,'name':'bag_metal','x':18,'y':95,'w':24,'h':70,'off':2,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'hinged','parent':'s0','anchor':[0.2,0.47]}}}," +
+  "{'id':4,'name':'bag_gem','x':24,'y':128,'w':12,'h':12,'off':3,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'hinged','parent':'s0','anchor':[0.2,0.47]}}}," +
+  "{'id':5,'name':'tassel','x':20,'y':150,'w':16,'h':40,'off':4,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'free','parent':'s1'}}}," +
+  "{'id':6,'name':'sleeve_loose','x':15,'y':55,'w':35,'h':85,'off':5,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'free'}}}]"
+  let raw = emit_fixture().replace("[{'id':7,'name':'裾','x':0,'y':0,'w':128,'h':256,'off':0,'len':1,'src':'old','ir':{'attach':{'frame':'leg_l','mode':'fitted'}}}]",layers)
+  let (doc,data) = emitted_multi(raw)
+  let bindings = sk_get(doc,"skeleton").get_array("bindings").unwrap_or([])
+  debug_assert(bindings.length() == 6,"binding count")
+  for bi in 0..5 {
+    let pal = bindings[bi].get_array("palette").unwrap_or([])
+    debug_assert(pal.length() == 1 && pal[0].as_str() == Some("wrist_L"),"wrist only")
+    for w in binding_samples(doc,data,bi) {
+      debug_assert(w.get("wrist_L") == Some(255) && !w.contains("chest"),"zero chest leak")
+    }
+  }
+  let loose = bindings[5].get_array("palette").unwrap_or([])
+  debug_assert(loose.length() >= 2 && loose[0].as_str() == Some("chest"),"unanchored free sleeve keeps harmonic")
+}
+
+fn same_weights(a : Map[String,Int], b : Map[String,Int]) -> Bool {
+  if a.length() != b.length() { return false }
+  for k in a.keys() { if a.get(k) != b.get(k) { return false } }
+  true
+}
+
+test "body anchored non-fitted sub-layers with distinct boxes share identical anchor weights" {
+  let layers = "[" +
+  "{'id':1,'name':'pendant_a','x':48,'y':80,'w':32,'h':80,'off':0,'len':1,'ir':{'attach':{'frame':'body','mode':'hinged','anchor':[0.5,0.38]}}}," +
+  "{'id':2,'name':'pendant_b','x':56,'y':130,'w':16,'h':24,'off':1,'len':1,'ir':{'attach':{'frame':'body','mode':'hinged','anchor':[0.5,0.38]}}}]"
+  let raw = emit_fixture().replace("[{'id':7,'name':'裾','x':0,'y':0,'w':128,'h':256,'off':0,'len':1,'src':'old','ir':{'attach':{'frame':'leg_l','mode':'fitted'}}}]",layers)
+  let (doc,data) = emitted_multi(raw)
+  let a = binding_samples(doc,data,0)
+  let b = binding_samples(doc,data,1)
+  for w in a {
+    debug_assert(same_weights(w,a[0]) && !w.contains("knee_L") && !w.contains("knee_R"),"uniform a")
+  }
+  for w in b { debug_assert(same_weights(w,a[0]),"sub-layer weights identical") }
+}
+
+test "non-skirt free body drapes never leak knee weights while real skirts still split" {
+  let layers = "[" +
+  "{'id':1,'name':'side_cape','x':82,'y':48,'w':44,'h':160,'off':0,'len':1,'ir':{'attach':{'frame':'body','mode':'free'}}}," +
+  "{'id':2,'name':'cape_tassel','x':90,'y':132,'w':16,'h':60,'off':1,'len':1,'ir':{'attach':{'frame':'body','mode':'free','anchor':[0.76,0.52]}}}," +
+  "{'id':3,'name':'center_tie','x':58,'y':60,'w':12,'h':140,'off':2,'len':1,'ir':{'attach':{'frame':'body','mode':'free'}}}," +
+  "{'id':4,'name':'waist_peplum','x':32,'y':84,'w':64,'h':50,'off':3,'len':1,'ir':{'attach':{'frame':'body','mode':'free'}}}," +
+  "{'id':5,'name':'real_skirt','x':28,'y':92,'w':72,'h':110,'off':4,'len':1,'ir':{'attach':{'frame':'body','mode':'free'}}}]"
+  let raw = emit_fixture().replace("[{'id':7,'name':'裾','x':0,'y':0,'w':128,'h':256,'off':0,'len':1,'src':'old','ir':{'attach':{'frame':'leg_l','mode':'fitted'}}}]",layers)
+  let (doc,data) = emitted_multi(raw)
+  for bi in 0..4 {
+    for w in binding_samples(doc,data,bi) {
+      debug_assert(!w.contains("knee_L") && !w.contains("knee_R"),"non-skirt knee leak")
+    }
+  }
+  let mut has_l = false
+  let mut has_r = false
+  for w in binding_samples(doc,data,4) {
+    if w.get("knee_L").unwrap_or(0) > 0 { has_l = true }
+    if w.get("knee_R").unwrap_or(0) > 0 { has_r = true }
+  }
+  debug_assert(has_l && has_r,"real skirt knee split")
+}
+
+test "large cloth meshes cap grid axes at 36 while realistic planted legs stay capped and pure" {
+  let cloth = emit_fixture().replace("128,256","2048,2048").replace("'w':128,'h':256","'w':1024,'h':1536").replace("'leg_l','mode':'fitted'","'body','mode':'free'")
+  let cgrid = sk_get(emitted_binding(cloth),"grid")
+  debug_assert(cgrid.get_i64("nx") == Some(36L) && cgrid.get_i64("ny") == Some(36L),"cloth cap 36")
+  let leg = emit_fixture().replace("128,256","2048,2048").replace("'w':128,'h':256","'x':700,'y':960,'w':232,'h':1056").replace("'x':0,'y':0,","")
+  let (doc,data) = emitted(leg)
+  let lb = sk_get(doc,"skeleton").get_array("bindings").unwrap_or([])[0]
+  let lgrid = sk_get(lb,"grid")
+  debug_assert(lgrid.get_i64("nx") == Some(15L) && lgrid.get_i64("ny") == Some(36L),"planted leg cap 36")
+  let v = binding_samples(doc,data,0)
+  let nx = 15
+  let ax = ((0.4*2048.0-700.0)/232.0*15.0).to_int()
+  let ay = ((0.9*2048.0-960.0)/1056.0*36.0).to_int()
+  for delta in [0,1,nx+1,nx+2] { debug_assert(v[ay*(nx+1)+ax+delta].get("foot_L") == Some(255),"ankle cell") }
+}
+
+test "pose-agnostic rig supports seated pelvis contact, bent-ankle planted sole, rotated SO(2) axes, overhead arm, and kneeling/hand contacts" {
+  let seat_raw = "{'size':[1024,1024],'waistY':440,'curves':{'face':{'cx':512,'y0':80,'R':[20,24,20]}}," +
+  "'pose':{'gravity':[0,1],'contacts':[{'id':'seat_pelvis','link':'pelvis','state':'anchored'}]}," +
+  "'lowerRig':{'legs':[{'frame':'leg_l','hip':[0.44,0.52],'knee':[0.32,0.58],'ankle':[0.36,0.82],'stance':'lifted'}," +
+  "{'frame':'leg_r','hip':[0.56,0.52],'knee':[0.68,0.58],'ankle':[0.64,0.82],'stance':'lifted'}]}," +
+  "'layers':[{'id':1,'name':'skirt','x':280,'y':420,'w':460,'h':300,'off':0,'len':1,'ir':{'attach':{'frame':'body','mode':'free'}}}]}"
+  let (sdoc,sdata) = emitted_multi(seat_raw)
+  let ssk = sk_get(sdoc,"skeleton")
+  let sc = ssk.get_array("contacts").unwrap_or([])
+  debug_assert(sc.length() == 1 && sc[0].get_str("link") == Some("pelvis"),"seated pelvis anchor")
+  debug_assert(sk_vec(sk_get(ssk,"gravity"),2).unwrap_or([]) == [0.0,1.0],"gravity emitted")
+  for k in ["pose","contacts","gravity"] { debug_assert(sk_get(sdoc,"stage").get(k).is_none(),"stripped "+k) }
+  let mut s_kl = false; let mut s_kr = false
+  for w in binding_samples(sdoc,sdata,0) {
+    if w.get("knee_L").unwrap_or(0) > 0 { s_kl = true }
+    if w.get("knee_R").unwrap_or(0) > 0 { s_kr = true }
+  }
+  debug_assert(s_kl && s_kr,"seated skirt still splits across bent knees")
+
+  let crouch_raw = "{'size':[1024,1024],'waistY':460,'curves':{'face':{'cx':512,'y0':80,'R':[20,24,20]}}," +
+  "'lowerRig':{'legs':[{'frame':'leg_l','hip':[0.38,0.52],'knee':[0.28,0.72],'ankle':[0.46,0.86],'heel':[0.40,0.92],'toe':[0.54,0.92],'stance':'planted'}]}," +
+  "'layers':[{'id':1,'name':'leg','x':240,'y':500,'w':360,'h':480,'off':0,'len':1,'ir':{'attach':{'frame':'leg_l','mode':'fitted'}}}]}"
+  let (cdoc,cdata) = emitted_multi(crouch_raw)
+  let cb = sk_get(cdoc,"skeleton").get_array("bindings").unwrap_or([])[0]
+  let cnx = sk_get(cb,"grid").get_i64("nx").unwrap_or(0L).to_int()
+  let cny = sk_get(cb,"grid").get_i64("ny").unwrap_or(0L).to_int()
+  let cv = binding_samples(cdoc,cdata,0)
+  for pt in [(0.46*1024.0,0.86*1024.0,"foot_L"),(0.40*1024.0,0.92*1024.0,"sole_L"),(0.54*1024.0,0.92*1024.0,"sole_L")] {
+    let (px,py,bone) = pt
+    let col = ((px-240.0)/360.0*cnx.to_double()).to_int().min(cnx-1)
+    let line = ((py-500.0)/480.0*cny.to_double()).to_int().min(cny-1)
+    for d in [0,1,cnx+1,cnx+2] { debug_assert(cv[line*(cnx+1)+col+d].get(bone) == Some(255),"bent ankle "+bone) }
+  }
+
+  let rot90_raw = "{'size':[1024,1024],'pose':{'axes':{'up':[-1,0]},'neck':[0.30,0.50],'head':[0.20,0.50],'waist':[0.62,0.50]," +
+  "'contacts':[{'id':'recline_pelvis','link':'pelvis','state':'anchored'}]}," +
+  "'layers':[{'id':1,'name':'torso','x':280,'y':360,'w':560,'h':280,'off':0,'len':1,'ir':{'attach':{'frame':'body','mode':'fitted'}}}]}"
+  let (rdoc,_) = emitted_multi(rot90_raw)
+  let rsk = sk_get(rdoc,"skeleton")
+  let rbones = rsk.get_array("bones").unwrap_or([])
+  let mut sp_x = 0.0; let mut ch_x = 0.0; let mut pl_x = 0.0
+  for b in rbones {
+    let rest = sk_vec(sk_get(b,"rest"),2).unwrap_or([0.0,0.0])
+    debug_assert((rest[1]-0.5).abs() < 1.0e-9,"90 deg horizontal spine alignment")
+    match b.get_str("id") {
+      Some("spine") => sp_x = rest[0]
+      Some("chest") => ch_x = rest[0]
+      Some("pelvis") => pl_x = rest[0]
+      _ => ()
+    }
+  }
+  debug_assert((sp_x-0.62).abs() < 1.0e-9 && ch_x < sp_x && sp_x < pl_x,"90 deg spine respects pose.waist")
+  let ru = sk_vec(sk_get(sk_get(rsk,"axes"),"u"),2).unwrap_or([0.0,0.0])
+  debug_assert(ru[0] < 0.0 && ru[1].abs() < 1.0e-9,"90 deg axis points left")
+
+  let over_raw = "{'size':[1024,1024],'waistY':460,'curves':{'face':{'cx':512,'y0':260,'R':[20,24,20]}}," +
+  "'limbs':{'arms':[{'side':-1,'sh':[420,380],'el':[380,220],'wr':[400,90],'tip':[420,40]}]}," +
+  "'pose':{'contacts':[{'id':'kneel_c','link':'pelvis','state':'anchored'},{'id':'hand_c','link':'hand_L','point':[0.41,0.04],'state':'anchored'}]}," +
+  "'layers':[{'id':1,'name':'wand','x':380,'y':20,'w':80,'h':120,'off':0,'len':1,'ir':{'attach':{'frame':'arm_l','mode':'rigid'}}}]}"
+  let (odoc,odata) = emitted_multi(over_raw)
+  let ocs = sk_get(odoc,"skeleton").get_array("contacts").unwrap_or([])
+  debug_assert(ocs.length() == 2 && ocs[1].get_str("link") == Some("hand_L"),"hand contact via point")
+  for w in binding_samples(odoc,odata,0) {
+    debug_assert(w.get("wrist_L") == Some(255) && !w.contains("chest"),"overhead arm prop 100% wrist")
+  }
+  debug_assert(emit_fixture_bytes(seat_raw.replace("'pelvis'","'missing_bone'")).is_err(),"reject unknown contact bone")
+}

@@ -1,0 +1,74 @@
+import "host"
+
+test "site sync updates manifest and mirror, prunes stale files and preserves external stage assets" (world : World) {
+  let root = match host::new_temp_dir(world,"site-") { Ok(v) => v; Err(e) => panic(e) }
+  let stage = root+"/stage"; let dist = root+"/pages_dist/stage"
+  for dir in [stage,dist+"/vts",dist+"/mediapipe"] { debug_assert(make_dirs(world,dir).is_ok(),"directory") }
+  let _ = fs_write(world,stage+"/manifest.json","[{\"id\":\"sample\",\"k2d\":\"./sample.k2d\"}]")
+  let _ = fs_write(world,stage+"/sample.k2d","content")
+  for f in ["vts/keep.zip","mediapipe/keep.wasm","retired.js"] { let _ = fs_write(world,dist+"/"+f,"asset") }
+  debug_assert(site_sync(world,root,true).unwrap_or(0) != 0 && !fs_exists(world,dist+"/sample.k2d"),"read-only drift")
+  debug_assert(site_sync(world,root,false).unwrap_or(1) == 0 && site_sync(world,root,true).unwrap_or(1) == 0,"sync")
+  let entries = stage_entries(world,root).unwrap_or([])
+  debug_assert(entries[0].get_str("k2dHash") == Some(canvas_digest("content".to_bytes()).slice(0,10)),"manifest digest")
+  debug_assert(!fs_exists(world,dist+"/retired.js") && fs_exists(world,dist+"/vts/keep.zip") && fs_exists(world,dist+"/mediapipe/keep.wasm"),"prune boundary")
+  let _ = fs_write(world,dist+"/sample.k2d","changed")
+  debug_assert(site_sync(world,root,true).unwrap_or(0) != 0,"mirror digest")
+  debug_assert(host::remove_tree(world,root),"cleanup")
+}
+
+test "site sync ignores workstation files and scratch directories" (world : World) {
+  let root = match host::new_temp_dir(world,"site-junk-") { Ok(v) => v; Err(e) => panic(e) }
+  let stage = root+"/stage"
+  debug_assert(make_dirs(world,stage+"/__pycache__").is_ok(),"stage")
+  for name in [".DS_Store","_scratch","__pycache__/cache"] {
+    debug_assert(fs_write(world,stage+"/"+name,"unused").is_ok(),name)
+  }
+  let synced = site_sync(world,root,false).unwrap_or(1)
+  let dest = root+"/pages_dist/stage"
+  let clean = !fs_exists(world,dest+"/.DS_Store") && !fs_exists(world,dest+"/_scratch") && !fs_exists(world,dest+"/__pycache__")
+  let checked = site_sync(world,root,true).unwrap_or(1)
+  debug_assert(host::remove_tree(world,root),"cleanup")
+  debug_assert(synced == 0 && checked == 0 && clean,"scratch files reached the mirror")
+}
+
+fn guard_site(world : World, manifest : String) -> String {
+  let root = match host::new_temp_dir(world,"site-guard-") { Ok(v) => v; Err(e) => panic(e) }
+  for dir in ["/stage","/pages_dist/stage"] { debug_assert(make_dirs(world,root+dir).is_ok(),"stage") }
+  debug_assert(fs_write(world,root+"/stage/manifest.json",manifest).is_ok(),"manifest")
+  debug_assert(fs_write(world,root+"/pages_dist/stage/stale.js","keep").is_ok(),"sentinel")
+  root
+}
+
+test "site sync mirrors second generation bundles" (world : World) {
+  let root = guard_site(world,"[]")
+  let _ = fs_write(world,root+"/stage/sample.k2d","K2D2")
+  debug_assert(site_sync(world,root,false).unwrap_or(1) == 0,"sync")
+  debug_assert(fs_read(world,root+"/pages_dist/stage/sample.k2d").unwrap_or("") == "K2D2","payload")
+  debug_assert(host::remove_tree(world,root),"cleanup")
+}
+
+test "site sync hashes entry URLs and checks the deterministic import map" (world : World) {
+  let root = guard_site(world,"[]")
+  let stage = root+"/stage/"
+  let dist = root+"/pages_dist/stage/"
+  let css = "./stage.css"; let app = "./modules/stage_app.js"
+  let link = "<link rel=\"stylesheet\" href=\""
+  let script = "<script type=\"module\" src=\""
+  let html = link+css+"\">"+script+app+"\"></script>"
+  debug_assert(make_dirs(world,stage+"modules").is_ok(),"modules")
+  for pair in [("index.html",html),("z.js","a"),("stage.css","b"),("modules/stage_app.js","c")] {
+    let (name,content) = pair
+    debug_assert(fs_write(world,stage+name,content).is_ok(),"write")
+  }
+  let hash = fn(text : String) -> String { "?v="+canvas_digest(text.to_bytes()).slice(0,10) }
+  let map = "<script type=\"importmap\">{\"imports\":{\""+app+"\":\""+app+hash("c")+"\",\"./z.js\":\"./z.js"+hash("a")+"\"}}</script>\n"
+  let expected = link+css+hash("b")+"\">"+map+script+app+hash("c")+"\"></script>"
+  debug_assert(site_sync(world,root,false) == Ok(0) && site_sync(world,root,true) == Ok(0),"stable")
+  debug_assert(fs_read(world,stage+"index.html") == Ok(html) && fs_read(world,dist+"index.html") == Ok(expected),"only mirror transformed")
+  for dir in [stage,dist] { debug_assert(fs_write(world,dir+"z.js","d").is_ok(),"one byte") }
+  debug_assert(site_sync(world,root,true) == Ok(1) && fs_read(world,dist+"index.html") == Ok(expected),"only index stale")
+  debug_assert(site_sync(world,root,false) == Ok(0) && site_sync(world,root,true) == Ok(0),"refreshed")
+  debug_assert(fs_read(world,dist+"index.html") == Ok(expected.replace(hash("a"),hash("d"))),"updated hash")
+  debug_assert(host::remove_tree(world,root),"cleanup")
+}

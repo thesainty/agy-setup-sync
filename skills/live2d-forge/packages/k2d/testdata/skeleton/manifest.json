@@ -1,0 +1,27 @@
+{
+  "header": [
+    {
+      "path": "header/paired.json",
+      "sha256": "2390f61f3dee3294206f5f9a2eb7d72d33770e9c2d84e68bc351c6172ac5d211",
+      "payload": "bytes/payload.bin",
+      "ok": true
+    },
+    {
+      "path": "header/mix-limbs.json",
+      "sha256": "9ab9a166305137c32062ebe188e2093e829bf0c133665510902251ce35dbd311",
+      "payload": "bytes/payload.bin",
+      "ok": false,
+      "reject_code": "unknown"
+    },
+    {
+      "path": "header/overlap.json",
+      "sha256": "60a710e4e9242f7fba8584888942ff9edcdd0e81ab6408c7a82922a3b997c01e",
+      "payload": "bytes/payload.bin",
+      "ok": false,
+      "reject_code": "range"
+    }
+  ],
+  "bytes": {
+    "bytes/payload.bin": "87b68c7180f40aff0c709a6c5638779ae1fde3ac219100a8993f49b036ae499e"
+  }
+}

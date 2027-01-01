@@ -1,0 +1,157 @@
+fn check(cond : Bool, msg : String) -> Unit {
+  if !cond {
+    panic(msg)
+  }
+}
+
+test "png encode/decode roundtrip" {
+  let img = Image::new(17, 13)
+  let mut y = 0
+  while y < 13 {
+    let mut x = 0
+    while x < 17 {
+      img.set_rgba(x, y, (x * 15) & 255, (y * 19) & 255, ((x + y) * 11) & 255, (x * 13 + y * 7) & 255)
+      x = x + 1
+    }
+    y = y + 1
+  }
+  let enc = match encode_png(img) {
+    Ok(v) => v
+    Err(e) => panic("encode_png failed: " + e)
+  }
+  let dec = match decode_png(enc) {
+    Ok(v) => v
+    Err(e) => panic("decode_png failed: " + e)
+  }
+  check(dec.width == 17, "width mismatch")
+  check(dec.height == 13, "height mismatch")
+  let mut i = 0
+  while i < img.data.length() {
+    check(dec.data[i] == img.data[i], "pixel mismatch at " + i.to_string())
+    i = i + 1
+  }
+}
+
+test "webp lossless exact roundtrip" {
+  let img = Image::new(8, 8)
+  img.set_rgba(0, 0, 12, 34, 56, 0)
+  img.set_rgba(3, 5, 200, 100, 50, 180)
+  let enc = match encode_webp_lossless(img, true) {
+    Ok(v) => v
+    Err(e) => panic("encode_webp_lossless failed: " + e)
+  }
+  let dec = match decode_image(enc) {
+    Ok(v) => v
+    Err(e) => panic("decode_image webp failed: " + e)
+  }
+  check(dec.get_r(0, 0) == 12, "r0")
+  check(dec.get_g(0, 0) == 34, "g0")
+  check(dec.get_b(0, 0) == 56, "b0")
+  check(dec.get_a(0, 0) == 0, "a0")
+  check(dec.get_r(3, 5) == 200, "r1")
+  check(dec.get_a(3, 5) == 180, "a1")
+}
+
+test "encode_png_fast lossless roundtrip and alpha_over_roi exactness" {
+  let img = Image::new(23, 19)
+  let mut y = 0
+  while y < 19 {
+    let mut x = 0
+    while x < 23 {
+      img.set_rgba(x, y, (x * 11) & 255, (y * 13) & 255, ((x ^ y) * 9) & 255, if x >= 3 && x < 18 && y >= 2 && y < 15 { ((x * 17 + y * 5) & 255) } else { 0 })
+      x = x + 1
+    }
+    y = y + 1
+  }
+  let enc = match encode_png_fast(img) {
+    Ok(v) => v
+    Err(e) => panic("encode_png_fast failed: " + e)
+  }
+  let dec = match decode_png(enc) {
+    Ok(v) => v
+    Err(e) => panic("decode_png failed: " + e)
+  }
+  check(dec.width == 23 && dec.height == 19, "png_fast dims")
+  let mut i = 0
+  while i < img.data.length() {
+    check(dec.data[i] == img.data[i], "png_fast byte mismatch at " + i.to_string())
+    i = i + 1
+  }
+
+  let dst_a = Image::new(23, 19)
+  let dst_b = Image::new(23, 19)
+  y = 0
+  while y < 19 {
+    let mut x = 0
+    while x < 23 {
+      dst_a.set_rgba(x, y, 60, 120, 180, 190)
+      dst_b.set_rgba(x, y, 60, 120, 180, 190)
+      x = x + 1
+    }
+    y = y + 1
+  }
+  alpha_over_in_place(dst_a, img)
+  match img.bbox_alpha(0) {
+    Some((x0, y0, x1, y1)) => alpha_over_roi(dst_b, img, x0, y0, x1, y1)
+    None => panic("empty bbox")
+  }
+  i = 0
+  while i < dst_a.data.length() {
+    check(dst_a.data[i] == dst_b.data[i], "alpha_over_roi mismatch at " + i.to_string())
+    i = i + 1
+  }
+}
+
+test "JPEG short table frame restart and scan segments fail cleanly" {
+  for marker in [219, 196, 221, 192, 193, 194, 218] {
+    for size in 2..6 {
+      let b = Bytes::new(size + 4)
+      b[0] = b'\xff'; b[1] = b'\xd8'; b[2] = b'\xff'; b[3] = marker.to_byte(); b[5] = size.to_byte()
+      match decode_image(b) { Err(_) => (); Ok(_) => panic("short marker") }
+    }
+  }
+}
+
+test "PNG rejects invalid depth and overflowing chunk size" {
+  let b = encode_png_fast(Image::new(1, 1)).unwrap_or(Bytes::new(0))
+  b[24] = b'\x00'
+  match decode_png(b) { Err(_) => (); Ok(_) => panic("zero bit depth") }
+  b[24] = b'\x08'; b[8] = b'\x7f'
+  for i in 9..12 { b[i] = b'\xff' }
+  match decode_png(b) { Err(_) => (); Ok(_) => panic("oversized chunk") }
+}
+
+test "WebP truncated RIFF prefixes are rejected" {
+  let b = encode_webp_lossless(Image::new(3, 1), true).unwrap_or(Bytes::new(0))
+  check(b.length() > 12, "missing RIFF")
+  for i in 0..b.length() {
+    match decode_image(b.slice(0, i)) { Err(_) => (); Ok(_) => panic("partial WebP") }
+  }
+}
+
+test "RGBA dimensions cannot wrap to an empty buffer" {
+  for n in [0, 65536, 1073741824] {
+    match Image::from_bytes(n, n, Bytes::new(0)) { Err(_) => (); Ok(_) => panic("invalid dimensions") }
+  }
+}
+
+test "alpha ROI intersects canvas for odd and singleton dimensions" {
+  for w in 1..12 {
+    let src = Image::new(w, 3)
+    src.set_rgba(w - 1, 2, 7, 8, 9, 123)
+    let dst = Image::new(w, 3)
+    alpha_over_roi(dst, src, -2, -8, w + 2, 20)
+    check(dst.get_a(w - 1, 2) == 123, "edge clipped")
+  }
+}
+
+test "intermediate PNG spans multiple 64 KiB blocks without pixel loss" {
+  let img = Image::new(257, 193)
+  for i in 0..img.data.length() {
+    img.data[i] = ((i * 31 + i / 13) & 255).to_byte()
+  }
+  let enc = encode_png_fast(img).unwrap_or(Bytes::new(0))
+  let dec = decode_png(enc).unwrap_or(Image::new(0, 0))
+  check(dec.data.length() == img.data.length(), "missing PNG rows")
+  for i in 0..img.data.length() { check(dec.data[i] == img.data[i], "PNG block mismatch") }
+}
