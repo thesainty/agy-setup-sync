@@ -1,6 +1,6 @@
 {
-    "count":  1126,
-    "built_at":  "2027-01-01T13:02:57.0743102+08:00",
+    "count":  1131,
+    "built_at":  "2027-01-01T23:14:54.2172605+08:00",
     "skills":  [
                    {
                        "name":  "100x",
@@ -126,11 +126,6 @@
                        "name":  "agent-reach",
                        "description":  "MUST USE when user wants to 调研/research/搜索/search/查/找/look up anything on the internet — e.g. 全网调研 X / 帮我调研一下 X / 查一下 X / 搜搜 X / 看看大家怎么评价 X / X 上有什么讨论 / research this topic。",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\agent-reach\\SKILL.md"
-                   },
-                   {
-                       "name":  "agents",
-                       "description":  "Build voice AI agents with ElevenLabs. Use when creating voice assistants, customer service bots, interactive voice characters, or any real-time voice conversation experience.",
-                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\agents\\SKILL.md"
                    },
                    {
                        "name":  "agents-sdk",
@@ -883,11 +878,6 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\competitors\\SKILL.md"
                    },
                    {
-                       "name":  "vercel-composition-patterns",
-                       "description":  "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
-                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\composition-patterns\\SKILL.md"
-                   },
-                   {
                        "name":  "computer-use",
                        "description":  "Operate and visually verify real desktop applications, including development builds, through the Antigravity native desktop runtime. Use for interactive app testing, screenshots, controls, dialogs, canvas gestures and task verification. You run its terminal commands yourself; never hand the user manual steps to follow.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\computer-use\\SKILL.md"
@@ -1258,6 +1248,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs\\SKILL.md"
                    },
                    {
+                       "name":  "agents",
+                       "description":  "Build voice AI agents with ElevenLabs. Use when creating voice assistants, customer service bots, interactive voice characters, or any real-time voice conversation experience, and when configuring an agent\u0027s tools, workflows, or procedures, including creating, editing, and publishing free-form and structured procedure drafts on an agent branch over the SDKs or REST API.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs-agents\\SKILL.md"
+                   },
+                   {
                        "name":  "dubbing",
                        "description":  "Dub audio and video into other languages using the ElevenLabs Dubbing API (dubbing_v2), preserving the original speakers\u0027 voices. Use when translating videos, podcasts, or recordings into other languages, localizing media content, reviewing or correcting dubbing transcripts and translations, or regenerating a dub after edits.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs-dubbing\\SKILL.md"
@@ -1273,7 +1268,7 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs-realtime\\SKILL.md"
                    },
                    {
-                       "name":  "setup-api-key",
+                       "name":  "elevenlabs-setup-api-key",
                        "description":  "Fix or hand-configure an existing ElevenLabs API key. Use when a key stopped working (401 or invalid_api_key), when an administrator issued the key, when the user\u0027s role cannot create keys, or when the user already has a key and needs it in the right place. Checks whether ELEVENLABS_API_KEY is configured and valid, without reading it into the conversation. Not for first-time setup or adding ElevenLabs to a project (use onboarding).",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs-setup-api-key\\SKILL.md"
                    },
@@ -1293,7 +1288,7 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs-speech-to-text\\SKILL.md"
                    },
                    {
-                       "name":  "text-to-speech",
+                       "name":  "elevenlabs-text-to-speech",
                        "description":  "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\elevenlabs-text-to-speech\\SKILL.md"
                    },
@@ -3228,6 +3223,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\series-planner\\SKILL.md"
                    },
                    {
+                       "name":  "setup-api-key",
+                       "description":  "Guides users through setting up an ElevenLabs API key for ElevenLabs MCP tools. Use when the user needs to configure an ElevenLabs API key, when ElevenLabs tools fail due to missing API key, or when the user mentions needing access to ElevenLabs. First checks whether ELEVENLABS_API_KEY is already configured and valid, and only runs full setup when needed.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\setup-api-key\\SKILL.md"
+                   },
+                   {
                        "name":  "shadcn",
                        "description":  "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", \"switch to --preset\", and for building a design system or applying a DESIGN.md or brand spec to shadcn/ui, including with UI SDK (`--base ui-sdk`).",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\shadcn\\SKILL.md"
@@ -3533,6 +3533,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\template-cloner\\SKILL.md"
                    },
                    {
+                       "name":  "text-to-speech",
+                       "description":  "HeyGen native Voice1 and catalog speech, voice discovery, timestamps, and streaming.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\text-to-speech\\SKILL.md"
+                   },
+                   {
                        "name":  "theme-factory",
                        "description":  "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\theme-factory\\SKILL.md"
@@ -3743,6 +3748,11 @@
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\variant-analysis\\SKILL.md"
                    },
                    {
+                       "name":  "vercel-composition-patterns",
+                       "description":  "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\vercel-composition-patterns\\SKILL.md"
+                   },
+                   {
                        "name":  "vercel-optimize",
                        "description":  "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\vercel-optimize\\SKILL.md"
@@ -3776,6 +3786,11 @@
                        "name":  "video-edit",
                        "description":  "Edit videos locally using ffmpeg. Trim, concat, resize, speed, overlay, extract audio, compress, and convert. Use when: (1) Trimming or cutting video segments, (2) Concatenating multiple clips, (3) Resizing video for social platforms, (4) Extracting or replacing audio, (5) Compressing video, (6) Converting video formats, (7) Getting video info.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\video-edit\\SKILL.md"
+                   },
+                   {
+                       "name":  "video-edit-reel",
+                       "description":  "Turns raw 9:16 talking-head clips into a finished, premium Instagram reel end to end: picks the cleanest take of every line across your clips, cuts dead air, punches in from 4K, cuts you out of the background for words behind your head, applies one of three designed looks (bold kinetic words, cool girl, cool dude), builds animated UI inserts with parallel sub-agents, adds subtle sound design, and checks every cut frame by frame inside the Reels safe zone. Trigger with /video-edit or phrases like \u0027edit these clips\u0027, \u0027I dropped clips in my downloads\u0027, \u0027cut this into a reel\u0027, \u0027make this reel look fire\u0027.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\skills\\video-edit-skill\\SKILL.md"
                    },
                    {
                        "name":  "video-inpaint-remove",
@@ -4041,6 +4056,11 @@
                        "name":  "zelva-25d-parallax",
                        "description":  "Create ZelvaStudio-style 9:16 vertical 2.5D hand-drawn ink-wash parallax story videos. Features multi-plane atmospheric depth (foreground silhouettes, mid-ground illustrated characters/architecture, misty ink-wash skies), painterly parchment/sumi-ink textures, slow cinematic camera push-ins and parallax drifts, subtle floating particles (ash, rain, embers, petals), poetic storytelling, and immersive ambient soundscapes rendered via HTML/CSS/WebGL/GSAP + FFmpeg. Use when the user asks for a ZelvaStudio style video, 2.5D ink-wash parallax story, painterly layered parallax reel, or atmospheric illustrated short.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\skills\\zelva-25d-parallax\\SKILL.md"
+                   },
+                   {
+                       "name":  "agy-byom",
+                       "description":  "Configure, monitor, update, and diagnose the local agy-byom gateway for custom BYOM/BYOK models, local LLMs, and ChatGPT subscriptions in Google Antigravity. Use for provider setup, gateway health, cache hit rate, latency, routing, version and update checks, and filing a bug report (GitHub issue or email) for a persistent bug.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\agy-byom\\skills\\agy-byom\\SKILL.md"
                    },
                    {
                        "name":  "compose-preview",
@@ -4891,6 +4911,11 @@
                        "name":  "unibind-database",
                        "description":  "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don\u0027t use to query specific intervals, locations, genes, motif models or expression data.",
                        "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\genomics\\skills\\unibind_database\\SKILL.md"
+                   },
+                   {
+                       "name":  "github",
+                       "description":  "Work with GitHub through the official gh CLI — pull requests (view, diff, checks, review, create, merge), issues, GitHub Actions runs and logs, releases, repos, code and issue search, and the raw REST/GraphQL API via gh api. Use when the user shares a github.com URL or an owner/repo reference, asks about a PR, issue, release, or repository on GitHub, references a project or codebase not present in the local workspace, wants CI on GitHub Actions debugged, or wants anything else done on GitHub. Don\u0027t use for Gerrit, GitLab, or Bitbucket.",
+                       "path":  "C:\\Users\\user\\.gemini\\config\\plugins\\github\\skills\\github\\SKILL.md"
                    },
                    {
                        "name":  "gmail",
