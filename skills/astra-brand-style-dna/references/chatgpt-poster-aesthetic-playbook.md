@@ -29,3 +29,9 @@ Distilled from Yeto's 75 historical gold-standard Facebook campaign posters and 
 8. **Tight `100–160` Word Art-Directed Prompts:**
    - Long 500-word walls of rules dilute visual focus.
    - Write crisp, vivid `100–160` word commercial art briefs specifying: camera angle, subject & authentic hardware details, lighting/atmosphere, exact headline text & ribbon/typography styling, and a clean unobstructed top-right (or designated) corner for deterministic logo compositing.
+
+## Yeto's Preferred Font Pairing Stack (from `PROMPTS/SDP.txt` & `PROMPTS/RDC.txt`)
+- **Primary Display Headlines:** Bebas Neue, Anton, Oswald Bold, League Spartan, Montserrat ExtraBold (for strong industrial, logistics, construction, fuel, towing, and real estate campaigns).
+- **Supporting Copy:** Poppins, Inter, Montserrat Medium, Helvetica Neue, Avenir — smaller, calm, high-contrast, never overpowering the headline.
+- **Readability Integration:** Natural shadows, subtle gradient overlays, soft highlights, crisp outlines, or a clean semi-transparent panel *only* when needed; never distort uploaded photos or cover key visual subjects.
+
